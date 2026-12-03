@@ -1,0 +1,58 @@
+id: AIRF-MDL-06
+title: Control the keys and access for your models and data
+family: MDL
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must control encryption keys and access for model data. Use agency-managed keys for Level 3 and 4
+  data.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - cloud-hosted-model
+  - agency-trained-model
+  scope_domains:
+  - agency-sdlc
+  data_levels:
+  - 3
+  - 4
+profiles:
+- aia
+lifecycle_phases:
+- build
+assessment_objectives:
+- id: AIRF-MDL-06.a
+  text: >-
+    Determine whether customer-managed keys protect stored model data, fine-tuning data, and logs at Level 3 and
+    4.
+- id: AIRF-MDL-06.b
+  text: Determine whether key access and rotation are limited to named roles.
+questions:
+- id: AIRF-MDL-06.q1
+  text: Does your agency control the encryption keys for this model's data?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Key management settings.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: CEK-08
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: CEK-12
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.DS-01
+  relationship: related
+  verified: true

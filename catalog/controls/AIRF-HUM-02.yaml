@@ -1,0 +1,67 @@
+id: AIRF-HUM-02
+title: Tell people when they are dealing with AI
+family: HUM
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must tell people when they interact with AI or when AI helps make a decision about them. Use plain
+  language.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-HUM-02.a
+  text: Determine whether public-facing AI clearly discloses that it is AI before or at first use.
+- id: AIRF-HUM-02.b
+  text: >-
+    Determine whether notices tell people when AI helped make a decision about them and how to reach a person.
+- id: AIRF-HUM-02.c
+  text: Determine whether notices follow Maryland plain language standards.
+questions:
+- id: AIRF-HUM-02.q1
+  text: How will people know they are dealing with AI?
+  answer_type: text
+evidence:
+- type: agency-record
+  description: Notice text and screenshots.
+  credit: full
+  closes_item: true
+- type: assessor-review
+  description: Plain language review.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-RAI-POLICY
+  ref: 'Heading: Guiding Principles for Responsible AI Systems'
+  relationship: related
+  verified: true
+  note: Transparency principle.
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: AI Intake Process, Step 1 Risk Classification'
+  relationship: related
+  verified: true
+  note: Limited-risk safeguards include 'transparency (e.g., disclose use of AI in chatbots)'
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 2.8
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: GRC-13
+  relationship: related
+  verified: true

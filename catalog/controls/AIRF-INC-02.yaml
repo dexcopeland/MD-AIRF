@@ -1,0 +1,65 @@
+id: AIRF-INC-02
+title: Be ready to turn off an AI function during an incident
+family: INC
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must be able to turn off the AI function during an incident. Tell oversight bodies and DoIT what happened.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- mcp-consume
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-INC-02.a
+  text: >-
+    Determine whether the incident plan includes steps to disable the AI function, revoke its tokens, and set MCP
+    tools to Deny.
+- id: AIRF-INC-02.b
+  text: Determine whether the plan names who informs oversight bodies and DoIT.
+questions:
+- id: AIRF-INC-02.q1
+  text: Who on your team can turn off the AI during an incident?
+  answer_type: text
+evidence:
+- type: agency-record
+  description: Incident playbook.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Tabletop or drill record.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: Monitoring and Managing AI Risk'
+  relationship: subset
+  verified: true
+  note: >-
+    'have a plan to immediately intervene (disable the AI function if needed), analyze the issue, and inform the
+    necessary oversight bodies.'
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 2.4
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: RS.MI-01
+  relationship: related
+  verified: true
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §6
+  relationship: related
+  verified: true

@@ -1,0 +1,72 @@
+id: AIRF-MTH-05
+title: Require auth on remote servers and block DNS rebinding
+family: MTH
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group F (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must require sign-in on remote MCP endpoints that act on data. Local HTTP servers must check the Origin
+  header and bind only to localhost.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- build
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MTH-05.a
+  text: >-
+    Determine whether remote endpoints reject unauthenticated calls to tools that read non-public data or act.
+- id: AIRF-MTH-05.b
+  text: >-
+    Determine whether HTTP servers validate the Origin header and local servers bind to 127.0.0.1.
+questions:
+- id: AIRF-MTH-05.q1
+  text: Does the remote server require sign-in before any tool runs?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-test-result
+  description: Unauthenticated call test.
+  credit: full
+  closes_item: true
+- type: source-code-review
+  description: Transport code review.
+  credit: full
+  closes_item: true
+severity:
+  level: Critical
+  critical_when: A remote endpoint lets anyone call tools that act on non-public data.
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MCP-SPEC-2026-07-28
+  ref: basic/transports/streamable-http#security-&-endpoint
+  relationship: equivalent
+  verified: true
+  note: >-
+    'Servers MUST validate the Origin header on all incoming connections to prevent DNS rebinding attacks'
+- framework: MCP-SPEC-2026-07-28
+  ref: basic/security_best_practices#local-mcp-server-compromise
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.AA-03
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: IAM-13
+  relationship: related
+  verified: true

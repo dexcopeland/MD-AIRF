@@ -1,0 +1,99 @@
+id: AIRF-DAT-04
+title: Protect the data to the level it is classified
+family: DAT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must protect AI data to its classified level. Use encryption, a retention schedule, and the extra
+  controls Level 3 and 4 require.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+  data_levels:
+  - 2
+  - 3
+  - 4
+profiles:
+- aia
+- tprm
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- build
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-DAT-04.a
+  text: >-
+    Determine whether data is encrypted in transit and at rest wherever the AI stores or sends it.
+- id: AIRF-DAT-04.b
+  text: >-
+    Determine whether a retention schedule covers prompts, outputs, logs, and retrieval copies, and whether deletion
+    works.
+- id: AIRF-DAT-04.c
+  text: >-
+    Determine whether Level 3 data has a contract or data processing agreement that limits use to the stated purpose.
+- id: AIRF-DAT-04.d
+  text: >-
+    Determine whether Level 4 data meets the governing rule, such as IRS Publication 1075 or the CJIS Security Policy,
+    with regulator approval where required.
+questions:
+- id: AIRF-DAT-04.q1
+  text: Is the AI's data encrypted and deleted on a set schedule?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Encryption and retention settings.
+  credit: full
+  closes_item: true
+- type: contract-term
+  description: Data processing agreement.
+  credit: full
+  closes_item: true
+- type: independent-assessment
+  description: FedRAMP, SOC 2 Type 2, or ISO/IEC 27001 report.
+  credit: full
+  closes_item: true
+- type: vendor-attestation
+  description: Vendor security statement.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-DCP
+  ref: Level 3
+  relationship: subset
+  verified: true
+- framework: MD-DCP
+  ref: Level 4
+  relationship: subset
+  verified: true
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.3
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: CEK-03
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-16
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.DS-01
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.DS-02
+  relationship: related
+  verified: true

@@ -1,0 +1,59 @@
+id: AIRF-MDL-07
+title: Pin model versions and review before switching
+family: MDL
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must pin the model version it uses. Test and review before you switch to a new model or version.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - cloud-hosted-model
+  - agency-trained-model
+  - vendor-embedded-ai-feature
+  scope_domains:
+  - agency-sdlc
+  - tprm-ai-products
+profiles:
+- aia
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-MDL-07.a
+  text: Determine whether the application calls a fixed model version, not a moving alias.
+- id: AIRF-MDL-07.b
+  text: >-
+    Determine whether a model change was tested and reviewed, and treated as a reassessment trigger (AIRF-INC-04).
+questions:
+- id: AIRF-MDL-07.q1
+  text: Will your app keep using the same model version until you choose to change it?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Model version setting.
+  credit: full
+  closes_item: true
+- type: agency-record
+  description: Model change review.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: CCC-06
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 3.2
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.RA-07
+  relationship: related
+  verified: true

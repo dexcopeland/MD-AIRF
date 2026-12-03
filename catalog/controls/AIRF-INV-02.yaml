@@ -1,0 +1,55 @@
+id: AIRF-INV-02
+title: Record the impact assessment status and results in the inventory
+family: INV
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must record whether the system had an impact assessment before deployment. Record a summary of the
+  latest results too.
+applicability:
+  tiers:
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-INV-02.a
+  text: >-
+    Determine whether the inventory entry states whether an impact assessment was done before deployment (§ 3.5-803(b)(5)).
+- id: AIRF-INV-02.b
+  text: >-
+    Determine whether the entry includes a summary of the most recent impact assessment results (§ 3.5-803(b)(7)),
+    and whether it matches the assessment on file (see AIRF-IMP-02).
+questions:
+- id: AIRF-INV-02.q1
+  text: Does your inventory entry include a summary of the latest impact assessment?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Inventory entry and the impact assessment it summarizes.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-SFP
+  ref: § 3.5-803(b)(5)
+  relationship: equivalent
+  verified: true
+- framework: MD-SFP
+  ref: § 3.5-803(b)(7)
+  relationship: equivalent
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 1.6
+  relationship: related
+  verified: true

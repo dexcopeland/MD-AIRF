@@ -1,0 +1,66 @@
+id: AIRF-TIR-05
+title: Check the Moderate floor triggers
+family: TIR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must check whether any Moderate floor trigger applies. Any trigger sets the tier to at least Moderate.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- srb-intake
+- aia
+lifecycle_phases:
+- design
+assessment_objectives:
+- id: AIRF-TIR-05.a
+  text: >-
+    Determine whether the screen recorded each floor trigger in rules/tiering.yaml: Level 3 or 4 data, an agent
+    that writes or acts, an agency-trained model, and a public-facing assistant.
+- id: AIRF-TIR-05.b
+  text: >-
+    Determine whether the tier is at least Moderate when any trigger applies, and whether no trigger alone set the
+    tier to High.
+questions:
+- id: AIRF-TIR-05.q1
+  text: Can the AI change data or act on its own, or will the public use it directly?
+  answer_type: yes-no-unsure
+- id: AIRF-TIR-05.q2
+  text: Will your agency train or fine-tune the model?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Completed screen record (schema/screen.schema.yaml).
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 1.5
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 1.3
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.RM-06
+  relationship: related
+  verified: true
+- framework: MD-RAI-POLICY
+  ref: 'Heading: AI Risk Classification System'
+  relationship: related
+  verified: true
+  note: >-
+    MD-AIRF sets Level 3 or 4 data as a Moderate floor. This is an intentional deviation (Dex, 2026-12-02).

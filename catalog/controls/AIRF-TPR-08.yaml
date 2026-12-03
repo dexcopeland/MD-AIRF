@@ -1,0 +1,71 @@
+id: AIRF-TPR-08
+title: Review AI vendors at least once a year
+family: TPR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must review each AI vendor at least once a year. Review sooner after an incident or a major model
+  change.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - vendor-embedded-ai-feature
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  scope_domains:
+  - tprm-ai-products
+  - saas-ai-feature-enablement
+profiles:
+- tprm
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-TPR-08.a
+  text: >-
+    Determine whether the vendor's AI security evidence (see AIRF-TPR-01) was refreshed within the last 12 months.
+- id: AIRF-TPR-08.b
+  text: >-
+    Determine whether vendor incidents, advisories, and model changes were reviewed and led to action where needed.
+questions:
+- id: AIRF-TPR-08.q1
+  text: When did you last review this vendor's AI security evidence?
+  answer_type: date
+evidence:
+- type: agency-record
+  description: Annual vendor review.
+  credit: full
+  closes_item: true
+- type: independent-assessment
+  description: Current third-party audit report.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 3.1
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: STA-12
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: STA-15
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.SC-07
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: DE.CM-06
+  relationship: related
+  verified: true

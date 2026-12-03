@@ -1,0 +1,62 @@
+id: AIRF-TIR-01
+title: Describe the use case, its purpose, and how you will measure success
+family: TIR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must describe the problem the AI will solve, why it matters, and how you will measure success.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- srb-intake
+- aia
+lifecycle_phases:
+- design
+assessment_objectives:
+- id: AIRF-TIR-01.a
+  text: >-
+    Determine whether the record states the AI use case, the business case, and success metrics.
+- id: AIRF-TIR-01.b
+  text: >-
+    Determine whether the record states the intended users, the people affected, and the setting where the AI will
+    run.
+questions:
+- id: AIRF-TIR-01.q1
+  text: What problem will this AI solve, and how will you know it works?
+  answer_type: text
+  help: Give one or two measures, such as time saved or accuracy.
+evidence:
+- type: agency-record
+  description: Intake ticket or use case description.
+  credit: full
+  closes_item: true
+severity:
+  level: Low
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: AI Intake Process, Step 1 Risk Classification'
+  relationship: related
+  verified: true
+  note: Intake asks for the AI use case, business case, and success metrics.
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 1.1
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 1.4
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 3.3
+  relationship: related
+  verified: true

@@ -1,0 +1,99 @@
+id: AIRF-TPR-01
+title: Get and check the vendor's AI security evidence
+family: TPR
+status: draft
+catalog_version_added: 0.1.0
+statement: >-
+  Your agency must get AI security evidence from the vendor before it buys or turns on an AI product.
+  Vendor statements earn partial credit only. They never close an item on their own.
+applicability:
+  tiers: [Moderate, High, Prohibited]
+  archetypes: [vendor-embedded-ai-feature, genai-assistant, rag-agency-data, agent-tools-mcp, cloud-hosted-model]
+  scope_domains: [tprm-ai-products, saas-ai-feature-enablement, low-code-agent-platforms]
+profiles: [tprm, aia]
+lifecycle_phases: [design, pre-deployment]
+assessment_objectives:
+  - id: AIRF-TPR-01.a
+    text: >-
+      Determine whether the agency requested and received a completed CSA AI Consensus Assessment
+      Initiative Questionnaire (AI-CAIQ), or an equivalent questionnaire, for the specific product and
+      version in scope.
+  - id: AIRF-TPR-01.b
+    text: >-
+      Determine whether the agency reviewed the vendor's answers against each control that applies to
+      the use case. Determine also whether it recorded each as full credit (verified by the agency),
+      partial credit (vendor statement only), or no credit.
+  - id: AIRF-TPR-01.c
+    text: >-
+      Determine whether every control with only partial credit has an agency check, a contract term,
+      or a documented residual risk.
+  - id: AIRF-TPR-01.d
+    text: >-
+      Determine whether each independent assessment the vendor cites, such as ISO/IEC 42001
+      certification, a SOC 2 Type 2 report, or a FedRAMP authorization, covers the AI product and
+      services in scope.
+questions:
+  - id: AIRF-TPR-01.q1
+    text: Has the vendor given you a completed AI security questionnaire, such as the CSA AI-CAIQ, for this product?
+    answer_type: yes-no-unsure
+  - id: AIRF-TPR-01.q2
+    text: Which of the vendor's answers has your agency checked for itself?
+    answer_type: text
+    help: For example, admin settings you tested or contract terms you confirmed.
+evidence:
+  - type: vendor-attestation
+    description: >-
+      Completed AI-CAIQ. Answers to A&A-02.1, STA-13.1, and STA-16.1 are the minimum for this control.
+    credit: partial
+    closes_item: false
+  - type: vendor-attestation
+    description: >-
+      Certificates and reports the vendor supplies, such as ISO/IEC 42001, SOC 2 Type 2, or FedRAMP.
+      They earn partial credit, as the AIA tool does today, and items on the tool's never-skip list still need agency evidence.
+    credit: partial
+    closes_item: false
+  - type: agency-test-result
+    description: Agency test of a vendor claim, such as an admin setting or a data retention option.
+    credit: full
+    closes_item: true
+  - type: contract-term
+    description: Signed contract clause that requires the claimed control.
+    credit: full
+    closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+  - {framework: CSA-AICM-1.1.1, ref: STA-16, relationship: subset, verified: true}
+  - {framework: CSA-AICM-1.1.1, ref: STA-13, relationship: related, verified: true}
+  - {framework: CSA-AICM-1.1.1, ref: A&A-02, relationship: related, verified: true}
+  - {framework: NIST-AI-RMF-1.0, ref: GOVERN 6.1, relationship: related, verified: true}
+  - {framework: NIST-AI-RMF-1.0, ref: MANAGE 3.1, relationship: subset, verified: true}
+  - {framework: NIST-AI-600-1, ref: GV-6.1-006, relationship: related, verified: true}
+  - {framework: NIST-AI-600-1, ref: MG-3.1-005, relationship: related, verified: true}
+  - {framework: NIST-CSF-2.0, ref: GV.SC-06, relationship: subset, verified: true}
+  - {framework: NIST-CSF-2.0, ref: GV.SC-07, relationship: related, verified: true}
+  - {framework: OWASP-LLM-2026, ref: "LLM04:2026", relationship: related, verified: true}
+  - {framework: OWASP-ASI-2026, ref: ASI04, relationship: related, verified: true}
+  - {framework: MD-SFP, ref: § 3.5-805(a), relationship: related, verified: true, note: Procurement gate.}
+  - framework: MD-RAI-POLICY
+    ref: "Heading: Policy"
+    relationship: superset
+    verified: true
+    note: "'Obtain technical documentation (e.g., the specific model used by the AI system, cyber risk mitigations taken by the vendor) about AI systems as part of due diligence and oversight;' and 'Require contractors to comply with the requirements of the State's Responsible AI Policy;'"
+  - framework: MD-RAI-GUIDANCE
+    ref: "Heading: Considerations During Procurement"
+    relationship: related
+    verified: true
+    note: "'Intake should happen in parallel with procurement processes - start an intake process when considering moving forwards with procurement.'"
+  - framework: MD-POL-203-01
+    ref: "§200.2.12"
+    relationship: related
+    verified: true
+    note: "Use cases 'shall be reviewed for compliance with data protection policies and assurance that the tool is not exposing non-public data for external model training (i.e., utilizes a private tenant).'"
+  - framework: MD-POL-203-01
+    ref: "§200.2.11"
+    relationship: related
+    verified: true
+    note: "SaaS and PaaS must be 'evaluated by DoIT for compliance with published State IT security policy, regulatory requirements, and DoIT technology standards prior to acquisition.'"

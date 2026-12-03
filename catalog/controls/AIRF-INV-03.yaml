@@ -1,0 +1,64 @@
+id: AIRF-INV-03
+title: Mark inventory details that could put State systems at risk
+family: INV
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must mark inventory details that could weaken State system security if published. DoIT will withhold
+  them from the public inventory.
+applicability:
+  tiers:
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-INV-03.a
+  text: >-
+    Determine whether the agency reviewed its inventory entry for details about the safety and security of State
+    systems.
+- id: AIRF-INV-03.b
+  text: >-
+    Determine whether details likely to compromise a system's security or integrity are marked so DoIT can withhold
+    them under § 3.5-803(d)(1).
+- id: AIRF-INV-03.c
+  text: >-
+    Determine whether marked details remain available to the Governor, members of the General Assembly, and law
+    enforcement on request (§ 3.5-803(d)(2)).
+questions:
+- id: AIRF-INV-03.q1
+  text: Does the inventory entry include security details that should not be public?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Inventory entry with sensitive fields marked.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-SFP
+  ref: § 3.5-803(d)
+  relationship: equivalent
+  verified: true
+- framework: MD-SFP
+  ref: § 3.5-803(c)
+  relationship: related
+  verified: true
+  note: DoIT publishes the aggregated statewide inventory.
+- framework: MD-RAI-POLICY
+  ref: 'Heading: Public Records and Transparency'
+  relationship: related
+  verified: true
+  note: >-
+    Use cases tied to State system security are excluded 'if disclosing this information could compromise system
+    security or integrity.'

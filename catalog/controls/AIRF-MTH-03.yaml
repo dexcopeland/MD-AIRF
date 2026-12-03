@@ -1,0 +1,59 @@
+id: AIRF-MTH-03
+title: Prevent tool name collisions and shadowing
+family: MTH
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group F (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must check that tool names do not collide with other servers' tools. One server must not change how
+  another server's tools behave.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MTH-03.a
+  text: >-
+    Determine whether tool names are unique across the servers enabled together in each AI app.
+- id: AIRF-MTH-03.b
+  text: Determine whether any tool description references or redefines tools from another server.
+questions:
+- id: AIRF-MTH-03.q1
+  text: Will this server be used alongside other MCP servers in the same app?
+  answer_type: yes-no-unsure
+evidence:
+- type: assessor-review
+  description: Name collision check across enabled servers.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: OWASP-ASI-2026
+  ref: ASI04
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM01:2026
+  relationship: related
+  verified: true
+- framework: CSA-MAESTRO
+  ref: Cross-Layer
+  relationship: related
+  verified: true

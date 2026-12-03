@@ -1,0 +1,70 @@
+id: AIRF-SDL-02
+title: Build AI apps with a secure development process
+family: SDL
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must build AI apps with a secure development process. Include security needs, reviews, and tests at
+  each stage.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  - agency-trained-model
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+profiles:
+- aia
+- mcp-build
+lifecycle_phases:
+- design
+- build
+assessment_objectives:
+- id: AIRF-SDL-02.a
+  text: >-
+    Determine whether the team follows a documented secure development lifecycle that covers AI-specific risks.
+- id: AIRF-SDL-02.b
+  text: >-
+    Determine whether security requirements, design review, code review, and testing are recorded for this system.
+questions:
+- id: AIRF-SDL-02.q1
+  text: Does your team follow a written secure development process for this AI?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Secure development procedure and records for this system.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: AIS-04
+  relationship: equivalent
+  verified: true
+- framework: NIST-SSDF-1.1
+  ref: PO.1.1
+  relationship: related
+  verified: true
+- framework: NIST-SSDF-1.1
+  ref: PW.1.1
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.PS-06
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 1.6
+  relationship: related
+  verified: true

@@ -1,0 +1,54 @@
+id: AIRF-MBA-02
+title: Test that one tenant cannot see another's data
+family: MBA
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must test that users and tenants cannot reach each other's data through the server.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-built-mcp-server
+  scope_domains:
+  - mcp-development
+profiles:
+- mcp-build
+lifecycle_phases:
+- build
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MBA-02.a
+  text: Determine whether tests try cross-user and cross-tenant access through each tool.
+- id: AIRF-MBA-02.b
+  text: Determine whether results show isolation holds.
+questions:
+- id: AIRF-MBA-02.q1
+  text: Will more than one user or agency share this server?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-test-result
+  description: Isolation test results.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  critical_when: One tenant or user can read another's data through the server.
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: I&S-06
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-07
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.DS-01
+  relationship: related
+  verified: true

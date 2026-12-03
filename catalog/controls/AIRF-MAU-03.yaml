@@ -1,0 +1,73 @@
+id: AIRF-MAU-03
+title: Store MCP credentials safely and rotate them
+family: MAU
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group C (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must keep MCP credentials in a secrets manager, never in plain configuration files. Rotate API keys
+  and tokens at least every 30 days.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- build
+- operate
+assessment_objectives:
+- id: AIRF-MAU-03.a
+  text: >-
+    Determine whether OAuth tokens stay in the AI app or an operating system keychain, and other credentials in
+    an approved secret store.
+- id: AIRF-MAU-03.b
+  text: >-
+    Determine whether personal access tokens are fine-grained, tied to one person, and expire within 30 days.
+- id: AIRF-MAU-03.c
+  text: Determine whether API keys are per user or service and rotated at least every 30 days.
+questions:
+- id: AIRF-MAU-03.q1
+  text: Where are this server's keys or tokens stored?
+  answer_type: text
+evidence:
+- type: configuration-export
+  description: Secret store and expiry settings.
+  credit: full
+  closes_item: true
+- type: source-code-review
+  description: Config review showing no plaintext secrets.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  critical_when: State credentials sit in plaintext MCP configuration files.
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.2
+  relationship: equivalent
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: IAM-14
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: CEK-12
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.AA-01
+  relationship: related
+  verified: true

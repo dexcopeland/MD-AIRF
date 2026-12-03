@@ -1,0 +1,76 @@
+id: AIRF-INV-01
+title: Record each high-risk AI system in the agency inventory
+family: INV
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must list each high-risk AI system in its inventory. Record the name, vendor, capabilities, purpose,
+  and intended uses.
+applicability:
+  tiers:
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-INV-01.a
+  text: >-
+    Determine whether the system appears in the agency's high-risk AI inventory sent to DoIT in the format DoIT
+    requires.
+- id: AIRF-INV-01.b
+  text: >-
+    Determine whether the entry records the system name, the vendor if any, a description of capabilities, and the
+    purpose and intended uses (§ 3.5-803(b)(1) to (4)).
+- id: AIRF-INV-01.c
+  text: >-
+    Determine whether the entry states whether the system makes a decision on its own or informs a person's decision
+    (§ 3.5-803(b)(6)).
+questions:
+- id: AIRF-INV-01.q1
+  text: Is this system listed in your agency's AI inventory with its purpose and vendor?
+  answer_type: yes-no-unsure
+- id: AIRF-INV-01.q2
+  text: Does the AI make the decision, or does it help a person decide?
+  answer_type: choice
+  options:
+  - The AI decides
+  - A person decides with AI help
+  - Not used for decisions
+evidence:
+- type: agency-record
+  description: The inventory entry as sent to DoIT.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-SFP
+  ref: § 3.5-803(a)
+  relationship: related
+  verified: true
+- framework: MD-SFP
+  ref: § 3.5-803(b)
+  relationship: subset
+  verified: true
+  note: Covers (b)(1) to (4) and (b)(6). AIRF-INV-02 covers (b)(5) and (b)(7).
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 1.6
+  relationship: subset
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.AM-02
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-03
+  relationship: related
+  verified: true

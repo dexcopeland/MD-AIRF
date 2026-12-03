@@ -1,0 +1,52 @@
+id: AIRF-MBL-02
+title: Limit request size, run time, and cost
+family: MBL
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must limit the size, run time, and cost of each tool call. Stop calls that go over the limits.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-built-mcp-server
+  scope_domains:
+  - mcp-development
+profiles:
+- mcp-build
+lifecycle_phases:
+- build
+assessment_objectives:
+- id: AIRF-MBL-02.a
+  text: Determine whether input and output size, timeouts, and cost limits are enforced per call.
+- id: AIRF-MBL-02.b
+  text: Determine whether long or expensive calls stop cleanly.
+questions:
+- id: AIRF-MBL-02.q1
+  text: What stops one tool call from running too long or costing too much?
+  answer_type: text
+evidence:
+- type: configuration-export
+  description: Limit settings.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Limit tests.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: OWASP-LLM-2026
+  ref: LLM06:2026
+  relationship: equivalent
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: I&S-02
+  relationship: related
+  verified: true

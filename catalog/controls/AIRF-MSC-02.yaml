@@ -1,0 +1,81 @@
+id: AIRF-MSC-02
+title: Check the server's supply chain
+family: MSC
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group G (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must check the server's dependencies for known flaws. Check signatures, provenance, and project health
+  where they exist.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-MSC-02.a
+  text: >-
+    Determine whether dependencies were scanned for known vulnerabilities, with results recorded.
+- id: AIRF-MSC-02.b
+  text: >-
+    Determine whether release signatures or provenance and project health scores were checked where available.
+questions:
+- id: AIRF-MSC-02.q1
+  text: Were the server's dependencies scanned for known flaws?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-test-result
+  description: Dependency scan.
+  credit: full
+  closes_item: true
+- type: assessor-review
+  description: Provenance and health check.
+  credit: full
+  closes_item: true
+- type: vendor-attestation
+  description: Publisher security claims.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: TVM-03
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: TVM-06
+  relationship: related
+  verified: true
+- framework: NIST-SSDF-1.1
+  ref: PW.4.4
+  relationship: related
+  verified: true
+- framework: NIST-SSDF-1.1
+  ref: PS.2.1
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.SC-07
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM03:2026
+  relationship: related
+  verified: true

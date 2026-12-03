@@ -1,0 +1,121 @@
+# MD-AIRF MCP safety score (1-10; a higher score means safer). Catalog 0.3.0.
+# This replaces MCP Audit Bot's "start at 5, then add or subtract a point per factor" method
+# with a score computed from control results. The caps and the confidence rules come from
+# the bot's current method, and Dex's decisions of 2026-11-30 (MCP Audit Bot method notes, section 2; not published).
+status: >-
+  APPROVED by Dex-Xavier Copeland on 2026-12-02: the score formula, severity weights, reviewer adjustment,
+  verdict table, and limited pilot requirements. Still DRAFT: the 25 percent Low-confidence threshold.
+approved:
+  by: Dex-Xavier Copeland, DoIT Office of Security Management
+  date: 2026-12-02
+  catalog_version: 0.2.0
+  items: [result_credit, severity_weight, base_score, reviewer_adjustment, verdict_table, limited_pilot]
+applies_to_profiles: [mcp-consume, mcp-build]
+inputs:
+  controls: >-
+    Every control with severity.mcp_scoring.in_scope = true that applies to the server
+    (see rules/applicability.md).
+
+result_credit:            # credit each control result earns
+  pass: 1.0
+  partial: 0.5            # for example, vendor documentation only (vendor evidence never closes an item)
+  fail: 0.0
+  unverified: 0.0         # absence of evidence counts as a fail; if the agency can confirm it, it becomes an admin check
+  not-applicable: null    # dropped from the sum and from the total weight
+
+severity_weight:          # weight = severity_weight[level], unless the control sets weight_override with a reason
+  Critical: 4
+  High: 3
+  Medium: 2
+  Low: 1
+
+finding_severity:
+  rule: >-
+    A control with a result of fail, partial, or unverified is an open finding at the control's
+    severity level. If the control's critical_when condition is true, the finding is Critical.
+
+base_score:
+  formula: "base = 1 + 9 * sum(weight * credit) / sum(weight)"
+  rounding: round half up to a whole number
+  range: [1, 10]
+
+caps:                     # apply every cap that fits; the lowest one wins
+  - id: CAP-CRIT-OPEN
+    when: An open Critical finding is not mitigated.
+    max_score: 3
+  - id: CAP-CRIT-MITIGATED
+    when: >-
+      Every Critical finding is mitigated, either by an admin-enforced Deny on the tool in every AI app that
+      runs the server, or by a compensating control the assessor has verified. An AI app that cannot
+      enforce the Deny is not approved for that server.
+    max_score: 5
+    example: A tool that runs arbitrary code, denied by an admin setting in every AI app allowed to use the server.
+  - id: CAP-HIGH-2
+    when: Two or more High findings are open.
+    max_score: 6
+
+reviewer_adjustment:      # keeps the room for judgment the bot has today
+  allowed: [-1, 0, 1]
+  rules:
+    - A written reason is required and goes in the "How we reached the score" table.
+    - The adjustment cannot raise the score above any cap.
+  status: approved
+
+confidence:               # always reported next to the score
+  High: The assessor reviewed source code for the deployed version, and no in-scope control is unverified.
+  Medium: >-
+    The source is closed, or the deployed version cannot be tied to the reviewed code, or at least one
+    in-scope control is unverified. (All 12 current MCP Audit Bot audits are Medium.)
+  Low: More than 25 percent of the in-scope weight is unverified.
+  low_threshold_status: DRAFT - the 25 percent threshold is not yet approved
+
+data_level:               # set apart from the score; the score never sets the data level
+  rule: >-
+    The highest data level whose gates all pass, and no higher than the AI app tenant's approved level
+    or the level the agency's authorizing official and data owner approve. The gates are in draft MCP
+    Guidance Card v3.0 section 3.3, which is not adopted.
+
+verdict_table:            # Calibrated against 12 internal audits dated 11-30-2026. Server names and scores are kept out of this public repo.
+  status: approved
+  rows:
+    - score: "7-10"
+      verdict: Approve with standard controls
+      calibration: 1 of the 12 audits
+    - score: "5-6"
+      verdict: Approve with conditions
+      calibration: 8 of the 12 audits
+    - score: "4"
+      verdict: Approve with conditions as a limited pilot
+      requires: limited_pilot     # an approved pilot plan before the pilot starts (control AIRF-GOV-02)
+      calibration: 2 of the 12 audits
+    - score: "1-3"
+      verdict: Not approved
+      calibration: 1 of the 12 audits
+  overrides:
+    - An open, unmitigated Critical finding always means Not approved.
+    - OSM makes the final decision. The verdict is a recommendation.
+
+limited_pilot:            # score 4. Control AIRF-GOV-02 checks this.
+  status: approved
+  plan_required_before_start: true
+  plan_must_include:
+    scope: What is tested, which tools are allowed, and which AI apps are used.
+    testers: The named users who take part. Nobody else may use the server during the pilot.
+    data: Level 1 data or test data only.
+    duration: A fixed start and end date. The pilot can run for 90 days at most.
+    exit_criteria: >-
+      The results that would move the server to Approve with conditions (score 5) or higher. This is usually
+      a list of named open controls that must be closed.
+    early_stop: The events that end the pilot early, such as a security incident, Level 2 or higher data in use, or a new critical finding.
+    end_of_pilot_rescore: The date of the required re-score.
+  max_duration_days: 90
+  extensions: none            # no indefinite pilots
+  at_pilot_end:
+    - Re-score the server under this file. The re-score is required.
+    - If the new score is 5 or higher, apply the verdict for that score.
+    - If the score is still 4 or lower, the pilot ends and the server is Not approved. Any new pilot needs a new plan, new exit criteria, and OSM approval.
+  early_stop_result: Stop use, remove the server from the AI apps, and re-score before any new pilot.
+
+open_items:
+  - Re-score the 12 audits with this formula and compare the results with the bot's scores before release 1.0.0.
+  - Approve the 25 percent Low-confidence threshold (still DRAFT).

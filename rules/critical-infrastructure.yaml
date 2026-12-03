@@ -1,0 +1,29 @@
+# Critical infrastructure list for AIRF-IMP-05 (catalog 0.3.0).
+# tools/validate.py checks that the AIRF-IMP-05.q1 options match this list, plus "None".
+cisa_sectors:
+  source: >-
+    CISA, "Critical Infrastructure Sectors" (https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors),
+    read 2026-12-02. The 16 sectors named under PPD-21.
+  sectors:
+    - Chemical
+    - Commercial Facilities
+    - Communications
+    - Critical Manufacturing
+    - Dams
+    - Defense Industrial Base
+    - Emergency Services
+    - Energy
+    - Financial Services
+    - Food and Agriculture
+    - Government Services and Facilities
+    - Healthcare and Public Health
+    - Information Technology
+    - Nuclear Reactors, Materials, and Waste
+    - Transportation Systems
+    - Water and Wastewater
+state_operations:
+  - name: State critical government operations
+    meaning: >-
+      DRAFT. A State service the agency must keep running, such as its essential functions in its continuity of
+      operations plan. MD-AIRF found no published State list. Dex to confirm the source.
+    status: open-item

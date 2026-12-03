@@ -1,0 +1,76 @@
+id: AIRF-TPR-05
+title: Check privacy and legal compliance when buying high-risk AI
+family: TPR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must check that high-risk AI it buys protects data privacy and meets the laws that apply.
+applicability:
+  tiers:
+  - High
+  - Prohibited
+  archetypes:
+  - vendor-embedded-ai-feature
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  scope_domains:
+  - tprm-ai-products
+  - saas-ai-feature-enablement
+profiles:
+- tprm
+- aia
+lifecycle_phases:
+- design
+- pre-deployment
+assessment_objectives:
+- id: AIRF-TPR-05.a
+  text: >-
+    Determine whether the procurement followed DoIT guidance on buying high-risk AI that ensures data privacy and
+    legal compliance.
+- id: AIRF-TPR-05.b
+  text: >-
+    Determine whether laws that apply to the data, such as HIPAA, FERPA, IRS Publication 1075, or CJIS, are listed
+    with how the vendor meets each.
+questions:
+- id: AIRF-TPR-05.q1
+  text: Which privacy laws apply to this AI's data, and how does the vendor meet them?
+  answer_type: text
+evidence:
+- type: agency-record
+  description: Privacy and legal review in the procurement file.
+  credit: full
+  closes_item: true
+- type: independent-assessment
+  description: Third-party compliance report.
+  credit: full
+  closes_item: true
+- type: vendor-attestation
+  description: Vendor compliance claims.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-SFP
+  ref: § 3.5-804(b)(5)
+  relationship: related
+  verified: true
+  note: >-
+    DoIT must guide agencies on procuring high-risk AI 'that ensures data privacy and compliance with applicable
+    statutes and regulations.'
+- framework: CSA-AICM-1.1.1
+  ref: GRC-07
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.OC-03
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Data Privacy'
+  relationship: related
+  verified: true

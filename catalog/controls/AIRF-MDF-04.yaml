@@ -1,0 +1,79 @@
+id: AIRF-MDF-04
+title: Pass every gate for the server's data level
+family: MDF
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group E (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must confirm the MCP server passes every gate for its data level before approval. Each level adds
+  gates to the one below it.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MDF-04.a
+  text: >-
+    Determine whether all Level 1 gates pass: known publisher, HTTPS, side effects known, untrusted outputs, no
+    uncleared critical finding, admin-managed, change baseline, OSM approval and registry entry.
+- id: AIRF-MDF-04.b
+  text: >-
+    Determine whether Level 2 adds AO and Data Owner approval, no outside training, encryption, data terms, provider
+    assurance, OAuth or SSO, and tool-call logs.
+- id: AIRF-MDF-04.c
+  text: >-
+    Determine whether Level 3 adds OAuth tied to State identity, a data agreement, a PTA, a retention schedule,
+    a risk assessment for high-risk systems, and central logs; and Level 4 adds the governing rule's controls.
+questions:
+- id: AIRF-MDF-04.q1
+  text: Does this server meet every gate for the data level you want?
+  answer_type: yes-no-unsure
+evidence:
+- type: assessor-review
+  description: Gate checklist in the audit.
+  credit: full
+  closes_item: true
+- type: independent-assessment
+  description: Provider assurance report.
+  credit: full
+  closes_item: true
+- type: vendor-attestation
+  description: Vendor claims about each gate.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  critical_when: Level 4 use on a shared public server.
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.3
+  relationship: equivalent
+  verified: true
+- framework: MD-DCP
+  ref: Level 3
+  relationship: related
+  verified: true
+- framework: MD-DCP
+  ref: Level 4
+  relationship: related
+  verified: true
+- framework: MD-POL-203-01
+  ref: §200.2.12
+  relationship: related
+  verified: true

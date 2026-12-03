@@ -1,0 +1,57 @@
+id: AIRF-MHE-02
+title: Confirm each app's settings work, with a fallback
+family: MHE
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group H (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must confirm each app's MCP settings work as expected. Where an admin control is missing, use a documented
+  fallback.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - tprm-ai-products
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+lifecycle_phases:
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MHE-02.a
+  text: Determine whether a test confirmed each tool setting is enforced in each app.
+- id: AIRF-MHE-02.b
+  text: >-
+    Determine whether apps lacking per-tool admin control use a fallback, such as a gateway or not enabling the
+    server.
+questions:
+- id: AIRF-MHE-02.q1
+  text: Did you test that the Deny and Ask settings work in each app?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-test-result
+  description: Settings test.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: App vendor admin documentation.
+  credit: partial
+  closes_item: false
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.7
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.IM-02
+  relationship: related
+  verified: true

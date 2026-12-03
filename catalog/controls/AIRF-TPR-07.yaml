@@ -1,0 +1,76 @@
+id: AIRF-TPR-07
+title: Know the vendor's model providers and sub-processors
+family: TPR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must know which model providers and sub-processors handle State data. Require notice before the vendor
+  adds or changes one.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - vendor-embedded-ai-feature
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  scope_domains:
+  - tprm-ai-products
+  - saas-ai-feature-enablement
+profiles:
+- tprm
+- aia
+- mcp-consume
+lifecycle_phases:
+- design
+- operate
+assessment_objectives:
+- id: AIRF-TPR-07.a
+  text: >-
+    Determine whether the vendor disclosed each model provider and sub-processor and where each processes data.
+- id: AIRF-TPR-07.b
+  text: >-
+    Determine whether the agency gets notice before a model provider or sub-processor changes, and treats it as
+    a reassessment trigger.
+questions:
+- id: AIRF-TPR-07.q1
+  text: Which companies besides the vendor will process your data through this AI?
+  answer_type: text
+evidence:
+- type: vendor-documentation
+  description: Sub-processor list.
+  credit: partial
+  closes_item: false
+- type: contract-term
+  description: Contract notice term.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: DSP-14
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: STA-08
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.SC-04
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 6.1
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Value Chain and Component Integration'
+  relationship: related
+  verified: true

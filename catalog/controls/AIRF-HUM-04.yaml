@@ -1,0 +1,57 @@
+id: AIRF-HUM-04
+title: Support notice and opt-out for people a high-risk AI may have harmed
+family: HUM
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must help DoIT notify people a high-risk AI may have harmed. Tell them how to opt out of the system.
+applicability:
+  tiers:
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-HUM-04.a
+  text: >-
+    Determine whether the agency can identify people affected by a given AI output or decision.
+- id: AIRF-HUM-04.b
+  text: >-
+    Determine whether the agency has a way to opt people out of the system and serve them another way.
+- id: AIRF-HUM-04.c
+  text: >-
+    Determine whether the agency reports possible harm to DoIT so DoIT can notify people under § 3.5-804(b)(4).
+questions:
+- id: AIRF-HUM-04.q1
+  text: If the AI harms someone, can you find them and offer a non-AI option?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Notice and opt-out procedure.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-SFP
+  ref: § 3.5-804(b)(4)
+  relationship: subset
+  verified: true
+- framework: MD-RAI-POLICY
+  ref: 'Heading: Sunset Procedures'
+  relationship: related
+  verified: true
+  note: >-
+    'impacted individuals must be provided with notification of the finding and the ability to opt out'
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 4.3
+  relationship: related
+  verified: true

@@ -1,0 +1,72 @@
+id: AIRF-GOV-05
+title: Have the agency head accept any remaining risk in writing
+family: GOV
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must write down the risks that remain after mitigation. The agency head must accept them in writing,
+  with DoIT concurrence, before launch.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- mcp-consume
+- mcp-build
+- tprm
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-GOV-05.a
+  text: >-
+    Determine whether the assessment lists each residual risk, its rating, and the reason it was not fully mitigated.
+- id: AIRF-GOV-05.b
+  text: >-
+    Determine whether the agency head, or a delegate named in writing, signed acceptance of the residual risks before
+    deployment.
+- id: AIRF-GOV-05.c
+  text: Determine whether DoIT concurred in writing, and whether the acceptance has a review date.
+questions:
+- id: AIRF-GOV-05.q1
+  text: Has your agency head signed off on the risks that remain?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Signed residual risk acceptance with DoIT concurrence.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 1.4
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 2.3
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: GRC-02
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.RM-02
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Value Chain and Component Integration'
+  relationship: related
+  verified: true
+notes: >-
+  Signing authority (agency head with DoIT concurrence) is from the design decisions of 2026-12-02. No published
+  policy text sets it yet.

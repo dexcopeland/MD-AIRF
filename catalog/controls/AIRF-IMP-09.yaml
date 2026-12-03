@@ -1,0 +1,58 @@
+id: AIRF-IMP-09
+title: Weigh the benefits against the risks and non-AI options
+family: IMP
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must compare the AI's benefits and costs with a non-AI option. Record why AI is the right choice.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- design
+assessment_objectives:
+- id: AIRF-IMP-09.a
+  text: >-
+    Determine whether the assessment documents expected benefits, costs, and the cost of AI errors.
+- id: AIRF-IMP-09.b
+  text: >-
+    Determine whether a non-AI alternative was considered, and whether the reason for choosing AI is recorded.
+questions:
+- id: AIRF-IMP-09.q1
+  text: Did you consider a way to solve this problem without AI?
+  answer_type: yes-no
+evidence:
+- type: agency-record
+  description: Benefit and alternative analysis.
+  credit: full
+  closes_item: true
+severity:
+  level: Low
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 3.1
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 3.2
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 2.1
+  relationship: related
+  verified: true
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: First Steps for Agencies Exploring AI'
+  relationship: related
+  verified: true
+  note: Points to CDT's 'To AI or Not to AI' to decide whether AI is the right solution.

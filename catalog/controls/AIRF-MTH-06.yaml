@@ -1,0 +1,61 @@
+id: AIRF-MTH-06
+title: Handle sessions so they cannot be hijacked
+family: MTH
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group F (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must make sure MCP sessions cannot be hijacked. Session IDs must be random, tied to the user, and
+  never used for sign-in.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- build
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MTH-06.a
+  text: >-
+    Determine whether session identifiers are random and bound to the user, and whether servers do not use sessions
+    for authentication.
+- id: AIRF-MTH-06.b
+  text: Determine whether state handles in OAuth flows are protected against hijacking.
+questions:
+- id: AIRF-MTH-06.q1
+  text: Did you check how the server creates and checks session IDs?
+  answer_type: yes-no-unsure
+evidence:
+- type: source-code-review
+  description: Session handling review.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MCP-SPEC-2026-07-28
+  ref: basic/security_best_practices#state-handle-hijacking
+  relationship: equivalent
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: IAM-13
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.AA-03
+  relationship: related
+  verified: true

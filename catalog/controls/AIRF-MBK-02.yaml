@@ -1,0 +1,58 @@
+id: AIRF-MBK-02
+title: Give the server's service identity least privilege
+family: MBK
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must give the server's service identity only the access it needs. Rotate its credentials on a schedule.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-built-mcp-server
+  scope_domains:
+  - mcp-development
+profiles:
+- mcp-build
+lifecycle_phases:
+- build
+- operate
+assessment_objectives:
+- id: AIRF-MBK-02.a
+  text: Determine whether the service identity's permissions match the server's tools.
+- id: AIRF-MBK-02.b
+  text: >-
+    Determine whether its credentials rotate on a set schedule, at least every 30 days for API keys.
+questions:
+- id: AIRF-MBK-02.q1
+  text: What can the server's own account access?
+  answer_type: text
+evidence:
+- type: configuration-export
+  description: Service identity roles.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: IAM-05
+  relationship: equivalent
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: IAM-18
+  relationship: related
+  verified: true
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.2
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.AA-05
+  relationship: related
+  verified: true

@@ -1,0 +1,19 @@
+# Example: every answer is No and no floor trigger applies. The tier is Low.
+use_case_id: EXAMPLE-0002
+catalog_version: 0.2.0
+screened_on: 2026-12-02
+answers:
+  AIRF-IMP-01.q1: {answer: "No"}
+  AIRF-IMP-01.q2: {answer: "No"}
+floor_triggers:
+  data-level-3-4: false
+  agent-writes-or-acts: false
+  agency-trained-model: false
+  public-facing-assistant: false
+prohibited: {detected: false}
+result:
+  tier: Low
+  approval_blocked: false
+  deployment_blocked: false
+  high_risk_assessment_started: false
+follow_ups: []

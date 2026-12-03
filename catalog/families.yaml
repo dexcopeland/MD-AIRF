@@ -1,0 +1,160 @@
+# MD-AIRF control families (PROPOSED, catalog 0.1.0; profiles updated in 0.3.0).
+# prefix: the <FAM> part of AIRF-<FAM>-NN.
+# ai_rmf: the NIST AI RMF 1.0 functions the family mainly supports.
+# profiles: the assessment profiles that pull controls from the family.
+# derived_from: where an MCP family came from (MCP Audit Bot method notes, section 3; not published).
+families:
+
+  # ---------- Core AI governance and impact ----------
+  - prefix: GOV
+    name: Governance and accountability
+    purpose: Make sure each AI use case has an owner, a record, and a clear decision path.
+    ai_rmf: [Govern]
+    profiles: [srb-intake, aia, mcp-consume, mcp-build, tprm]
+  - prefix: INV
+    name: Inventory and public reporting
+    purpose: Keep the State AI inventory complete and correct, and keep sensitive details out of public view.
+    ai_rmf: [Govern]
+    profiles: [srb-intake, aia, mcp-consume, tprm]
+  - prefix: TIR
+    name: Risk tier and archetype screening
+    purpose: Set the risk tier and the AI type for each use case so each assessment asks only what applies.
+    ai_rmf: [Map]
+    profiles: [srb-intake, aia, tprm]
+  - prefix: IMP
+    name: Rights, safety, and critical infrastructure impact
+    purpose: Find out whether AI could affect people's rights, their safety, or critical services, and assess that impact before launch.
+    ai_rmf: [Map, Measure, Manage]
+    profiles: [srb-intake, aia, tprm]
+  - prefix: DAT
+    name: Data protection and classification
+    purpose: Match each AI data flow to its DoIT data level and protect it to that level.
+    ai_rmf: [Map, Manage]
+    profiles: [srb-intake, aia, mcp-consume, mcp-build, tprm]
+  - prefix: HUM
+    name: Human oversight, notice, and opt-out
+    purpose: Keep a person in control of decisions that matter, and tell people when AI affects them.
+    ai_rmf: [Map, Manage]
+    profiles: [aia]
+  - prefix: TEV
+    name: Testing, evaluation, and monitoring
+    purpose: Test AI before launch and watch how it behaves in use.
+    ai_rmf: [Measure, Manage]
+    profiles: [aia, mcp-build, tprm]
+  - prefix: TPR
+    name: Third-party AI risk
+    purpose: Check vendor AI products and AI integrations before the State buys or connects them.
+    ai_rmf: [Govern, Manage]
+    profiles: [tprm, aia, mcp-consume]
+  - prefix: SAS
+    name: SaaS AI feature enablement
+    purpose: Review new AI features before anyone turns them on in software the State already approved.
+    ai_rmf: [Govern, Manage]
+    profiles: [srb-intake, aia, tprm]
+  - prefix: SDL
+    name: Secure AI development lifecycle
+    purpose: Build AI apps safely on models the agency trains or runs on Bedrock, Vertex AI, or Azure AI Foundry.
+    ai_rmf: [Map, Measure, Manage]
+    profiles: [aia, mcp-build]
+  - prefix: MDL
+    name: Model and platform security
+    purpose: Protect the models, training data, and cloud AI platform settings the agency controls.
+    ai_rmf: [Measure, Manage]
+    profiles: [aia]
+  - prefix: AGT
+    name: Agents and low-code agent platforms
+    purpose: Limit what AI agents can do on their own. This includes agents built in low-code tools such as Copilot Studio.
+    ai_rmf: [Map, Manage]
+    profiles: [aia, mcp-consume]
+  - prefix: INC
+    name: Incidents, change, and reassessment
+    purpose: Respond to AI incidents, and reassess when the AI or its use changes.
+    ai_rmf: [Manage]
+    profiles: [srb-intake, aia, mcp-consume, mcp-build, tprm]
+
+  # ---------- MCP: connecting to a server (from MCP Audit Bot check groups A-H) ----------
+  - prefix: MPV
+    name: MCP server identity and provenance
+    purpose: Confirm exactly which server, publisher, and version you are approving, and spot look-alike servers.
+    ai_rmf: [Map, Govern]
+    profiles: [mcp-consume, mcp-build]
+    derived_from: MCP Audit Bot group A (identity and provenance)
+  - prefix: MTL
+    name: MCP tool capabilities and permissions
+    purpose: List every tool, what it can change, and whether each should be allowed, need approval, or be blocked.
+    ai_rmf: [Map, Manage]
+    profiles: [mcp-consume, mcp-build, aia]
+    derived_from: MCP Audit Bot group B (capability and tools) and the permission rules
+  - prefix: MAU
+    name: MCP sign-in and credentials
+    purpose: Match sign-in to the identity and data level, and handle tokens and keys safely.
+    ai_rmf: [Manage]
+    profiles: [mcp-consume, mcp-build]
+    derived_from: MCP Audit Bot group C (auth and credentials)
+  - prefix: MEP
+    name: MCP enterprise controls and logging
+    purpose: Confirm admins can approve, see, log, and revoke the server for the whole tenant.
+    ai_rmf: [Govern, Manage]
+    profiles: [mcp-consume]
+    derived_from: MCP Audit Bot group D (enterprise posture)
+  - prefix: MDF
+    name: MCP data flows and data level
+    purpose: Find every place data goes through the server and set the highest data level it may handle.
+    ai_rmf: [Map]
+    profiles: [mcp-consume, mcp-build]
+    derived_from: MCP Audit Bot group E (data flows and data classification)
+  - prefix: MTH
+    name: MCP-specific threats
+    purpose: Check for threats unique to MCP, such as tool poisoning, rug pulls, and prompt injection in returned data.
+    ai_rmf: [Measure]
+    profiles: [mcp-consume, mcp-build]
+    derived_from: MCP Audit Bot group F (MCP-specific threats)
+  - prefix: MSC
+    name: MCP supply chain and change detection
+    purpose: Pin versions or endpoints, check signatures and advisories, and catch silent changes.
+    ai_rmf: [Govern, Manage]
+    profiles: [mcp-consume, mcp-build]
+    derived_from: MCP Audit Bot group G (supply chain and change control)
+  - prefix: MHE
+    name: MCP enforcement in AI apps
+    purpose: Turn the approved tool settings into admin settings in each AI app, such as Claude, ChatGPT, Cursor, and VS Code.
+    ai_rmf: [Manage]
+    profiles: [mcp-consume]
+    derived_from: MCP Audit Bot group H (host enforcement)
+
+  # ---------- MCP: building a server (agency-built) ----------
+  - prefix: MBT
+    name: MCP build threat model
+    purpose: Model threats to the server before and during the build.
+    ai_rmf: [Map, Measure]
+    profiles: [mcp-build]
+  - prefix: MBS
+    name: MCP code and dependency scanning
+    purpose: Scan the server's code and dependencies for flaws before each release.
+    ai_rmf: [Measure]
+    profiles: [mcp-build]
+  - prefix: MBK
+    name: MCP secrets management
+    purpose: Keep keys and tokens out of code and config files, and store them in a secrets manager.
+    ai_rmf: [Manage]
+    profiles: [mcp-build]
+  - prefix: MBR
+    name: MCP source control and release integrity
+    purpose: Protect the main branch, sign releases, and publish a software bill of materials (SBOM).
+    ai_rmf: [Govern, Manage]
+    profiles: [mcp-build]
+  - prefix: MBA
+    name: MCP server-side authorization and tenant isolation
+    purpose: Check permissions on the server for every call, and keep each user's and tenant's data apart.
+    ai_rmf: [Manage]
+    profiles: [mcp-build]
+  - prefix: MBL
+    name: MCP rate limits and abuse resistance
+    purpose: Limit how fast and how much the server can be called, so misuse cannot overload it or run up costs.
+    ai_rmf: [Manage]
+    profiles: [mcp-build]
+  - prefix: MBD
+    name: MCP vulnerability disclosure and change notice
+    purpose: Give people a way to report flaws, and warn approved users before the server changes.
+    ai_rmf: [Govern, Manage]
+    profiles: [mcp-build]

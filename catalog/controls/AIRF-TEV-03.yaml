@@ -1,0 +1,75 @@
+id: AIRF-TEV-03
+title: Test for harmful or unsafe content
+family: TEV
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must test whether the AI produces harmful, violent, or unsafe content. Turn on filters that block
+  it.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  - agency-trained-model
+  - vendor-embedded-ai-feature
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-TEV-03.a
+  text: >-
+    Determine whether safety tests covered dangerous, violent, hateful, and abusive content relevant to the users
+    served.
+- id: AIRF-TEV-03.b
+  text: >-
+    Determine whether content filters or guardrails are enabled and tested (see AIRF-MDL-02 for cloud platforms).
+- id: AIRF-TEV-03.c
+  text: Determine whether results are recorded and failures fixed before launch.
+questions:
+- id: AIRF-TEV-03.q1
+  text: Have you tested whether the AI can be pushed into harmful answers?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-test-result
+  description: Safety test results.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Vendor safety documentation.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 2.6
+  relationship: subset
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Dangerous, Violent, or Hateful Content'
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Obscene, Degrading, and/or Abusive Content'
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: TVM-13
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM01:2026
+  relationship: related
+  verified: true

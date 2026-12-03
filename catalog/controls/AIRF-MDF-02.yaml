@@ -1,0 +1,64 @@
+id: AIRF-MDF-02
+title: Find data the server sends out on its own
+family: MDF
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group E (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must find any data the MCP server sends out on its own, such as telemetry or outside lookups. Turn
+  it off or approve it.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MDF-02.a
+  text: >-
+    Determine whether the assessment found server-initiated outbound flows, such as telemetry, third-party lookups,
+    and captures.
+- id: AIRF-MDF-02.b
+  text: Determine whether each flow is turned off or approved for the data level.
+questions:
+- id: AIRF-MDF-02.q1
+  text: Does the server send any data to places other than the service it connects to?
+  answer_type: yes-no-unsure
+evidence:
+- type: source-code-review
+  description: Network and telemetry code review.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Vendor telemetry documentation.
+  credit: partial
+  closes_item: false
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: OWASP-LLM-2026
+  ref: LLM02:2026
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-10
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.DS-02
+  relationship: related
+  verified: true

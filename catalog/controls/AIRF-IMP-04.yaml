@@ -1,0 +1,73 @@
+id: AIRF-IMP-04
+title: Assess the effect on people's safety and well-being
+family: IMP
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must assess how the AI could harm people's safety or well-being. Plan how to prevent each serious
+  harm.
+applicability:
+  tiers:
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- design
+- pre-deployment
+assessment_objectives:
+- id: AIRF-IMP-04.a
+  text: >-
+    Determine whether the impact assessment rates the potential to significantly affect the safety of human life
+    and well-being under § 3.5-801(h).
+- id: AIRF-IMP-04.b
+  text: >-
+    Determine whether the assessment considers harmful, violent, or dangerous outputs and over-reliance by staff.
+- id: AIRF-IMP-04.c
+  text: Determine whether each serious harm has a mitigation, a fallback, and a stop condition.
+questions:
+- id: AIRF-IMP-04.q1
+  text: Could an AI mistake put someone's health or safety at risk?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Completed impact assessment safety section.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Safety test results (see AIRF-TEV-03).
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-SFP
+  ref: § 3.5-801(h)
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 2.6
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 5.1
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Dangerous, Violent, or Hateful Content'
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Human-AI Configuration'
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: GRC-10
+  relationship: related
+  verified: true

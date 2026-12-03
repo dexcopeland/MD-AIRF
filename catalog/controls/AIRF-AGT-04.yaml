@@ -1,0 +1,68 @@
+id: AIRF-AGT-04
+title: Run agent code in a sandbox
+family: AGT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must run any code an agent writes in a sandbox. The sandbox must keep that code away from State systems
+  and data.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+  - tprm-ai-products
+profiles:
+- aia
+- mcp-consume
+lifecycle_phases:
+- build
+- operate
+assessment_objectives:
+- id: AIRF-AGT-04.a
+  text: >-
+    Determine whether code the agent writes or runs executes in an isolated environment with limited network and
+    file access.
+- id: AIRF-AGT-04.b
+  text: >-
+    Determine whether code execution on staff devices is denied (see AIRF-MTL-02 for MCP tools).
+questions:
+- id: AIRF-AGT-04.q1
+  text: Can the agent write and run code, and where does that code run?
+  answer_type: text
+evidence:
+- type: configuration-export
+  description: Sandbox settings.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Escape tests.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  critical_when: Agent-written code runs on a staff device or State server outside a sandbox.
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: AIS-13
+  relationship: equivalent
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI05
+  relationship: subset
+  verified: true
+- framework: CSA-MAESTRO
+  ref: L4
+  relationship: related
+  verified: true
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.4
+  relationship: related
+  verified: true

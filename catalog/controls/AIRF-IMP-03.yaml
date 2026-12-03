@@ -1,0 +1,78 @@
+id: AIRF-IMP-03
+title: Assess the effect on each kind of right the law protects
+family: IMP
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must assess how the AI could affect civil rights and civil liberties. Also assess effects on equal
+  opportunity, access to critical resources, and privacy.
+applicability:
+  tiers:
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- design
+- pre-deployment
+assessment_objectives:
+- id: AIRF-IMP-03.a
+  text: >-
+    Determine whether the impact assessment rates the likely effect on each category in § 3.5-801(g), with a reason
+    for each rating.
+- id: AIRF-IMP-03.b
+  text: >-
+    Determine whether the assessment names the groups who could be affected and how a wrong output would reach them.
+- id: AIRF-IMP-03.c
+  text: Determine whether each significant effect has a mitigation and an owner.
+questions:
+- id: AIRF-IMP-03.q1
+  text: >-
+    Could a wrong answer from this AI cost someone a benefit, a job, housing, or their privacy?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Completed impact assessment rights section.
+  credit: full
+  closes_item: true
+- type: assessor-review
+  description: Counsel or civil rights office review.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-SFP
+  ref: § 3.5-801(g)
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 5.1
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 2.11
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: GRC-10
+  relationship: subset
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Harmful Bias and Homogenization'
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Data Privacy'
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.OC-03
+  relationship: related
+  verified: true

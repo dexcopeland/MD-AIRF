@@ -1,0 +1,61 @@
+id: AIRF-SDL-08
+title: Limit how much the AI can use and spend
+family: SDL
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must set limits on AI use, such as request rates, token budgets, and spending alerts. This keeps misuse
+  from causing outages or large bills.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  - agency-trained-model
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+profiles:
+- aia
+- mcp-build
+lifecycle_phases:
+- build
+- operate
+assessment_objectives:
+- id: AIRF-SDL-08.a
+  text: >-
+    Determine whether quotas, rate limits, or token budgets are set for users and the application.
+- id: AIRF-SDL-08.b
+  text: >-
+    Determine whether cost and usage alerts notify an owner, and whether runaway loops are stopped.
+questions:
+- id: AIRF-SDL-08.q1
+  text: What stops this AI from running up large costs or overloading the service?
+  answer_type: text
+evidence:
+- type: configuration-export
+  description: Quota, budget, and alert settings.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: OWASP-LLM-2026
+  ref: LLM06:2026
+  relationship: equivalent
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: I&S-02
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.IR-04
+  relationship: related
+  verified: true

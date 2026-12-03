@@ -1,0 +1,73 @@
+id: AIRF-TIR-03
+title: Set the data level for the use case
+family: TIR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must set the highest data level the AI will handle. Count inputs, outputs, logs, and data combined
+  from several sources.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- srb-intake
+- aia
+- tprm
+lifecycle_phases:
+- design
+assessment_objectives:
+- id: AIRF-TIR-03.a
+  text: >-
+    Determine whether the record sets a data level under the DoIT Data Classification Policy for inputs, outputs,
+    and logs.
+- id: AIRF-TIR-03.b
+  text: >-
+    Determine whether the highest of those levels is used, and whether combined data that raises the level was considered.
+- id: AIRF-TIR-03.c
+  text: >-
+    Determine whether the Privacy Threshold Analysis and data owner were consulted to set the level.
+questions:
+- id: AIRF-TIR-03.q1
+  text: What is the most sensitive data the AI will see or produce?
+  answer_type: choice
+  options:
+  - Level 1 Public
+  - Level 2 Protected/Internal Use Only
+  - Level 3 Confidential
+  - Level 4 Restricted
+  - Not sure
+  help: Count what people type in, what the AI returns, and what is logged.
+evidence:
+- type: agency-record
+  description: Data classification record or Privacy Threshold Analysis.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-DCP
+  ref: document
+  relationship: subset
+  verified: true
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: AI Intake Process, Step 1 Risk Classification'
+  relationship: related
+  verified: true
+  note: '''first determine the type of data your AI system will be processing.'''
+- framework: CSA-AICM-1.1.1
+  ref: DSP-04
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.AM-05
+  relationship: related
+  verified: true

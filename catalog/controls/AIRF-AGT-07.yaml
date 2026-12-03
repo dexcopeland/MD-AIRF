@@ -1,0 +1,71 @@
+id: AIRF-AGT-07
+title: Control who can build and publish agents on low-code platforms
+family: AGT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must control who can build and share agents on low-code platforms. Limit which connectors agents may
+  use.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - low-code-agent-platforms
+profiles:
+- aia
+lifecycle_phases:
+- design
+- operate
+assessment_objectives:
+- id: AIRF-AGT-07.a
+  text: >-
+    Determine whether only approved makers can create agents, and whether publishing to others needs admin approval.
+- id: AIRF-AGT-07.b
+  text: >-
+    Determine whether data policies limit agents to approved connectors and block risky connector mixes.
+- id: AIRF-AGT-07.c
+  text: >-
+    Determine whether agents are inventoried with an owner, and whether unowned agents are removed.
+questions:
+- id: AIRF-AGT-07.q1
+  text: Who can build and share agents on your low-code platform?
+  answer_type: text
+evidence:
+- type: configuration-export
+  description: Platform environment, maker, and connector policy settings.
+  credit: full
+  closes_item: true
+- type: agency-record
+  description: Agent inventory.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: UEM-02
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: IAM-05
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.AM-02
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.AA-05
+  relationship: related
+  verified: true
+- framework: CSA-MAESTRO
+  ref: L3
+  relationship: related
+  verified: true

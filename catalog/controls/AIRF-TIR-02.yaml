@@ -1,0 +1,69 @@
+id: AIRF-TIR-02
+title: Choose every AI type that applies to the use case
+family: TIR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must record every AI type the use case includes. A use case can have more than one type.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- srb-intake
+- aia
+lifecycle_phases:
+- design
+assessment_objectives:
+- id: AIRF-TIR-02.a
+  text: >-
+    Determine whether the record lists each archetype that applies: vendor-embedded AI feature, generative AI assistant,
+    AI over agency data, agent with tools or MCP, cloud-hosted model, agency-trained model, or agency-built MCP
+    server.
+- id: AIRF-TIR-02.b
+  text: >-
+    Determine whether the archetypes match the system description, including any tools, agents, or connectors.
+questions:
+- id: AIRF-TIR-02.q1
+  text: Which of these describe your AI?
+  answer_type: multi-choice
+  options:
+  - AI feature in a vendor product
+  - AI assistant or chat
+  - AI that answers from agency data
+  - AI agent that uses tools or MCP servers
+  - Model on a cloud AI platform
+  - Model your agency trains or fine-tunes
+  - MCP server your agency builds
+evidence:
+- type: agency-record
+  description: Intake record with archetypes.
+  credit: full
+  closes_item: true
+- type: assessor-review
+  description: Assessor check against the system design.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 2.1
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 4.1
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.AM-02
+  relationship: related
+  verified: true

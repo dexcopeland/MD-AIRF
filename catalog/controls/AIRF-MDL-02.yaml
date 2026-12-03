@@ -1,0 +1,65 @@
+id: AIRF-MDL-02
+title: Turn on the platform's content filters and data-sharing controls
+family: MDL
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must turn on the platform's content filters and guardrails. Turn off any setting that shares prompts
+  or outputs with the provider.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - cloud-hosted-model
+  - agency-trained-model
+  scope_domains:
+  - agency-sdlc
+profiles:
+- aia
+lifecycle_phases:
+- build
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MDL-02.a
+  text: >-
+    Determine whether the platform's content filters or guardrails are enabled at levels that fit the use case.
+- id: AIRF-MDL-02.b
+  text: >-
+    Determine whether provider data sharing, product improvement, or human review of prompts is turned off, or approved
+    in writing.
+questions:
+- id: AIRF-MDL-02.q1
+  text: Are the platform's safety filters on, and is data sharing with the provider off?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Guardrail and data-sharing settings.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Provider's description of abuse monitoring and retention.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: TVM-13
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-12
+  relationship: related
+  verified: true
+- framework: MD-POL-203-01
+  ref: §200.2.12
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Data Privacy'
+  relationship: related
+  verified: true

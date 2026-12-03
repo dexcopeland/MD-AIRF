@@ -1,0 +1,107 @@
+id: AIRF-IMP-01
+title: Decide whether the use case is high-risk under State law
+family: IMP
+status: draft
+catalog_version_added: 0.1.0
+notes: >-
+  Changed in 0.2.0 - answers are Yes, No, or Unknown, and an Unknown sets the tier to Pending (Dex, 2026-12-02).
+  Pending implements the Implementation Guidance "consult with DoIT" path (0.2.2).
+  Level 3 or 4 data is a Moderate floor, not High. This is an intentional deviation from Responsible AI Policy v1.0
+  (Dex, 2026-12-02), to be aligned when the decoupled policy update is adopted.
+statement: >-
+  Your agency must answer every question on the high-risk screen with Yes, No, or Unknown. Any Yes
+  makes the use case high-risk. Any Unknown puts the use case on hold until DoIT helps resolve it.
+applicability:
+  tiers: [Low, Moderate, High, Prohibited]
+  archetypes: [any]
+  scope_domains: [any]
+profiles: [srb-intake, aia, tprm]
+lifecycle_phases: [design, pre-deployment]
+assessment_objectives:
+  - id: AIRF-IMP-01.a
+    text: >-
+      Determine whether the agency assessed the use case against each element of SF&P § 3.5-801(g):
+      civil rights, civil liberties, equal opportunities, access to critical resources, and privacy.
+      Determine also whether it recorded a finding and rationale for each element.
+  - id: AIRF-IMP-01.b
+    text: >-
+      Determine whether the agency assessed the use case against SF&P § 3.5-801(h): the safety of
+      human life, well-being, and critical infrastructure. Critical infrastructure means the federal
+      critical infrastructure sectors plus State critical government operations. Determine also
+      whether it recorded a finding and rationale.
+  - id: AIRF-IMP-01.c
+    text: >-
+      Determine whether the risk tier is High whenever a finding under (a) or (b) is yes, and whether
+      the agency avoided setting High from data classification or any other Moderate floor trigger alone.
+  - id: AIRF-IMP-01.d
+    text: >-
+      Determine whether every screen field has an answer of Yes, No, or Unknown. Determine also whether each
+      Unknown answer has a follow-up item with a named owner and a due date.
+  - id: AIRF-IMP-01.e
+    text: >-
+      Determine whether a screen with any Unknown answer set the tier to "Pending - needs information", did not
+      default to High, and did not start the full high-risk assessment. Determine also whether approval and
+      deployment stayed blocked while the tier was pending.
+  - id: AIRF-IMP-01.f
+    text: >-
+      Determine whether baseline controls ran while the tier was pending, at Moderate if any floor trigger
+      applied. Determine also whether the screen was run again once each Unknown was answered.
+questions:
+  - id: AIRF-IMP-01.q1
+    text: Will the AI's output help decide anything about a person's rights, benefits, opportunities, or privacy?
+    answer_type: yes-no-unknown
+    mandatory: true
+    help: If you don't know yet, answer Unknown. Then name who will work with DoIT to find out, and by what date.
+  - id: AIRF-IMP-01.q2
+    text: Could the AI's output affect someone's safety or well-being, or the running of critical infrastructure or a critical State service?
+    answer_type: yes-no-unknown
+    mandatory: true
+    help: If you don't know yet, answer Unknown. Then name who will work with DoIT to find out, and by what date.
+evidence:
+  - type: agency-record
+    description: >-
+      Completed screen (schema/screen.schema.yaml) with a finding and a reason for each element of
+      § 3.5-801(g) and (h), and a follow-up item for each Unknown.
+    credit: full
+    closes_item: true
+  - type: assessor-review
+    description: OSM or counsel review of the agency's findings.
+    credit: full
+    closes_item: true
+  - type: vendor-documentation
+    description: The vendor's description of intended use. It helps, but only the agency knows how it will use the AI.
+    credit: partial
+    closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+  - framework: MD-SFP
+    ref: § 3.5-801(d)
+    relationship: related
+    verified: true
+    note: DoIT regulations that further define high-risk under (d) were not found. Re-check before release.
+  - {framework: MD-SFP, ref: § 3.5-801(g), relationship: related, verified: true, note: The control applies this definition.}
+  - {framework: MD-SFP, ref: § 3.5-801(h), relationship: related, verified: true, note: The control applies this definition.}
+  - {framework: NIST-AI-RMF-1.0, ref: MAP 1.1, relationship: related, verified: true}
+  - {framework: NIST-AI-RMF-1.0, ref: MAP 5.1, relationship: related, verified: true}
+  - {framework: NIST-AI-600-1, ref: "Risk: Harmful Bias and Homogenization", relationship: related, verified: true}
+  - {framework: NIST-AI-600-1, ref: "Risk: Data Privacy", relationship: related, verified: true}
+  - {framework: CSA-AICM-1.1.1, ref: GRC-10, relationship: related, verified: true}
+  - {framework: NIST-CSF-2.0, ref: GV.OC-03, relationship: related, verified: true}
+  - framework: MD-RAI-POLICY
+    ref: "Heading: AI Risk Classification System"
+    relationship: related
+    verified: true
+    note: "'High-Risk: AI systems that may significantly affect individuals or critical government operations.' The policy also says 'Systems will be considered high-risk if they meet the data classification criteria of Level 3 (Confidential) or 4 (Restricted) Data.' MD-AIRF sets High only by the statutory test. This is an intentional deviation (Dex decision of 2026-12-02), to be aligned when the decoupled policy update is adopted."
+  - framework: MD-RAI-GUIDANCE
+    ref: "Heading: AI Intake Process, Step 1 Risk Classification"
+    relationship: related
+    verified: true
+    note: "'Projects are classified into a risk tier ... initially by the submitting agency.' The guidance also says 'If you're still unsure ... consult with DoIT or default to the higher risk category.' MD-AIRF's Pending tier follows the 'consult with DoIT' path (Dex decision of 2026-12-02)."
+  - framework: MD-POL-203-01
+    ref: "§200.1.8"
+    relationship: related
+    verified: true
+    note: "AI 'shall not be used for official State business without a risk assessment, approval from the SCISO, and authorization under a formal agency-level policy.'"

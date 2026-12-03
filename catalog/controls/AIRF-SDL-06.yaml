@@ -1,0 +1,76 @@
+id: AIRF-SDL-06
+title: Control changes to prompts, models, and data sources
+family: SDL
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must review and approve changes to system prompts, models, tools, and data sources before they reach
+  production.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  - agency-trained-model
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+profiles:
+- aia
+- mcp-build
+lifecycle_phases:
+- build
+- operate
+assessment_objectives:
+- id: AIRF-SDL-06.a
+  text: >-
+    Determine whether prompts, model versions, retrieval sources, and tool settings are version controlled.
+- id: AIRF-SDL-06.b
+  text: >-
+    Determine whether each change was reviewed, tested, and approved, and whether it can be rolled back.
+- id: AIRF-SDL-06.c
+  text: >-
+    Determine whether changes that meet a reassessment trigger (AIRF-INC-04) reopened the assessment.
+questions:
+- id: AIRF-SDL-06.q1
+  text: Can someone change the AI's prompt or model without review?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Change records.
+  credit: full
+  closes_item: true
+- type: source-code-review
+  description: Version history of prompts and configuration.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: CCC-01
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: CCC-04
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: CCC-09
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.PS-01
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.RA-07
+  relationship: related
+  verified: true

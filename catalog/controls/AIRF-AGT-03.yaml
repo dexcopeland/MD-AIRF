@@ -1,0 +1,78 @@
+id: AIRF-AGT-03
+title: Require a person to approve actions that cannot be undone
+family: AGT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must require a person to approve agent actions that send, delete, share, pay, or approve. Block them
+  at Level 3 and 4 unless approved.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+  - tprm-ai-products
+profiles:
+- aia
+- mcp-consume
+lifecycle_phases:
+- design
+- operate
+assessment_objectives:
+- id: AIRF-AGT-03.a
+  text: >-
+    Determine whether irreversible or external agent actions need a person's approval each time.
+- id: AIRF-AGT-03.b
+  text: Determine whether such actions are blocked at Level 3 and 4 unless OSM approved them.
+- id: AIRF-AGT-03.c
+  text: >-
+    Determine whether the approval prompt shows the person what the action will do. (MCP tools: see AIRF-MTL-01.)
+questions:
+- id: AIRF-AGT-03.q1
+  text: Can the agent send, delete, share, pay, or approve anything without a person saying yes?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Approval settings.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Test showing the approval step works.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  critical_when: An agent can take an irreversible action on Level 3 or 4 data with no person's approval.
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: OWASP-ASI-2026
+  ref: ASI02
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM03:2026
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 3.5
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: GRC-15
+  relationship: related
+  verified: true
+- framework: MCP-SPEC-2026-07-28
+  ref: server/tools#user-interaction-model
+  relationship: related
+  verified: true
+  note: '''there SHOULD always be a human in the loop with the ability to deny tool invocations.'''
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.4
+  relationship: related
+  verified: true

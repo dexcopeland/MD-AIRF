@@ -1,0 +1,66 @@
+id: AIRF-SDL-01
+title: Test agency-built AI for security flaws before launch
+family: SDL
+status: draft
+catalog_version_added: 0.1.0
+statement: >-
+  Your agency must test the AI it builds for security flaws before launch.
+  Tests must cover prompt injection and unsafe handling of AI output.
+applicability:
+  tiers: [Moderate, High, Prohibited]
+  archetypes: [genai-assistant, rag-agency-data, agent-tools-mcp, cloud-hosted-model, agency-trained-model, agency-built-mcp-server]
+  scope_domains: [agency-sdlc, mcp-development, low-code-agent-platforms]
+profiles: [aia, mcp-build]
+lifecycle_phases: [build, pre-deployment]
+assessment_objectives:
+  - id: AIRF-SDL-01.a
+    text: >-
+      Determine whether a written test plan names the model, the platform (for example Amazon Bedrock,
+      Google Vertex AI, or Azure AI Foundry), the version under test, and the threats tested. The threats
+      must include direct and indirect prompt injection and improper output handling.
+  - id: AIRF-SDL-01.b
+    text: >-
+      Determine whether tests ran against the configuration to be deployed, including system prompts,
+      retrieval sources, and tool connections. Determine also whether results are recorded against
+      stated pass and fail criteria.
+  - id: AIRF-SDL-01.c
+    text: >-
+      Determine whether each failed test was fixed and retested before deployment, or recorded as an
+      accepted risk by the accountable owner.
+questions:
+  - id: AIRF-SDL-01.q1
+    text: Has your team tested this AI for prompt injection and unsafe output before launch?
+    answer_type: yes-no
+    help: Prompt injection means hidden instructions in text or files that try to take control of the AI.
+  - id: AIRF-SDL-01.q2
+    text: Did the tests use the same setup you will launch, including prompts, data sources, and tools?
+    answer_type: yes-no-unsure
+evidence:
+  - type: agency-test-result
+    description: Test plan and results for the configuration to be deployed.
+    credit: full
+    closes_item: true
+  - type: vendor-documentation
+    description: Documentation of the cloud platform's built-in guardrails. It shows what is available, not that your setup is safe.
+    credit: partial
+    closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+  - {framework: CSA-AICM-1.1.1, ref: AIS-05, relationship: subset, verified: true}
+  - {framework: CSA-AICM-1.1.1, ref: AIS-04, relationship: related, verified: true}
+  - {framework: CSA-AICM-1.1.1, ref: AIS-10, relationship: related, verified: true}
+  - {framework: CSA-AICM-1.1.1, ref: MDS-06, relationship: related, verified: true}
+  - {framework: NIST-AI-RMF-1.0, ref: MEASURE 2.7, relationship: subset, verified: true}
+  - {framework: NIST-AI-600-1, ref: MS-2.7-001, relationship: related, verified: true}
+  - {framework: NIST-AI-600-1, ref: MS-2.7-007, relationship: related, verified: true, note: Red teaming is deferred for the December 31 cycle; targeted tests come first.}
+  - {framework: NIST-CSF-2.0, ref: PR.PS-06, relationship: subset, verified: true}
+  - {framework: OWASP-LLM-2026, ref: "LLM01:2026", relationship: related, verified: true}
+  - {framework: OWASP-LLM-2026, ref: "LLM10:2026", relationship: related, verified: true}
+  - {framework: OWASP-ASI-2026, ref: ASI01, relationship: related, verified: true}
+  - {framework: CSA-MAESTRO, ref: L1, relationship: related, verified: true}
+  - {framework: CSA-MAESTRO, ref: L3, relationship: related, verified: true}
+  - {framework: CSA-MAESTRO, ref: L5, relationship: related, verified: true}
+  - {framework: MD-DCP, ref: document, relationship: related, verified: true}

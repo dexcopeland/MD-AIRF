@@ -1,0 +1,56 @@
+id: AIRF-MBR-02
+title: Sign releases and record how they were built
+family: MBR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must sign each release and record how it was built, so users can check it came from you.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-built-mcp-server
+  scope_domains:
+  - mcp-development
+profiles:
+- mcp-build
+lifecycle_phases:
+- build
+assessment_objectives:
+- id: AIRF-MBR-02.a
+  text: Determine whether releases are signed and include build provenance.
+- id: AIRF-MBR-02.b
+  text: Determine whether users have instructions to verify them.
+questions:
+- id: AIRF-MBR-02.q1
+  text: Are your server's releases signed?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Release signing settings.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Verification check.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: NIST-SSDF-1.1
+  ref: PS.2.1
+  relationship: equivalent
+  verified: true
+- framework: NIST-SSDF-1.1
+  ref: PS.3.1
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.PS-06
+  relationship: related
+  verified: true

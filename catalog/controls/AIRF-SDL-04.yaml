@@ -1,0 +1,78 @@
+id: AIRF-SDL-04
+title: Check AI inputs and outputs before they cause harm
+family: SDL
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must check AI inputs and outputs against set rules. Block or clean output before another system uses
+  it.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  - agency-trained-model
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+profiles:
+- aia
+- mcp-build
+lifecycle_phases:
+- build
+assessment_objectives:
+- id: AIRF-SDL-04.a
+  text: Determine whether inputs are validated for size, type, and known attack patterns.
+- id: AIRF-SDL-04.b
+  text: >-
+    Determine whether outputs are encoded, filtered, or validated before display or use by other systems, such as
+    databases, browsers, or shells.
+- id: AIRF-SDL-04.c
+  text: Determine whether guardrail rules are reviewed when risks or rules change.
+questions:
+- id: AIRF-SDL-04.q1
+  text: Is AI output checked before it goes into another system or a web page?
+  answer_type: yes-no-unsure
+evidence:
+- type: source-code-review
+  description: Validation and output handling code.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Tests of the guardrails.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: AIS-09
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: AIS-10
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: TVM-13
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM10:2026
+  relationship: subset
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM01:2026
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.DS-10
+  relationship: related
+  verified: true

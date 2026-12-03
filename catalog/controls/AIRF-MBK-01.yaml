@@ -1,0 +1,62 @@
+id: AIRF-MBK-01
+title: Keep the server's secrets in a secrets manager
+family: MBK
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must keep the server's secrets in a secrets manager. Scan code and history for leaked secrets.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-built-mcp-server
+  scope_domains:
+  - mcp-development
+profiles:
+- mcp-build
+lifecycle_phases:
+- build
+assessment_objectives:
+- id: AIRF-MBK-01.a
+  text: >-
+    Determine whether secrets are loaded at runtime from a secrets manager, not code or images.
+- id: AIRF-MBK-01.b
+  text: Determine whether secret scanning runs on commits and leaked secrets are rotated.
+questions:
+- id: AIRF-MBK-01.q1
+  text: Where does the server get its passwords and keys?
+  answer_type: text
+evidence:
+- type: configuration-export
+  description: Secrets manager settings.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Secret scan results.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  critical_when: Live secrets are committed to the server's code or images.
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: CEK-12
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: IAM-14
+  relationship: related
+  verified: true
+- framework: NIST-SSDF-1.1
+  ref: PS.1.1
+  relationship: related
+  verified: true
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.2
+  relationship: related
+  verified: true

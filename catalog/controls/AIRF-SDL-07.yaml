@@ -1,0 +1,65 @@
+id: AIRF-SDL-07
+title: Document how the AI system works and its limits
+family: SDL
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must document the AI system's model, data sources, intended use, and known limits. Keep the document
+  current.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  - agency-trained-model
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+profiles:
+- aia
+- mcp-build
+lifecycle_phases:
+- build
+- operate
+assessment_objectives:
+- id: AIRF-SDL-07.a
+  text: >-
+    Determine whether the system documentation names the model and version, data sources, intended uses, out-of-scope
+    uses, and known limits.
+- id: AIRF-SDL-07.b
+  text: Determine whether the documentation was updated after the last significant change.
+questions:
+- id: AIRF-SDL-07.q1
+  text: Is there a current document that explains how this AI works and where it falls short?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: System or model card.
+  credit: full
+  closes_item: true
+severity:
+  level: Low
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: MDS-03
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: MDS-04
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 2.2
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 2.9
+  relationship: related
+  verified: true

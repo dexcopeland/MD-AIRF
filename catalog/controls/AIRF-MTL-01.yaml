@@ -1,0 +1,79 @@
+id: AIRF-MTL-01
+title: Set a default permission for every MCP tool
+family: MTL
+status: draft
+catalog_version_added: 0.1.0
+derived_from: "MCP Audit Bot: group B checks, the permission rules (skill step 8), and the 2026-11-30 decisions"
+statement: >-
+  Your agency must list every tool an MCP server offers. Set each tool to Always allow, Ask every time,
+  or Deny. Admins must enforce these settings in every AI app that uses the server.
+applicability:
+  tiers: [Low, Moderate, High, Prohibited]
+  archetypes: [agent-tools-mcp, agency-built-mcp-server]
+  scope_domains: [tprm-ai-products, mcp-development, low-code-agent-platforms]
+profiles: [mcp-consume, aia]
+lifecycle_phases: [pre-deployment, operate]
+assessment_objectives:
+  - id: AIRF-MTL-01.a
+    text: >-
+      Determine whether the assessment lists every tool, resource, and prompt the server exposes. Determine
+      also whether it classifies each tool's side effect as read-only, reversible write, or irreversible or
+      external action (send, delete, share, approve, export, or run code).
+  - id: AIRF-MTL-01.b
+    text: >-
+      Determine whether each tool has a default that follows these rules. Read-only, low-sensitivity tools
+      may be Always allow. Write tools are Ask. Irreversible or external actions are Ask, and Deny at
+      Levels 3 and 4 unless approved. Tools that run AI-written code on the device are Deny. Tools whose
+      behavior cannot be confirmed count as write tools and are Ask.
+  - id: AIRF-MTL-01.c
+    text: >-
+      Determine whether admin policy enforces the defaults in each approved AI app, using that app's own
+      setting names. Determine also whether any AI app that cannot enforce a required Deny is excluded
+      from the approval.
+  - id: AIRF-MTL-01.d
+    text: >-
+      Determine whether new or changed tools are set to Ask, or blocked, until they are reviewed.
+questions:
+  - id: AIRF-MTL-01.q1
+    text: Can any of this server's tools change, send, delete, or share data, or run code?
+    answer_type: yes-no-unsure
+    help: List those tools by name.
+  - id: AIRF-MTL-01.q2
+    text: Can your AI app admins block a tool, or require approval each time it runs?
+    answer_type: yes-no-unsure
+evidence:
+  - type: source-code-review
+    description: Tool list and side effects taken from the server's source code, with file and line references.
+    credit: full
+    closes_item: true
+  - type: configuration-export
+    description: Admin settings export or screenshots from each AI app that show the enforced defaults.
+    credit: full
+    closes_item: true
+  - type: vendor-documentation
+    description: >-
+      The vendor's tool list and read-only labels (tool annotations). The MCP specification treats
+      annotations as untrusted, so these earn partial credit only.
+    credit: partial
+    closes_item: false
+severity:
+  level: High
+  critical_when: >-
+    A tool runs AI-written code on the device, or takes an irreversible or external action at Level 3 or 4,
+    and no admin-enforced Deny blocks it.
+  mcp_scoring:
+    in_scope: true
+mappings:
+  - {framework: MD-MCP-CARD-V3-DRAFT, ref: §3.4, relationship: equivalent, verified: true, note: Draft card not adopted.}
+  - {framework: MD-MCP-CARD-V2, ref: Section 3, relationship: superset, verified: true, note: v2.0 says only minimum required permissions.}
+  - {framework: CSA-AICM-1.1.1, ref: IAM-18, relationship: subset, verified: true}
+  - {framework: CSA-AICM-1.1.1, ref: IAM-05, relationship: related, verified: true}
+  - {framework: CSA-AICM-1.1.1, ref: AIS-11, relationship: related, verified: true}
+  - {framework: NIST-AI-RMF-1.0, ref: MAP 3.5, relationship: related, verified: true}
+  - {framework: NIST-AI-600-1, ref: "Risk: Human-AI Configuration", relationship: related, verified: true}
+  - {framework: NIST-CSF-2.0, ref: PR.AA-05, relationship: subset, verified: true}
+  - {framework: OWASP-LLM-2026, ref: "LLM03:2026", relationship: related, verified: true}
+  - {framework: OWASP-ASI-2026, ref: ASI02, relationship: related, verified: true}
+  - {framework: OWASP-ASI-2026, ref: ASI05, relationship: related, verified: true}
+  - {framework: CSA-MAESTRO, ref: L3, relationship: related, verified: true}
+  - {framework: CSA-MAESTRO, ref: L7, relationship: related, verified: true}

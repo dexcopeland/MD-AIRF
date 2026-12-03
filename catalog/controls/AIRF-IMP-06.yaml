@@ -1,0 +1,77 @@
+id: AIRF-IMP-06
+title: Test for bias and unfair outcomes
+family: IMP
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must test the AI for bias before launch and on a set schedule. Fix or document any unfair result.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- tprm
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-IMP-06.a
+  text: >-
+    Determine whether fairness tests ran on data like the real population the AI will serve, with groups and measures
+    stated.
+- id: AIRF-IMP-06.b
+  text: >-
+    Determine whether results were compared with stated thresholds, and whether failures were fixed or accepted
+    by the owner.
+- id: AIRF-IMP-06.c
+  text: Determine whether outcome audits repeat on a schedule after launch.
+questions:
+- id: AIRF-IMP-06.q1
+  text: Have you tested whether the AI treats some groups of people worse than others?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-test-result
+  description: Fairness test plan and results.
+  credit: full
+  closes_item: true
+- type: independent-assessment
+  description: Independent bias audit.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Vendor bias testing summary.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: GRC-11
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 2.11
+  relationship: subset
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Harmful Bias and Homogenization'
+  relationship: related
+  verified: true
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: Monitoring and Managing AI Risk'
+  relationship: related
+  verified: true
+  note: '''Regularly audit the outcomes of the AI for fairness and correctness.'''
+- framework: MD-RAI-POLICY
+  ref: 'Heading: Guiding Principles for Responsible AI Systems'
+  relationship: related
+  verified: true
+  note: Equity principle.

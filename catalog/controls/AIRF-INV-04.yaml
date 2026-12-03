@@ -1,0 +1,66 @@
+id: AIRF-INV-04
+title: Keep inventory entries current when AI goes live or changes
+family: INV
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must add an AI use case to the AI inventory once it is in use. Update the entry when the system changes
+  significantly.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- mcp-consume
+- tprm
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-INV-04.a
+  text: >-
+    Determine whether the use case was added to the AI inventory once it was in production or use.
+- id: AIRF-INV-04.b
+  text: >-
+    Determine whether the entry was updated after each significant change, such as a new version, model, or use.
+- id: AIRF-INV-04.c
+  text: >-
+    Determine whether minimal-risk AI tools are also tracked, so they can be reassessed if they fail.
+questions:
+- id: AIRF-INV-04.q1
+  text: When did you last update this use case's inventory entry?
+  answer_type: date
+evidence:
+- type: agency-record
+  description: Inventory entry history.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-RAI-POLICY
+  ref: 'Heading: Policy'
+  relationship: subset
+  verified: true
+  note: '''Add AI use cases to the AI inventory once in production or use'''
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: Monitoring and Managing AI Risk'
+  relationship: related
+  verified: true
+  note: '''Continue to update the public AI inventory with current information about the system'''
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 1.6
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.AM-02
+  relationship: related
+  verified: true

@@ -1,0 +1,57 @@
+id: AIRF-MHE-01
+title: Set up the server in each AI app with admin controls
+family: MHE
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group H (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must set up the server in each approved AI app using admin settings. Record the setting names and
+  each tool's setting.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - tprm-ai-products
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+lifecycle_phases:
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MHE-01.a
+  text: >-
+    Determine whether the steps for each app name the real admin settings and set each tool to Always allow, Ask,
+    or Deny.
+- id: AIRF-MHE-01.b
+  text: Determine whether look-alike servers found in AIRF-MPV-02 are blocked.
+questions:
+- id: AIRF-MHE-01.q1
+  text: Which AI apps will use this server?
+  answer_type: text
+evidence:
+- type: configuration-export
+  description: Admin settings in each app.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.7
+  relationship: equivalent
+  verified: true
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §5.1
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.PS-01
+  relationship: related
+  verified: true

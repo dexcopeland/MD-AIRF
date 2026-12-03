@@ -1,0 +1,68 @@
+id: AIRF-SDL-05
+title: Keep test and production apart, and protect production data
+family: SDL
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must keep development and test apart from production. Get the data owner's approval before using production
+  data in testing.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  - agency-trained-model
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+profiles:
+- aia
+- mcp-build
+lifecycle_phases:
+- build
+assessment_objectives:
+- id: AIRF-SDL-05.a
+  text: >-
+    Determine whether development, test, and production use separate accounts, projects, or environments.
+- id: AIRF-SDL-05.b
+  text: >-
+    Determine whether any production data used outside production had data owner approval and matching protections.
+questions:
+- id: AIRF-SDL-05.q1
+  text: Do you use real production data to build or test this AI?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Environment layout.
+  credit: full
+  closes_item: true
+- type: agency-record
+  description: Data owner approval for any production data use.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: I&S-05
+  relationship: equivalent
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-15
+  relationship: subset
+  verified: true
+- framework: NIST-SSDF-1.1
+  ref: PO.5.1
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.IR-01
+  relationship: related
+  verified: true

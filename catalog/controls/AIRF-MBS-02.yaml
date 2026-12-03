@@ -1,0 +1,52 @@
+id: AIRF-MBS-02
+title: Fix flaws on a set schedule
+family: MBS
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must fix flaws in its MCP server on a schedule set by severity. Track each flaw until it is fixed.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-built-mcp-server
+  scope_domains:
+  - mcp-development
+profiles:
+- mcp-build
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-MBS-02.a
+  text: Determine whether fix timelines by severity are documented.
+- id: AIRF-MBS-02.b
+  text: Determine whether open flaws are tracked and fixed within those timelines.
+questions:
+- id: AIRF-MBS-02.q1
+  text: How quickly does your team fix critical flaws in this server?
+  answer_type: text
+evidence:
+- type: agency-record
+  description: Flaw tracker and timelines.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: TVM-08
+  relationship: related
+  verified: true
+- framework: NIST-SSDF-1.1
+  ref: RV.2.2
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.RA-08
+  relationship: related
+  verified: true

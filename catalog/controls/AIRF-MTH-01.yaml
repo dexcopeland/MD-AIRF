@@ -1,0 +1,72 @@
+id: AIRF-MTH-01
+title: Check tool descriptions for hidden instructions
+family: MTH
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group F (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must check every tool name, description, and schema for hidden instructions. Treat any found as a
+  critical finding.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-MTH-01.a
+  text: >-
+    Determine whether all tool metadata was read in full, including hidden characters and long descriptions, for
+    instructions aimed at the AI.
+- id: AIRF-MTH-01.b
+  text: >-
+    Determine whether metadata that tells the AI to read other files, call other tools, or hide actions was treated
+    as critical.
+questions:
+- id: AIRF-MTH-01.q1
+  text: Did someone read every tool description for hidden instructions?
+  answer_type: yes-no-unsure
+evidence:
+- type: source-code-review
+  description: Tool metadata review.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Scanner output.
+  credit: full
+  closes_item: true
+severity:
+  level: Critical
+  critical_when: Tool metadata contains instructions aimed at the AI (tool poisoning).
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: OWASP-LLM-2026
+  ref: LLM01:2026
+  relationship: subset
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI01
+  relationship: related
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI04
+  relationship: related
+  verified: true
+- framework: CSA-MAESTRO
+  ref: L3
+  relationship: related
+  verified: true

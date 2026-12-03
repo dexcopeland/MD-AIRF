@@ -1,0 +1,71 @@
+id: AIRF-TPR-02
+title: Start AI intake before you buy, and buy only compliant AI
+family: TPR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must start AI intake when it first considers buying AI. Do not buy or deploy AI until it meets State
+  AI policy.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - vendor-embedded-ai-feature
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  scope_domains:
+  - tprm-ai-products
+  - saas-ai-feature-enablement
+profiles:
+- tprm
+- aia
+lifecycle_phases:
+- design
+assessment_objectives:
+- id: AIRF-TPR-02.a
+  text: >-
+    Determine whether AI intake started in parallel with procurement, before a contract was signed.
+- id: AIRF-TPR-02.b
+  text: >-
+    Determine whether the procurement file shows the system complies with the policies adopted under § 3.5-804 before
+    purchase or deployment.
+questions:
+- id: AIRF-TPR-02.q1
+  text: Did AI intake start before your agency asked vendors for bids or quotes?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Procurement file with the intake ticket and its date.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-SFP
+  ref: § 3.5-805(a)
+  relationship: equivalent
+  verified: true
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: Considerations During Procurement'
+  relationship: equivalent
+  verified: true
+  note: '''start an intake process when considering moving forwards with procurement.'''
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 6.1
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.SC-06
+  relationship: subset
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.RA-10
+  relationship: related
+  verified: true

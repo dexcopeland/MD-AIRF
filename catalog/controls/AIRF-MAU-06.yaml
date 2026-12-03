@@ -1,0 +1,59 @@
+id: AIRF-MAU-06
+title: Use State work accounts with MCP servers
+family: MAU
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group C (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must use State-managed work accounts with MCP servers. Where staff must use personal accounts, set
+  controls for each account type.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - tprm-ai-products
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+lifecycle_phases:
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MAU-06.a
+  text: Determine whether the server accepts a State-managed work identity.
+- id: AIRF-MAU-06.b
+  text: Determine whether any required personal account use has written controls and approval.
+questions:
+- id: AIRF-MAU-06.q1
+  text: Can staff sign in to this server with their State work account?
+  answer_type: yes-no-unsure
+evidence:
+- type: assessor-review
+  description: Sign-in test or vendor confirmation.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Vendor account documentation.
+  credit: partial
+  closes_item: false
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.5
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: IAM-12
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.AA-02
+  relationship: related
+  verified: true

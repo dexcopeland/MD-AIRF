@@ -1,0 +1,89 @@
+id: AIRF-GOV-03
+title: Send every new or changed AI use case through DoIT intake
+family: GOV
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must name an AI lead. The AI lead must send every new or changed AI use case through the DoIT AI intake
+  process.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- tprm
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- design
+assessment_objectives:
+- id: AIRF-GOV-03.a
+  text: >-
+    Determine whether the agency has named an AI lead who works with its Portfolio Officer, Data Officer, and Privacy
+    Officer.
+- id: AIRF-GOV-03.b
+  text: >-
+    Determine whether this use case, and each significant change to it, went through DoIT AI intake before procurement
+    or deployment.
+- id: AIRF-GOV-03.c
+  text: >-
+    Determine whether the intake ticket includes the use case, business case, success metrics, reference materials,
+    and the agency's proposed risk classification.
+questions:
+- id: AIRF-GOV-03.q1
+  text: Has this use case gone through DoIT AI intake?
+  answer_type: yes-no-unsure
+  help: Give the intake ticket number if you have one.
+evidence:
+- type: agency-record
+  description: DoIT intake ticket and the agency's AI lead designation.
+  credit: full
+  closes_item: true
+- type: assessor-review
+  description: DoIT review notes from intake.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-RAI-POLICY
+  ref: 'Heading: Roles & Responsibilities'
+  relationship: subset
+  verified: true
+  note: >-
+    Agencies are responsible for 'Taking through the AI Intake process any new or modified AI system use case.'
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: AI Intake Process, Step 1 Risk Classification'
+  relationship: related
+  verified: true
+  note: Lists the intake ticket fields.
+- framework: MD-SFP
+  ref: § 3.5-805(a)
+  relationship: related
+  verified: true
+  note: No new AI procurement or deployment unless it complies with the § 3.5-804 policies.
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 1.1
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 2.1
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: GRC-01
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.RR-02
+  relationship: related
+  verified: true

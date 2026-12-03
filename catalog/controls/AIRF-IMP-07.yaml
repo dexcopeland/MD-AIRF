@@ -1,0 +1,60 @@
+id: AIRF-IMP-07
+title: Repeat the impact assessment at least once a year
+family: IMP
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must repeat the impact assessment at least once a year for high-risk AI. Repeat it sooner when a reassessment
+  trigger occurs.
+applicability:
+  tiers:
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-IMP-07.a
+  text: >-
+    Determine whether a new or updated impact assessment was completed within 12 months of the last one.
+- id: AIRF-IMP-07.b
+  text: Determine whether each reassessment trigger in AIRF-INC-04 led to an updated assessment.
+- id: AIRF-IMP-07.c
+  text: >-
+    Determine whether the inventory summary was updated after each reassessment (see AIRF-INV-02).
+questions:
+- id: AIRF-IMP-07.q1
+  text: When is your next impact assessment due?
+  answer_type: date
+evidence:
+- type: agency-record
+  description: Dated impact assessments.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-SFP
+  ref: § 3.5-805(b)
+  relationship: subset
+  verified: true
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: Monitoring and Managing AI Risk'
+  relationship: equivalent
+  verified: true
+  note: Impact assessments of high-risk AI 'should be done at least annually'
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 4.1
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 1.5
+  relationship: related
+  verified: true

@@ -1,0 +1,72 @@
+id: AIRF-AGT-08
+title: Log agent actions and be able to stop an agent
+family: AGT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must log every action an agent takes. Named staff must be able to stop the agent right away.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+  - tprm-ai-products
+profiles:
+- aia
+- mcp-consume
+lifecycle_phases:
+- build
+- operate
+assessment_objectives:
+- id: AIRF-AGT-08.a
+  text: >-
+    Determine whether logs capture each agent action with the time, tool, inputs summary, outcome, and identity
+    used.
+- id: AIRF-AGT-08.b
+  text: >-
+    Determine whether named staff can stop the agent and revoke its access at once, and whether this was tested.
+- id: AIRF-AGT-08.c
+  text: Determine whether alerts flag unusual agent behavior.
+questions:
+- id: AIRF-AGT-08.q1
+  text: Can you see every action the agent took, and stop it at once?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Logging and kill switch settings.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Stop test.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: LOG-12
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 2.4
+  relationship: related
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI10
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: DE.CM-03
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.PS-04
+  relationship: related
+  verified: true

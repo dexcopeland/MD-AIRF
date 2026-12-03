@@ -1,0 +1,76 @@
+id: AIRF-GOV-01
+title: Name one accountable owner for each AI use case
+family: GOV
+status: draft
+catalog_version_added: 0.1.0
+statement: >-
+  Your agency must name one person who is accountable for each AI use case.
+  That person keeps the use case record up to date.
+applicability:
+  tiers: [Low, Moderate, High, Prohibited]
+  archetypes: [any]
+  scope_domains: [any]
+profiles: [srb-intake, aia, mcp-consume, mcp-build, tprm]
+lifecycle_phases: [design, operate]
+assessment_objectives:
+  - id: AIRF-GOV-01.a
+    text: >-
+      Determine whether the agency has designated, in writing, a single accountable owner for the
+      AI use case, identified by name and job title.
+  - id: AIRF-GOV-01.b
+    text: >-
+      Determine whether the use case record names the owner, the system, its purpose, its archetypes,
+      and its risk tier.
+  - id: AIRF-GOV-01.c
+    text: >-
+      Determine whether the record was updated after the most recent reassessment trigger listed in
+      rules/applicability.md.
+questions:
+  - id: AIRF-GOV-01.q1
+    text: Who is the one person accountable for this AI use case?
+    answer_type: text
+    help: Give their name and job title.
+evidence:
+  - type: agency-record
+    description: Intake record or memo that names the owner.
+    credit: full
+    closes_item: true
+  - type: vendor-attestation
+    description: A vendor contact or account manager named in vendor documents. A vendor cannot own the agency's use case.
+    credit: none
+    closes_item: false
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+  - {framework: NIST-AI-RMF-1.0, ref: GOVERN 2.1, relationship: subset, verified: true}
+  - {framework: NIST-AI-RMF-1.0, ref: GOVERN 1.6, relationship: related, verified: true}
+  - {framework: NIST-AI-600-1, ref: GV-1.6-001, relationship: related, verified: true}
+  - {framework: CSA-AICM-1.1.1, ref: GRC-06, relationship: subset, verified: true}
+  - {framework: NIST-CSF-2.0, ref: GV.RR-01, relationship: related, verified: true}
+  - framework: MD-SFP
+    ref: § 3.5-803(b)
+    relationship: related
+    verified: true
+    note: The owner keeps the record that feeds the high-risk inventory fields.
+  - framework: MD-RAI-POLICY
+    ref: "Heading: Roles & Responsibilities"
+    relationship: related
+    verified: true
+    note: "Executive agencies are responsible for 'Appointing an AI lead for their agency who is responsible for ensuring that the relevant DoIT and agency policies, guidance, and best practices in shepherding agency use cases from concept to production are followed.' The policy names an agency AI lead, not an owner for each use case."
+  - framework: MD-RAI-GUIDANCE
+    ref: "Heading: First Steps for Agencies Exploring AI"
+    relationship: related
+    verified: true
+    note: "'Designate an AI Lead: This should be someone at your agency with the interest, expertise, and bandwidth to lead AI efforts ...'"
+  - framework: MD-POL-203-01
+    ref: "§200.2.12"
+    relationship: related
+    verified: true
+    note: "Use with Level 2 or higher data needs approval 'by the appropriate agency AO and Data Owner'. These approvers are named on the use case record."
+  - framework: MD-POL-203-01
+    ref: "§200.1.8"
+    relationship: related
+    verified: true
+    note: "AI 'shall not be used for official State business without a risk assessment, approval from the SCISO, and authorization under a formal agency-level policy.'"

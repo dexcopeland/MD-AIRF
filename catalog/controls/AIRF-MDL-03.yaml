@@ -1,0 +1,70 @@
+id: AIRF-MDL-03
+title: Protect training data and the training pipeline
+family: MDL
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must protect the data and pipeline it uses to train or fine-tune models. Check data for tampering
+  and poisoning.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-trained-model
+  scope_domains:
+  - agency-sdlc
+profiles:
+- aia
+lifecycle_phases:
+- build
+assessment_objectives:
+- id: AIRF-MDL-03.a
+  text: Determine whether training data sources are documented and traceable, with versions kept.
+- id: AIRF-MDL-03.b
+  text: Determine whether data is checked for integrity and poisoning before each training run.
+- id: AIRF-MDL-03.c
+  text: Determine whether access to the training pipeline is limited and logged.
+questions:
+- id: AIRF-MDL-03.q1
+  text: Where does your training data come from, and who can change it?
+  answer_type: text
+evidence:
+- type: agency-record
+  description: Dataset documentation and versions.
+  credit: full
+  closes_item: true
+- type: configuration-export
+  description: Pipeline access settings.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: MDS-01
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-21
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-23
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-20
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM05:2026
+  relationship: related
+  verified: true
+- framework: CSA-MAESTRO
+  ref: L2
+  relationship: related
+  verified: true

@@ -1,0 +1,91 @@
+id: AIRF-DAT-03
+title: Keep State data out of outside model training
+family: DAT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must use a private tenant for AI that handles non-public data. The provider must not train outside
+  models on State data.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+  data_levels:
+  - 2
+  - 3
+  - 4
+profiles:
+- aia
+- tprm
+- mcp-consume
+lifecycle_phases:
+- design
+- pre-deployment
+assessment_objectives:
+- id: AIRF-DAT-03.a
+  text: >-
+    Determine whether the AI runs in a private tenant or an equivalent setup that keeps State data separate.
+- id: AIRF-DAT-03.b
+  text: >-
+    Determine whether the contract and the product settings both stop the provider from training outside models
+    on State prompts, outputs, or files.
+- id: AIRF-DAT-03.c
+  text: >-
+    Determine whether any data-sharing or product-improvement setting is turned off and the setting is recorded.
+questions:
+- id: AIRF-DAT-03.q1
+  text: Does the contract or setting stop the vendor from training on your data?
+  answer_type: yes-no-unsure
+evidence:
+- type: contract-term
+  description: Contract or data agreement term that bans training on State data.
+  credit: full
+  closes_item: true
+- type: configuration-export
+  description: Settings export showing training and data sharing turned off.
+  credit: full
+  closes_item: true
+- type: vendor-attestation
+  description: Vendor statement that it does not train on customer data.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  critical_when: Non-public State data can be used to train an outside model.
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-POL-203-01
+  ref: §200.2.12
+  relationship: equivalent
+  verified: true
+  note: >-
+    Use cases must assure 'the tool is not exposing non-public data for external model training (i.e., utilizes
+    a private tenant).'
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.3
+  relationship: related
+  verified: true
+  note: 'Level 2 gate: ''State data is not used to train outside models.'''
+- framework: CSA-AICM-1.1.1
+  ref: DSP-12
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-17
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Data Privacy'
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM02:2026
+  relationship: related
+  verified: true

@@ -1,0 +1,66 @@
+id: AIRF-MSC-03
+title: Fingerprint the approved tool list and watch for changes
+family: MSC
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group G (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must record a fingerprint of the approved tools. Compare it with the live server so changed tools
+  are caught.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-MSC-03.a
+  text: >-
+    Determine whether a fingerprint of tool names, descriptions, and schemas was saved at approval.
+- id: AIRF-MSC-03.b
+  text: >-
+    Determine whether the live tool list is compared on a schedule and on list-changed notices, and whether changes
+    force Deny until reviewed.
+questions:
+- id: AIRF-MSC-03.q1
+  text: Will you notice if the server quietly changes its tools?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Saved fingerprint and comparison records.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  critical_when: Tools changed after approval with no review (rug pull).
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.6
+  relationship: equivalent
+  verified: true
+- framework: MCP-SPEC-2026-07-28
+  ref: server/tools#list-changed-notification
+  relationship: related
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI04
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: DE.CM-09
+  relationship: related
+  verified: true

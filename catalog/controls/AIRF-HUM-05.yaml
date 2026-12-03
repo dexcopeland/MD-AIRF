@@ -1,0 +1,70 @@
+id: AIRF-HUM-05
+title: Teach staff the AI's limits so they do not over-rely on it
+family: HUM
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must teach staff what the AI does poorly. Staff must check AI output before they rely on it.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-HUM-05.a
+  text: >-
+    Determine whether operators get guidance on the AI's known limits, error types, and when not to use it.
+- id: AIRF-HUM-05.b
+  text: Determine whether the workflow requires staff to check output and record overrides.
+questions:
+- id: AIRF-HUM-05.q1
+  text: Do staff know when this AI is likely to be wrong?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Operator guidance and training records.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Vendor's model limits documentation.
+  credit: partial
+  closes_item: false
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 3.4
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 2.2
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Human-AI Configuration'
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Confabulation'
+  relationship: related
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI09
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM07:2026
+  relationship: related
+  verified: true

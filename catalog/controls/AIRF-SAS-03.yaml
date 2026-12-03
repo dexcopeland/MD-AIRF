@@ -1,0 +1,64 @@
+id: AIRF-SAS-03
+title: Confirm the AI feature keeps data within the software's approval
+family: SAS
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must confirm the AI feature uses the same data protections as the software. Check where prompts go
+  and who processes them.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - vendor-embedded-ai-feature
+  scope_domains:
+  - saas-ai-feature-enablement
+profiles:
+- tprm
+- aia
+lifecycle_phases:
+- design
+- pre-deployment
+assessment_objectives:
+- id: AIRF-SAS-03.a
+  text: >-
+    Determine whether prompts and outputs stay in the approved tenant, region, and data terms of the parent product.
+- id: AIRF-SAS-03.b
+  text: Determine whether any new model provider or sub-processor was reviewed (see AIRF-TPR-07).
+questions:
+- id: AIRF-SAS-03.q1
+  text: Does the AI feature send data to any company the software did not use before?
+  answer_type: yes-no-unsure
+evidence:
+- type: vendor-documentation
+  description: Vendor AI feature data documentation.
+  credit: partial
+  closes_item: false
+- type: configuration-export
+  description: Tenant and region settings.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: DSP-19
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-14
+  relationship: related
+  verified: true
+- framework: MD-POL-203-01
+  ref: §200.2.12
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.SC-07
+  relationship: related
+  verified: true

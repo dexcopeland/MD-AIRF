@@ -1,0 +1,57 @@
+id: AIRF-HUM-03
+title: Give people a way to report problems and appeal
+family: HUM
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must give people a way to report AI problems and appeal AI-supported decisions. Review reports and
+  act on them.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-HUM-03.a
+  text: >-
+    Determine whether users and affected people have a feedback or complaint channel for AI issues.
+- id: AIRF-HUM-03.b
+  text: Determine whether people can appeal an AI-supported decision to a person.
+- id: AIRF-HUM-03.c
+  text: >-
+    Determine whether the agency tracks reports, responds, and uses them in monitoring (see AIRF-TEV-04).
+questions:
+- id: AIRF-HUM-03.q1
+  text: How can someone complain about or appeal an AI result?
+  answer_type: text
+evidence:
+- type: agency-record
+  description: Feedback and appeal process, with a sample of handled reports.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 3.3
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 5.1
+  relationship: related
+  verified: true
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: Monitoring and Managing AI Risk'
+  relationship: related
+  verified: true
+  note: '''Public-facing AI in particular should have a feedback mechanism'''

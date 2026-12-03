@@ -1,0 +1,82 @@
+id: AIRF-TPR-03
+title: Get the vendor's technical documentation about the AI
+family: TPR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must get the vendor's technical documents for the AI. They must name the model and describe its limits
+  and security measures.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - vendor-embedded-ai-feature
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  scope_domains:
+  - tprm-ai-products
+  - saas-ai-feature-enablement
+profiles:
+- tprm
+- aia
+lifecycle_phases:
+- design
+- pre-deployment
+assessment_objectives:
+- id: AIRF-TPR-03.a
+  text: >-
+    Determine whether the vendor documented the specific model and version, its provider, and how the AI system
+    uses it.
+- id: AIRF-TPR-03.b
+  text: >-
+    Determine whether the documents describe intended uses, known limits, training data sources at a summary level,
+    and evaluation results.
+- id: AIRF-TPR-03.c
+  text: >-
+    Determine whether the documents describe the vendor's cybersecurity risk mitigations for the AI.
+questions:
+- id: AIRF-TPR-03.q1
+  text: Has the vendor told you which AI model the product uses?
+  answer_type: yes-no-unsure
+evidence:
+- type: vendor-documentation
+  description: Vendor model card or system documentation.
+  credit: partial
+  closes_item: false
+- type: contract-term
+  description: Contract term requiring this documentation and updates.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-RAI-POLICY
+  ref: 'Heading: Policy'
+  relationship: equivalent
+  verified: true
+  note: >-
+    'Obtain technical documentation (e.g., the specific model used by the AI system, cyber risk mitigations taken
+    by the vendor) about AI systems as part of due diligence and oversight'
+- framework: CSA-AICM-1.1.1
+  ref: MDS-03
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: MDS-04
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 4.1
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Value Chain and Component Integration'
+  relationship: related
+  verified: true

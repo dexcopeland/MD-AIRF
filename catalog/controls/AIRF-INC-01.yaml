@@ -1,0 +1,81 @@
+id: AIRF-INC-01
+title: Report AI incidents to DoIT
+family: INC
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must follow its incident response plan for AI incidents. Report security and privacy incidents to
+  DoIT within one hour.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- mcp-consume
+- mcp-build
+- tprm
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-INC-01.a
+  text: >-
+    Determine whether the agency incident response plan covers AI incidents, including harmful outputs, data leaks,
+    and misuse of agent tools.
+- id: AIRF-INC-01.b
+  text: >-
+    Determine whether security and privacy incidents are reported to DoIT within one hour of discovery.
+- id: AIRF-INC-01.c
+  text: Determine whether AI incidents were recorded and reported as the plan requires.
+questions:
+- id: AIRF-INC-01.q1
+  text: Does your incident plan say how to report an AI problem to DoIT?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Incident response plan and incident records.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-RAI-POLICY
+  ref: 'Heading: Policy'
+  relationship: equivalent
+  verified: true
+  note: >-
+    'In the event of an incident involving the use of the AI system, an agency will follow its Incident Response
+    Plan and report the incident'
+- framework: MD-POL-203-01
+  ref: §200.1.9
+  relationship: subset
+  verified: true
+  note: Report security and privacy violations 'within 1 hour of discovery' to DoIT.
+- framework: CSA-AICM-1.1.1
+  ref: SEF-03
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: SEF-07
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: RS.MA-01
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 4.3
+  relationship: related
+  verified: true
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §6
+  relationship: related
+  verified: true

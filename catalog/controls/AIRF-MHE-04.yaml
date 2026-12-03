@@ -1,0 +1,59 @@
+id: AIRF-MHE-04
+title: Run local MCP servers in containers
+family: MHE
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group H (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must run local MCP servers in a container or sandbox with limited file and network access.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - tprm-ai-products
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-MHE-04.a
+  text: >-
+    Determine whether local servers run isolated from the user's files, credentials, and network beyond what they
+    need.
+- id: AIRF-MHE-04.b
+  text: Determine whether browser-based agents follow the browser rules in the card.
+questions:
+- id: AIRF-MHE-04.q1
+  text: Will this server run on staff computers?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Container settings.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §5.1
+  relationship: related
+  verified: true
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §5.2
+  relationship: related
+  verified: true
+- framework: MCP-SPEC-2026-07-28
+  ref: basic/security_best_practices#local-mcp-server-compromise
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: AIS-13
+  relationship: related
+  verified: true

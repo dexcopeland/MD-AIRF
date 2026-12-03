@@ -1,0 +1,73 @@
+id: AIRF-MAU-02
+title: Use the OAuth 2.1 security baseline
+family: MAU
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group C (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must use OAuth with PKCE, no implicit grant, and exact redirect addresses. At Level 3, tie sign-in
+  to a State identity.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- build
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MAU-02.a
+  text: >-
+    Determine whether OAuth flows require PKCE, reject the implicit grant, and match redirect addresses exactly.
+- id: AIRF-MAU-02.b
+  text: Determine whether Level 3 and 4 use ties tokens to a State-managed identity.
+- id: AIRF-MAU-02.c
+  text: Determine whether scopes are the narrowest the task needs.
+questions:
+- id: AIRF-MAU-02.q1
+  text: Does the server's sign-in use OAuth with PKCE?
+  answer_type: yes-no-unsure
+evidence:
+- type: source-code-review
+  description: OAuth configuration review.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Authorization server metadata.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.1
+  relationship: related
+  verified: true
+  note: >-
+    'The OAuth 2.1 security baseline means PKCE is required, the implicit grant is not allowed, and redirect addresses
+    must match exactly.'
+- framework: MCP-SPEC-2026-07-28
+  ref: basic/security_best_practices#scope-minimization
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: IAM-13
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.AA-04
+  relationship: related
+  verified: true

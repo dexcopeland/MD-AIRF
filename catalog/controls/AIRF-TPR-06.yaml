@@ -1,0 +1,64 @@
+id: AIRF-TPR-06
+title: Have DoIT evaluate SaaS and PaaS before you buy them
+family: TPR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must have DoIT evaluate any SaaS or PaaS product before you buy it for State business.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - vendor-embedded-ai-feature
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  scope_domains:
+  - tprm-ai-products
+  - saas-ai-feature-enablement
+  - low-code-agent-platforms
+profiles:
+- tprm
+- aia
+lifecycle_phases:
+- design
+assessment_objectives:
+- id: AIRF-TPR-06.a
+  text: >-
+    Determine whether DoIT evaluated the product for State IT security policy, regulatory requirements, and DoIT
+    technology standards before acquisition.
+- id: AIRF-TPR-06.b
+  text: Determine whether the evaluation covered the AI features in scope.
+questions:
+- id: AIRF-TPR-06.q1
+  text: Has DoIT evaluated this cloud product before purchase?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: DoIT evaluation record.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-POL-203-01
+  ref: §200.2.11
+  relationship: equivalent
+  verified: true
+  note: >-
+    SaaS and PaaS must be 'evaluated by DoIT for compliance with published State IT security policy, regulatory
+    requirements, and DoIT technology standards prior to acquisition.'
+- framework: NIST-CSF-2.0
+  ref: GV.SC-06
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: STA-10
+  relationship: related
+  verified: true

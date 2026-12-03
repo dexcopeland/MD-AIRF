@@ -1,0 +1,84 @@
+id: AIRF-TPR-04
+title: Put AI protections in the contract
+family: TPR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must put AI terms in the contract. Cover State AI policy, data use limits, breach notice, and notice
+  of model changes.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - vendor-embedded-ai-feature
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  scope_domains:
+  - tprm-ai-products
+  - saas-ai-feature-enablement
+profiles:
+- tprm
+- aia
+lifecycle_phases:
+- design
+- pre-deployment
+assessment_objectives:
+- id: AIRF-TPR-04.a
+  text: >-
+    Determine whether the contract requires the contractor to comply with the Responsible AI Policy.
+- id: AIRF-TPR-04.b
+  text: >-
+    Determine whether the contract limits use of State data to the stated purpose and bans training outside models
+    on it (see AIRF-DAT-03).
+- id: AIRF-TPR-04.c
+  text: >-
+    Determine whether the contract requires breach and incident notice, and advance notice of model or sub-processor
+    changes.
+questions:
+- id: AIRF-TPR-04.q1
+  text: Does the contract require the vendor to follow Maryland's Responsible AI Policy?
+  answer_type: yes-no-unsure
+evidence:
+- type: contract-term
+  description: Signed contract terms.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Vendor standard terms. These may change without notice.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-RAI-POLICY
+  ref: 'Heading: Policy'
+  relationship: subset
+  verified: true
+  note: '''Require contractors to comply with the requirements of the State''s Responsible AI Policy'''
+- framework: CSA-AICM-1.1.1
+  ref: STA-11
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: STA-14
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: SEF-08
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.SC-05
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 6.1
+  relationship: related
+  verified: true

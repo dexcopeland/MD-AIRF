@@ -1,0 +1,58 @@
+id: AIRF-SAS-04
+title: Turn the AI feature on only for approved users and data
+family: SAS
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must turn on the AI feature only for approved users and data. Keep the admin logs it provides.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - vendor-embedded-ai-feature
+  scope_domains:
+  - saas-ai-feature-enablement
+profiles:
+- tprm
+- aia
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-SAS-04.a
+  text: Determine whether the feature is limited to approved groups, sites, or data areas.
+- id: AIRF-SAS-04.b
+  text: Determine whether the feature's admin and usage logs are turned on and kept.
+questions:
+- id: AIRF-SAS-04.q1
+  text: Can you limit the feature to certain staff and data?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Group and scope settings, and log settings.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: IAM-05
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: LOG-12
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.AA-05
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.PS-04
+  relationship: related
+  verified: true

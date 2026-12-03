@@ -1,0 +1,66 @@
+id: AIRF-AGT-05
+title: Protect agent memory from poisoning
+family: AGT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must protect what an agent remembers between tasks. Outside content must not be able to plant false
+  facts or instructions.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+  - tprm-ai-products
+profiles:
+- aia
+lifecycle_phases:
+- build
+- operate
+assessment_objectives:
+- id: AIRF-AGT-05.a
+  text: >-
+    Determine whether agent memory, caches, and shared context are scoped to a user or task and expire.
+- id: AIRF-AGT-05.b
+  text: >-
+    Determine whether content from outside sources is labeled untrusted before it enters memory, and whether memory
+    can be reviewed and cleared.
+questions:
+- id: AIRF-AGT-05.q1
+  text: Does the agent remember things between tasks, and can you clear that memory?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Memory settings.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Memory poisoning tests.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: OWASP-ASI-2026
+  ref: ASI06
+  relationship: equivalent
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: AIS-14
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM05:2026
+  relationship: related
+  verified: true
+- framework: CSA-MAESTRO
+  ref: L3
+  relationship: related
+  verified: true

@@ -1,0 +1,71 @@
+id: AIRF-MEP-02
+title: Log MCP tool calls
+family: MEP
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group D (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must log each MCP tool call with the time, tool, and outcome. At Level 3 and 4, send logs to a central
+  tamper-resistant store.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - tprm-ai-products
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-MEP-02.a
+  text: >-
+    Determine whether host or tenant logs record at least the timestamp, tool invoked, and outcome for each call.
+- id: AIRF-MEP-02.b
+  text: >-
+    Determine whether Level 3 and 4 use sends logs to a central, tamper-resistant store, and whether logs exclude
+    secrets.
+questions:
+- id: AIRF-MEP-02.q1
+  text: Do your AI apps log which MCP tools were used and when?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Log settings and a sample log.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Vendor audit log documentation.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.7
+  relationship: related
+  verified: true
+  note: '''Host logs meet the logging requirement at Levels 1 and 2.'''
+- framework: CSA-AICM-1.1.1
+  ref: LOG-12
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: LOG-02
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: LOG-08
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.PS-04
+  relationship: subset
+  verified: true

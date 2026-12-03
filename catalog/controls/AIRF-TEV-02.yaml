@@ -1,0 +1,76 @@
+id: AIRF-TEV-02
+title: Test accuracy and reliability, including made-up answers
+family: TEV
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must test how often the AI gives wrong or made-up answers. Fix the AI or limit its use if results
+  fail.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  - agency-trained-model
+  - vendor-embedded-ai-feature
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-TEV-02.a
+  text: >-
+    Determine whether tests measured accuracy and the rate of confident wrong answers (confabulation) on realistic
+    tasks.
+- id: AIRF-TEV-02.b
+  text: >-
+    Determine whether results met the thresholds in AIRF-TEV-01, and whether failures limited the use case or blocked
+    launch.
+- id: AIRF-TEV-02.c
+  text: Determine whether answers that cite sources are checked against those sources.
+questions:
+- id: AIRF-TEV-02.q1
+  text: How often did the AI give wrong or made-up answers in testing?
+  answer_type: text
+evidence:
+- type: agency-test-result
+  description: Accuracy test results.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Vendor benchmark results. These are not tests of your use.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 2.5
+  relationship: subset
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Confabulation'
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Information Integrity'
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM07:2026
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: MDS-05
+  relationship: related
+  verified: true

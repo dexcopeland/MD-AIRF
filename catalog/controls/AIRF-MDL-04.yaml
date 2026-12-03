@@ -1,0 +1,68 @@
+id: AIRF-MDL-04
+title: Check models before you load or deploy them
+family: MDL
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must scan model files and check their source before you load or deploy them. Use safe model file formats.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - cloud-hosted-model
+  - agency-trained-model
+  scope_domains:
+  - agency-sdlc
+profiles:
+- aia
+lifecycle_phases:
+- build
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MDL-04.a
+  text: >-
+    Determine whether model artifacts are scanned for malicious code and checked for integrity before use.
+- id: AIRF-MDL-04.b
+  text: >-
+    Determine whether models come from a verified source with a signature or hash, and whether safe formats are
+    required.
+questions:
+- id: AIRF-MDL-04.q1
+  text: Do you scan and verify model files before using them?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-test-result
+  description: Scan and integrity check results.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: MDS-02
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: MDS-08
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: MDS-13
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: MDS-09
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM04:2026
+  relationship: related
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI04
+  relationship: related
+  verified: true

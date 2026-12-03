@@ -1,0 +1,70 @@
+id: AIRF-MTH-02
+title: Treat data that tools return as untrusted
+family: MTH
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group F (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must treat MCP tool results as untrusted content. Instructions inside returned data must not steer
+  the AI.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- design
+- operate
+assessment_objectives:
+- id: AIRF-MTH-02.a
+  text: Determine whether the AI app or agent treats tool results as data, not instructions.
+- id: AIRF-MTH-02.b
+  text: >-
+    Determine whether tools that return outside content, such as web pages, email, or tickets, need Ask for follow-on
+    write actions.
+questions:
+- id: AIRF-MTH-02.q1
+  text: Does this server return content from outside sources, such as email or web pages?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-test-result
+  description: Returned-data injection tests.
+  credit: full
+  closes_item: true
+- type: assessor-review
+  description: Assessor review of returned content types.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.3
+  relationship: related
+  verified: true
+  note: 'Level 1 gate: ''Outputs treated as untrusted.'''
+- framework: OWASP-LLM-2026
+  ref: LLM01:2026
+  relationship: subset
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI01
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: AIS-15
+  relationship: related
+  verified: true

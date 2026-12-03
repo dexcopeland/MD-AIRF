@@ -1,0 +1,21 @@
+# Example: one Unknown answer, and an agent that writes data. The tier is Pending, with a Moderate baseline.
+use_case_id: EXAMPLE-0001
+catalog_version: 0.2.0
+screened_on: 2026-12-02
+answers:
+  AIRF-IMP-01.q1: {answer: "Unknown", reason: The program office has not said whether the output feeds benefit decisions.}
+  AIRF-IMP-01.q2: {answer: "No", reason: No effect on safety or critical services.}
+floor_triggers:
+  data-level-3-4: false
+  agent-writes-or-acts: true
+  agency-trained-model: false
+  public-facing-assistant: false
+prohibited: {detected: false}
+result:
+  tier: "Pending - needs information"
+  baseline_tier: Moderate
+  approval_blocked: true
+  deployment_blocked: true
+  high_risk_assessment_started: false
+follow_ups:
+  - {field: AIRF-IMP-01.q1, owner: Program office lead, due_date: 2026-12-16, status: open}

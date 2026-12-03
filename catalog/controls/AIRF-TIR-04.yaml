@@ -1,0 +1,72 @@
+id: AIRF-TIR-04
+title: Check the use case against the prohibited uses
+family: TIR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must check the use case against each prohibited use in the Responsible AI Policy. Flag any match for
+  DoIT review.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- srb-intake
+- aia
+lifecycle_phases:
+- design
+assessment_objectives:
+- id: AIRF-TIR-04.a
+  text: >-
+    Determine whether the screen asked about each prohibited use listed in rules/tiering.yaml: covert real-time
+    biometric identification, emotion analysis, fully automated Unacceptable Risk decisions, social scoring, and
+    cognitive behavioral manipulation.
+- id: AIRF-TIR-04.b
+  text: >-
+    Determine whether any match raised the Prohibited flag, and whether the assessor recorded a Stop or Continue
+    choice.
+- id: AIRF-TIR-04.c
+  text: Determine whether no approval was given while the flag was open.
+questions:
+- id: AIRF-TIR-04.q1
+  text: >-
+    Will the AI identify people by face or iris, read emotions, score people, or manipulate behavior?
+  answer_type: yes-no-unsure
+  help: If yes, DoIT reviews the use case before it can go further.
+evidence:
+- type: agency-record
+  description: Completed screen and any DoIT review of the flag.
+  credit: full
+  closes_item: true
+severity:
+  level: Critical
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-RAI-POLICY
+  ref: 'Heading: Prohibited Uses'
+  relationship: equivalent
+  verified: true
+- framework: MD-RAI-POLICY
+  ref: 'Heading: AI Risk Classification System'
+  relationship: related
+  verified: true
+  note: Unacceptable Risk systems 'are banned entirely from use.'
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: AI Intake Process, Step 1 Risk Classification'
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 1.5
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 1.1
+  relationship: related
+  verified: true

@@ -1,0 +1,50 @@
+id: AIRF-TEV-05
+title: Use independent reviewers for high-risk AI
+family: TEV
+status: draft
+catalog_version_added: 0.3.0
+statement: Your agency must have people outside the build team review the tests of high-risk AI.
+applicability:
+  tiers:
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- pre-deployment
+assessment_objectives:
+- id: AIRF-TEV-05.a
+  text: >-
+    Determine whether reviewers who did not build the system assessed the test plan and results.
+- id: AIRF-TEV-05.b
+  text: Determine whether reviewer findings were addressed before launch.
+questions:
+- id: AIRF-TEV-05.q1
+  text: Who outside the team that built the AI reviewed its tests?
+  answer_type: text
+evidence:
+- type: assessor-review
+  description: Independent review notes.
+  credit: full
+  closes_item: true
+- type: independent-assessment
+  description: Outside assessor report.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 1.3
+  relationship: equivalent
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: A&A-02
+  relationship: related
+  verified: true

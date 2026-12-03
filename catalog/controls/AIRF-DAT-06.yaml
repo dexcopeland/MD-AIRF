@@ -1,0 +1,61 @@
+id: AIRF-DAT-06
+title: Keep AI outputs as public records when the law requires
+family: DAT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must treat AI outputs as records when they relate to State business. Follow your records retention
+  schedule.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-DAT-06.a
+  text: >-
+    Determine whether the agency Records Officer reviewed how AI outputs, prompts, and logs fit the records retention
+    schedule.
+- id: AIRF-DAT-06.b
+  text: >-
+    Determine whether outputs that are public records can be found and produced under the Maryland Public Information
+    Act.
+questions:
+- id: AIRF-DAT-06.q1
+  text: Has your Records Officer said how long to keep this AI's outputs?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Records Officer guidance and retention schedule.
+  credit: full
+  closes_item: true
+severity:
+  level: Low
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: Monitoring and Managing AI Risk'
+  relationship: related
+  verified: true
+  note: >-
+    'AI synthetic products from AI systems would be governed by the State of MD policies around record management.'
+- framework: MD-RAI-POLICY
+  ref: 'Heading: Public Records and Transparency'
+  relationship: related
+  verified: true
+  note: >-
+    'Data stored and processed in AI Systems is subject to the Maryland Public Information Act.'
+- framework: CSA-AICM-1.1.1
+  ref: DSP-16
+  relationship: related
+  verified: true

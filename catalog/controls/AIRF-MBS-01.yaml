@@ -1,0 +1,58 @@
+id: AIRF-MBS-01
+title: Scan the server's code and dependencies
+family: MBS
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must scan the MCP server's code and dependencies on every change. Block releases with unfixed critical
+  flaws.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-built-mcp-server
+  scope_domains:
+  - mcp-development
+profiles:
+- mcp-build
+lifecycle_phases:
+- build
+assessment_objectives:
+- id: AIRF-MBS-01.a
+  text: >-
+    Determine whether static analysis and dependency scanning run in the pipeline on each change.
+- id: AIRF-MBS-01.b
+  text: Determine whether critical findings block release.
+questions:
+- id: AIRF-MBS-01.q1
+  text: Do code and dependency scans run on every change?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-test-result
+  description: Pipeline scan results.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: NIST-SSDF-1.1
+  ref: PW.7.2
+  relationship: subset
+  verified: true
+- framework: NIST-SSDF-1.1
+  ref: PW.4.4
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: TVM-03
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: AIS-05
+  relationship: related
+  verified: true

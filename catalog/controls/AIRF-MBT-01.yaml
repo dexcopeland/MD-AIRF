@@ -1,0 +1,58 @@
+id: AIRF-MBT-01
+title: Threat model the MCP server you build
+family: MBT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must write a threat model for each MCP server it builds. Cover the MCP threat list and the server's
+  own data and actions.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-built-mcp-server
+  scope_domains:
+  - mcp-development
+profiles:
+- mcp-build
+lifecycle_phases:
+- design
+assessment_objectives:
+- id: AIRF-MBT-01.a
+  text: >-
+    Determine whether a threat model covers trust boundaries, tools, data, and each threat in AIRF-MTH-01 to MTH-07.
+- id: AIRF-MBT-01.b
+  text: Determine whether each threat maps to a mitigation or accepted risk.
+questions:
+- id: AIRF-MBT-01.q1
+  text: Is there a threat model for this server?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Threat model.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: NIST-SSDF-1.1
+  ref: PW.1.1
+  relationship: equivalent
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: TVM-04
+  relationship: related
+  verified: true
+- framework: CSA-MAESTRO
+  ref: Cross-Layer
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.RA-04
+  relationship: related
+  verified: true

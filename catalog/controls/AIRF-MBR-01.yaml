@@ -1,0 +1,57 @@
+id: AIRF-MBR-01
+title: Protect the code branch and require review
+family: MBR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must protect the main branch and require review before merging. No one may push straight to release.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-built-mcp-server
+  scope_domains:
+  - mcp-development
+profiles:
+- mcp-build
+lifecycle_phases:
+- build
+assessment_objectives:
+- id: AIRF-MBR-01.a
+  text: >-
+    Determine whether branch protection requires a reviewer other than the author and passing checks.
+- id: AIRF-MBR-01.b
+  text: Determine whether admin bypass is limited and logged.
+questions:
+- id: AIRF-MBR-01.q1
+  text: Does every change need another person's review before merging?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Branch protection settings.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: AIS-12
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: CCC-04
+  relationship: related
+  verified: true
+- framework: NIST-SSDF-1.1
+  ref: PS.1.1
+  relationship: related
+  verified: true
+- framework: NIST-SSDF-1.1
+  ref: PW.7.1
+  relationship: related
+  verified: true

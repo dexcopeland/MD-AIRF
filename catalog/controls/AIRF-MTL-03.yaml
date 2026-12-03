@@ -1,0 +1,66 @@
+id: AIRF-MTL-03
+title: Treat tool labels as claims to verify
+family: MTL
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group B (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must not trust a tool's read-only or safety labels on their own. Verify each tool's behavior from
+  code or tests.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MTL-03.a
+  text: >-
+    Determine whether tool annotations, such as a read-only hint, were checked against the code or documented behavior.
+- id: AIRF-MTL-03.b
+  text: >-
+    Determine whether tools whose behavior cannot be confirmed are treated as write tools and set to Ask.
+questions:
+- id: AIRF-MTL-03.q1
+  text: Did you confirm the read-only tools really cannot change anything?
+  answer_type: yes-no-unsure
+evidence:
+- type: source-code-review
+  description: Code review of each tool's side effects.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Tool annotations. These are untrusted under the MCP specification.
+  credit: partial
+  closes_item: false
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MCP-SPEC-2026-07-28
+  ref: server/tools#tool
+  relationship: equivalent
+  verified: true
+  note: >-
+    'clients MUST consider tool annotations to be untrusted unless they come from trusted servers.'
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.4
+  relationship: related
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI02
+  relationship: related
+  verified: true

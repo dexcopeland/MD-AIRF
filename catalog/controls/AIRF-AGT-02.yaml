@@ -1,0 +1,85 @@
+id: AIRF-AGT-02
+title: Give each agent its own limited identity
+family: AGT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must give each agent its own identity with only the access its job needs. Never let an agent reuse
+  a person's password or session.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+  - tprm-ai-products
+profiles:
+- aia
+- mcp-consume
+lifecycle_phases:
+- build
+- pre-deployment
+assessment_objectives:
+- id: AIRF-AGT-02.a
+  text: >-
+    Determine whether each agent runs under a unique identity, such as a service account, or acts as the signed-in
+    user with delegated, scoped tokens.
+- id: AIRF-AGT-02.b
+  text: >-
+    Determine whether the identity's permissions are limited to the agent's documented tools and data (see AIRF-AGT-01).
+- id: AIRF-AGT-02.c
+  text: >-
+    Determine whether agents never receive a person's saved password, browser session cookies, or shared keys.
+questions:
+- id: AIRF-AGT-02.q1
+  text: Does the agent use its own account, or a person's login?
+  answer_type: choice
+  options:
+  - Its own account
+  - The signed-in user's delegated access
+  - A person's saved login
+  - Not sure
+evidence:
+- type: configuration-export
+  description: Identity and permission settings for the agent.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  critical_when: An agent acts with a person's saved password or session cookies at Level 3 or 4.
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: IAM-18
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: IAM-12
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: IAM-05
+  relationship: related
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI03
+  relationship: subset
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.AA-01
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.AA-05
+  relationship: related
+  verified: true
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.2
+  relationship: related
+  verified: true
+  note: '''Use a person''s own credential only when the server acts as that person.'''

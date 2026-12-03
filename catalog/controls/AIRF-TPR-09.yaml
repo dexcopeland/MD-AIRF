@@ -1,0 +1,63 @@
+id: AIRF-TPR-09
+title: Plan for a vendor failure or exit
+family: TPR
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must plan for an AI vendor outage or exit. Make sure you can get your data back and keep services
+  running.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - vendor-embedded-ai-feature
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  scope_domains:
+  - tprm-ai-products
+  - saas-ai-feature-enablement
+profiles:
+- tprm
+lifecycle_phases:
+- design
+- operate
+assessment_objectives:
+- id: AIRF-TPR-09.a
+  text: >-
+    Determine whether the contract lets the agency get its data back in a usable format and requires deletion afterward.
+- id: AIRF-TPR-09.b
+  text: Determine whether the agency has a fallback if the AI or its vendor fails.
+questions:
+- id: AIRF-TPR-09.q1
+  text: What will you do if this AI vendor goes down or goes away?
+  answer_type: text
+evidence:
+- type: contract-term
+  description: Data return and deletion terms.
+  credit: full
+  closes_item: true
+- type: agency-record
+  description: Fallback plan.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 6.2
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: IPY-04
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.SC-10
+  relationship: related
+  verified: true

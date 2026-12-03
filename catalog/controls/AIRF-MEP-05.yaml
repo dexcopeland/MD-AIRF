@@ -1,0 +1,63 @@
+id: AIRF-MEP-05
+title: Record the approval decision in the MCP registry
+family: MEP
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group D (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must record OSM's decision, score, data level, and conditions in the MCP registry. Handle the full
+  audit report as Level 4.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - tprm-ai-products
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-MEP-05.a
+  text: >-
+    Determine whether the registry entry records the verdict, score, confidence, highest allowed data level, conditions,
+    and next review date.
+- id: AIRF-MEP-05.b
+  text: >-
+    Determine whether the full audit report is handled as Level 4 Restricted and the summary as Level 2.
+- id: AIRF-MEP-05.c
+  text: >-
+    Determine whether AO and Data Owner approval is recorded for Level 2 and higher (see AIRF-DAT-02).
+questions:
+- id: AIRF-MEP-05.q1
+  text: Is this server listed in the MCP registry with its conditions?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Registry entry and OSM decision.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.5
+  relationship: equivalent
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 1.6
+  relationship: related
+  verified: true
+- framework: MD-DCP
+  ref: Level 4
+  relationship: related
+  verified: true
+  note: Cybersecurity audits are Level 4 under the policy, as the v3 draft notes.

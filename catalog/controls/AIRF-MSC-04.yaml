@@ -1,0 +1,60 @@
+id: AIRF-MSC-04
+title: Re-review MCP servers every 90 days and on change
+family: MSC
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group G (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must re-review each approved MCP server every 90 days. Also review it when its tools, version, hosting,
+  owner, or terms change.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-MSC-04.a
+  text: Determine whether each server had a review within the last 90 days.
+- id: AIRF-MSC-04.b
+  text: >-
+    Determine whether reviews happened after triggers: tool changes, version or hosting changes, new advisories,
+    owner or terms changes, and findings or incidents.
+questions:
+- id: AIRF-MSC-04.q1
+  text: When was this server last reviewed?
+  answer_type: text
+evidence:
+- type: agency-record
+  description: Review records.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.6
+  relationship: equivalent
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.RA-07
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 4.1
+  relationship: related
+  verified: true

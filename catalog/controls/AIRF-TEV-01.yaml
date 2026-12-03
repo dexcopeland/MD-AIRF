@@ -1,0 +1,60 @@
+id: AIRF-TEV-01
+title: Set pass and fail criteria before testing
+family: TEV
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must set measures and pass marks before you test the AI. Test in conditions like real use.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- mcp-build
+lifecycle_phases:
+- design
+- build
+assessment_objectives:
+- id: AIRF-TEV-01.a
+  text: >-
+    Determine whether the test plan states the measures, the pass and fail thresholds, and the test data before
+    testing begins.
+- id: AIRF-TEV-01.b
+  text: >-
+    Determine whether test data and conditions match the deployment setting and are documented.
+questions:
+- id: AIRF-TEV-01.q1
+  text: What result must the AI reach before you launch it?
+  answer_type: text
+evidence:
+- type: agency-test-result
+  description: Test plan with criteria.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 1.1
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 2.1
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 2.3
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: CCC-02
+  relationship: related
+  verified: true

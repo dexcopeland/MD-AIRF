@@ -1,0 +1,62 @@
+id: AIRF-MTH-07
+title: Watch for misleading output and publisher steering
+family: MTH
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group F (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must check whether tools can return false or one-sided content. This includes content that favors
+  the publisher's products.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-MTH-07.a
+  text: >-
+    Determine whether the assessment considered whether tool outputs could contain misinformation or steer users
+    toward the publisher.
+- id: AIRF-MTH-07.b
+  text: >-
+    Determine whether users are told to verify important facts from tool results (see AIRF-HUM-05).
+questions:
+- id: AIRF-MTH-07.q1
+  text: Could this server's answers favor its publisher or contain false facts?
+  answer_type: yes-no-unsure
+evidence:
+- type: assessor-review
+  description: Assessor review of output integrity.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: OWASP-LLM-2026
+  ref: LLM09:2026
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Information Integrity'
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Confabulation'
+  relationship: related
+  verified: true

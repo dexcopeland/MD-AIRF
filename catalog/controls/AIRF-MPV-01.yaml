@@ -1,0 +1,77 @@
+id: AIRF-MPV-01
+title: Identify the exact MCP server you are approving
+family: MPV
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group A (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must record the exact MCP server it approves. Include the publisher, source, package, version, transport,
+  and hosting.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MPV-01.a
+  text: >-
+    Determine whether the record names the publisher, source repository, package name, exact version or commit,
+    transport (stdio or HTTP), and hosting (self-run or vendor-hosted).
+- id: AIRF-MPV-01.b
+  text: >-
+    Determine whether hosted servers have an exact endpoint address and local servers an exact package version.
+questions:
+- id: AIRF-MPV-01.q1
+  text: What is the exact name, publisher, and version of the MCP server?
+  answer_type: text
+evidence:
+- type: source-code-review
+  description: Repository and release reviewed, with commit.
+  credit: full
+  closes_item: true
+- type: assessor-review
+  description: Assessor's record of the endpoint and hosting.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Vendor's server documentation.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.5
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.AM-02
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: STA-08
+  relationship: related
+  verified: true
+- framework: NIST-SSDF-1.1
+  ref: PS.3.1
+  relationship: related
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI04
+  relationship: related
+  verified: true

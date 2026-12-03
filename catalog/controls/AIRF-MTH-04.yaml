@@ -1,0 +1,70 @@
+id: AIRF-MTH-04
+title: Test for command injection, SSRF, and path traversal
+family: MTH
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group F (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must test MCP tools for command injection, server-side request forgery, and path traversal. Fix any
+  found before approval.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- build
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MTH-04.a
+  text: >-
+    Determine whether code review or tests looked for unsafe shell calls, unchecked URLs fetched by the server,
+    and file paths outside allowed folders.
+- id: AIRF-MTH-04.b
+  text: Determine whether found issues were fixed or the tool set to Deny.
+questions:
+- id: AIRF-MTH-04.q1
+  text: Do any tools take a URL, file path, or command as input?
+  answer_type: yes-no-unsure
+evidence:
+- type: source-code-review
+  description: Code review.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Dynamic test results.
+  credit: full
+  closes_item: true
+severity:
+  level: Critical
+  critical_when: A tool allows command injection, SSRF to internal addresses, or path traversal.
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MCP-SPEC-2026-07-28
+  ref: basic/security_best_practices#server-side-request-forgery-ssrf
+  relationship: equivalent
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM05:2026
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: AIS-09
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.RA-01
+  relationship: related
+  verified: true

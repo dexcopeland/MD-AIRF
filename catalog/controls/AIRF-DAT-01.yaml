@@ -1,0 +1,79 @@
+id: AIRF-DAT-01
+title: Map where the AI's data comes from and where it goes
+family: DAT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must map every data flow in the AI system. Include prompts, outputs, logs, retrieval sources, and
+  training data.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- tprm
+- mcp-build
+lifecycle_phases:
+- design
+- build
+assessment_objectives:
+- id: AIRF-DAT-01.a
+  text: >-
+    Determine whether a data flow record shows each source, destination, and storage location for prompts, outputs,
+    logs, retrieval content, and training data.
+- id: AIRF-DAT-01.b
+  text: >-
+    Determine whether each flow has a data level, and whether the record shows where data is processed and backed
+    up.
+- id: AIRF-DAT-01.c
+  text: Determine whether the record is reviewed at least yearly and after significant changes.
+questions:
+- id: AIRF-DAT-01.q1
+  text: Do you have a diagram or list of where the AI's data goes?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Data flow diagram or record.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Vendor data flow documentation.
+  credit: partial
+  closes_item: false
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: DSP-05
+  relationship: equivalent
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-19
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.AM-03
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.AM-07
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 4.1
+  relationship: related
+  verified: true
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.1
+  relationship: related
+  verified: true
+  note: The highest level among inputs, outputs, and logs sets a server's level.

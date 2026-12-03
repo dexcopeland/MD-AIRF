@@ -1,0 +1,51 @@
+id: AIRF-MBL-01
+title: Rate-limit each user and tenant
+family: MBL
+status: draft
+catalog_version_added: 0.3.0
+statement: Your agency must set rate limits for each user and tenant on its MCP server.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-built-mcp-server
+  scope_domains:
+  - mcp-development
+profiles:
+- mcp-build
+lifecycle_phases:
+- build
+assessment_objectives:
+- id: AIRF-MBL-01.a
+  text: Determine whether per-user and per-tenant limits are set and enforced.
+- id: AIRF-MBL-01.b
+  text: Determine whether limit breaches are logged and alerted.
+questions:
+- id: AIRF-MBL-01.q1
+  text: Does the server limit how often each user can call it?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Rate limit settings.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: OWASP-LLM-2026
+  ref: LLM06:2026
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: I&S-02
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.IR-04
+  relationship: related
+  verified: true

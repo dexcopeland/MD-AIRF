@@ -1,0 +1,75 @@
+id: AIRF-HUM-01
+title: Keep a person in charge of decisions about people
+family: HUM
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must have a trained person make each decision that affects someone's rights or services. The AI may
+  inform but not decide.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- design
+- operate
+assessment_objectives:
+- id: AIRF-HUM-01.a
+  text: >-
+    Determine whether the process requires a named role to review AI output before any decision that affects a person.
+- id: AIRF-HUM-01.b
+  text: >-
+    Determine whether reviewers can see the inputs and reasons behind the output and can reject it.
+- id: AIRF-HUM-01.c
+  text: >-
+    Determine whether any fully automated decision was reviewed under AIRF-TIR-04 and approved by DoIT.
+questions:
+- id: AIRF-HUM-01.q1
+  text: Does a person review the AI's output before any decision about someone?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Process document showing the human review step.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Sample of decisions showing human review.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: GRC-15
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 3.5
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 3.2
+  relationship: related
+  verified: true
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: AI Intake Process, Step 1 Risk Classification'
+  relationship: related
+  verified: true
+  note: 'Limited-risk systems: ''humans need to be the decision maker of any AI output'''
+- framework: NIST-AI-600-1
+  ref: 'Risk: Human-AI Configuration'
+  relationship: related
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI09
+  relationship: related
+  verified: true

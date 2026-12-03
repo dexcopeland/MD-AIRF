@@ -1,0 +1,87 @@
+id: AIRF-IMP-02
+title: Finish the impact assessment before a high-risk system goes live
+family: IMP
+status: draft
+catalog_version_added: 0.1.0
+statement: >-
+  Your agency must finish an impact assessment before it launches a high-risk AI system.
+  Your agency must also record a summary of the results in the AI inventory.
+applicability:
+  tiers: [High, Prohibited]
+  archetypes: [any]
+  scope_domains: [any]
+  condition: For Prohibited, this applies only when the assessor chooses to continue the assessment.
+profiles: [aia]
+lifecycle_phases: [pre-deployment, operate]
+assessment_objectives:
+  - id: AIRF-IMP-02.a
+    text: >-
+      Determine whether a High-Risk Impact Assessment covering rights, safety, and critical
+      infrastructure impacts was completed and signed before deployment, as reported under
+      SF&P § 3.5-803(b)(5).
+  - id: AIRF-IMP-02.b
+    text: >-
+      Determine whether the inventory record includes a summary of the assessment results under
+      § 3.5-803(b)(7). Determine also whether details that could compromise State systems are kept
+      out of the public inventory under § 3.5-803(d).
+  - id: AIRF-IMP-02.c
+    text: >-
+      Determine whether a system that is already deployed had its assessment completed by the
+      § 3.5-803(e) deadline that applies: December 31, 2026, for systems procured on or after
+      February 1, 2026, and July 1, 2027, for systems procured earlier.
+  - id: AIRF-IMP-02.d
+    text: >-
+      Determine whether the agency head signed the residual risk acceptance and whether DoIT
+      concurred in writing.
+questions:
+  - id: AIRF-IMP-02.q1
+    text: Has your agency finished and signed the High-Risk Impact Assessment for this system?
+    answer_type: yes-no
+  - id: AIRF-IMP-02.q2
+    text: On what date did your agency buy this system or start using it?
+    answer_type: date
+    help: The date sets which State deadline applies.
+evidence:
+  - type: agency-record
+    description: Signed High-Risk Impact Assessment, with the agency head's risk acceptance and DoIT's concurrence.
+    credit: full
+    closes_item: true
+  - type: agency-record
+    description: AI inventory entry with the summary of results.
+    credit: full
+    closes_item: true
+  - type: vendor-attestation
+    description: Vendor certificates or questionnaires, such as ISO/IEC 42001 or CSA AI-CAIQ. They support parts of the assessment, but they never replace it.
+    credit: partial
+    closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+  - {framework: MD-SFP, ref: § 3.5-803(b)(5), relationship: superset, verified: true, note: The statute asks whether an assessment was done; the control also requires sign-off.}
+  - {framework: MD-SFP, ref: § 3.5-803(b)(7), relationship: equivalent, verified: true}
+  - {framework: MD-SFP, ref: § 3.5-803(d), relationship: related, verified: true}
+  - {framework: MD-SFP, ref: § 3.5-803(e), relationship: equivalent, verified: true}
+  - {framework: MD-SFP, ref: § 3.5-805(b), relationship: related, verified: true, note: Repeat cadence is set by the Subcabinet.}
+  - {framework: NIST-AI-RMF-1.0, ref: MAP 5.1, relationship: related, verified: true}
+  - {framework: NIST-AI-RMF-1.0, ref: MEASURE 2.6, relationship: related, verified: true}
+  - {framework: NIST-AI-RMF-1.0, ref: MANAGE 1.4, relationship: related, verified: true}
+  - {framework: CSA-AICM-1.1.1, ref: GRC-10, relationship: related, verified: true}
+  - {framework: CSA-AICM-1.1.1, ref: DSP-09, relationship: related, verified: true}
+  - {framework: NIST-CSF-2.0, ref: ID.RA-05, relationship: related, verified: true}
+  - framework: MD-RAI-GUIDANCE
+    ref: "Heading: AI Intake Process, Step 2"
+    relationship: related
+    verified: true
+    note: "'If categorized as High-Risk complete additional documentation (Algorithmic Impact Assessment (AIA)) ... Additional documentation and testing ( Algorithmic Impact Assessment and Privacy Impact Assessment) will be required.' The guidance calls the AIA an Algorithmic Impact Assessment. This control covers the AIA; the PIA is covered through MD-POL-205-01."
+  - framework: MD-RAI-GUIDANCE
+    ref: "Heading: AI Intake Process, Step 1 Risk Classification"
+    relationship: related
+    verified: true
+    note: "'To understand the data classification refer to the Privacy Threshold Analysis and Data Classification Policy.'"
+  - framework: MD-RAI-GUIDANCE
+    ref: "Heading: Monitoring and Managing AI Risk"
+    relationship: related
+    verified: true
+    note: "Regular impact assessments of high-risk AI 'should be done at least annually - and can be completed by re-evaluating the system via the Algorithmic Impact Assessment.'"

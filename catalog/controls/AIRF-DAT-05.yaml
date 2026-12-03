@@ -1,0 +1,80 @@
+id: AIRF-DAT-05
+title: Limit AI answers to data each user may see
+family: DAT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must make sure the AI only uses data the current user is allowed to see. Apply this to search and
+  retrieval sources.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - rag-agency-data
+  - genai-assistant
+  - agent-tools-mcp
+  scope_domains:
+  - any
+profiles:
+- aia
+- mcp-build
+lifecycle_phases:
+- build
+- pre-deployment
+assessment_objectives:
+- id: AIRF-DAT-05.a
+  text: >-
+    Determine whether retrieval and search sources enforce the signed-in user's permissions at query time.
+- id: AIRF-DAT-05.b
+  text: >-
+    Determine whether indexes, embeddings, and caches carry the source's access rules and data level.
+- id: AIRF-DAT-05.c
+  text: Determine whether tests show a user cannot get content they lack rights to through the AI.
+questions:
+- id: AIRF-DAT-05.q1
+  text: Can the AI show a person documents they could not open on their own?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-test-result
+  description: Access tests through the AI.
+  credit: full
+  closes_item: true
+- type: configuration-export
+  description: Retrieval source permission settings.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: IAM-16
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: AIS-14
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM09:2026
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM08:2026
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM02:2026
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.AA-05
+  relationship: related
+  verified: true
+- framework: CSA-MAESTRO
+  ref: L2
+  relationship: related
+  verified: true

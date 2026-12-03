@@ -1,0 +1,67 @@
+id: AIRF-MAU-05
+title: Be able to revoke any MCP credential within one hour
+family: MAU
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group C (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must be able to revoke any credential an MCP server uses within one hour of a suspected compromise.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-MAU-05.a
+  text: >-
+    Determine whether each credential type the server uses has a documented revocation path and owner.
+- id: AIRF-MAU-05.b
+  text: Determine whether a revocation drill or record shows it can be done within one hour.
+questions:
+- id: AIRF-MAU-05.q1
+  text: How fast can you cancel this server's tokens or keys?
+  answer_type: text
+evidence:
+- type: agency-test-result
+  description: Revocation drill record.
+  credit: full
+  closes_item: true
+- type: agency-record
+  description: Revocation procedure.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.2
+  relationship: equivalent
+  verified: true
+  note: '''Every credential must be revocable within one hour of a suspected compromise.'''
+- framework: CSA-AICM-1.1.1
+  ref: IAM-07
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: CEK-13
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: RS.MI-01
+  relationship: related
+  verified: true

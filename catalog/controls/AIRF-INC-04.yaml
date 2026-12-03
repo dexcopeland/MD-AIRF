@@ -1,0 +1,72 @@
+id: AIRF-INC-04
+title: Reassess when a reassessment trigger occurs
+family: INC
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must reopen the assessment when a reassessment trigger occurs. Ask again only the controls the change
+  affects.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- mcp-consume
+- mcp-build
+- tprm
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-INC-04.a
+  text: >-
+    Determine whether the agency reopened the assessment after each trigger: a model or version change, a new archetype,
+    a higher data level, a higher tier, or a vendor turning on a new AI feature.
+- id: AIRF-INC-04.b
+  text: >-
+    Determine whether high-risk systems are reassessed at least yearly, and MCP servers on the triggers in AIRF-MSC-04.
+- id: AIRF-INC-04.c
+  text: Determine whether the reassessment records the catalog version it used.
+questions:
+- id: AIRF-INC-04.q1
+  text: Has anything changed since the last assessment, such as the model, data, or features?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Change log and reassessment records.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 1.5
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 4.1
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.RA-07
+  relationship: subset
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.IM-01
+  relationship: related
+  verified: true
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: Monitoring and Managing AI Risk'
+  relationship: related
+  verified: true
+  note: >-
+    'revisit this assessment and risk classification to ensure there are no changes from your initial assessment.'
+notes: Trigger list from the design decisions of 2026-12-02 (README, Reassessment triggers).

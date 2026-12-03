@@ -1,0 +1,58 @@
+id: AIRF-MBT-02
+title: Update the threat model and test against it
+family: MBT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must update the threat model when the server changes. Test the main threats before each release.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-built-mcp-server
+  scope_domains:
+  - mcp-development
+profiles:
+- mcp-build
+lifecycle_phases:
+- build
+- operate
+assessment_objectives:
+- id: AIRF-MBT-02.a
+  text: Determine whether the threat model was updated for the latest tool or data changes.
+- id: AIRF-MBT-02.b
+  text: >-
+    Determine whether release tests cover the top threats, with red teaming planned for higher-risk servers.
+questions:
+- id: AIRF-MBT-02.q1
+  text: Was the threat model updated for the latest release?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Threat model history.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Threat-based tests.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: TVM-04
+  relationship: related
+  verified: true
+- framework: NIST-SSDF-1.1
+  ref: PW.8.2
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 2.7
+  relationship: related
+  verified: true

@@ -1,0 +1,65 @@
+id: AIRF-MPV-02
+title: Check for look-alike and fake MCP servers
+family: MPV
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group A (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must check for look-alike, copycat, or fake official MCP servers. Approve only the address you verified.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MPV-02.a
+  text: >-
+    Determine whether the assessment searched registries and code hosts for typosquats, mirrors, proxies, and unofficial
+    forks.
+- id: AIRF-MPV-02.b
+  text: Determine whether look-alikes are listed so admins can block them (see AIRF-MHE-01).
+questions:
+- id: AIRF-MPV-02.q1
+  text: Did you confirm this is the publisher's official server and not a copy?
+  answer_type: yes-no-unsure
+evidence:
+- type: assessor-review
+  description: Look-alike server table in the audit.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  critical_when: >-
+    The server under review is a look-alike or unofficial copy of the claimed publisher's server.
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: OWASP-ASI-2026
+  ref: ASI04
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM04:2026
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.RA-09
+  relationship: related
+  verified: true
+- framework: CSA-MAESTRO
+  ref: L7
+  relationship: related
+  verified: true

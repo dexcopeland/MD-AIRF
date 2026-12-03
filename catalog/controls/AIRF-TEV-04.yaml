@@ -1,0 +1,75 @@
+id: AIRF-TEV-04
+title: Watch how the AI performs after launch
+family: TEV
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must monitor the AI after launch for errors, drift, and complaints. Act when results fall below your
+  thresholds.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- tprm
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-TEV-04.a
+  text: >-
+    Determine whether a monitoring plan names the metrics, thresholds, review frequency, and owner.
+- id: AIRF-TEV-04.b
+  text: >-
+    Determine whether monitoring covers accuracy, errors and fallbacks, user feedback, and outcome audits.
+- id: AIRF-TEV-04.c
+  text: >-
+    Determine whether results below threshold led to action, such as retraining, limits, or shutdown.
+questions:
+- id: AIRF-TEV-04.q1
+  text: Who checks how the AI is doing each month, and what do they check?
+  answer_type: text
+evidence:
+- type: agency-record
+  description: Monitoring plan and recent results.
+  credit: full
+  closes_item: true
+- type: configuration-export
+  description: Dashboard or alert settings.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 2.4
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 4.1
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: MDS-10
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: LOG-16
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: DE.CM-09
+  relationship: related
+  verified: true
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: Monitoring and Managing AI Risk'
+  relationship: subset
+  verified: true
+  note: '''Set up processes to continuously monitor the AI system''s performance and behavior.'''

@@ -1,0 +1,53 @@
+id: AIRF-MHE-03
+title: Control MCP use from command-line and direct API agents
+family: MHE
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group H (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must apply the same rules when agents use MCP from command-line tools or direct API calls.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - tprm-ai-products
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-MHE-03.a
+  text: >-
+    Determine whether command-line and API agent setups use managed configuration, approved servers, and the same
+    tool settings.
+- id: AIRF-MHE-03.b
+  text: Determine whether credentials for these setups follow AIRF-MAU-03.
+questions:
+- id: AIRF-MHE-03.q1
+  text: Will anyone use this server from a command-line tool or script?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Managed configuration for CLI or API agents.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §5.3
+  relationship: equivalent
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: UEM-02
+  relationship: related
+  verified: true

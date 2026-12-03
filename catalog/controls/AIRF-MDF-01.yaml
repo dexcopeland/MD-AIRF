@@ -1,0 +1,71 @@
+id: AIRF-MDF-01
+title: Map data through the MCP server and set its level
+family: MDF
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group E (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must map what data goes into and out of the MCP server and its logs. The highest level sets the server's
+  level.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- design
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MDF-01.a
+  text: >-
+    Determine whether inputs (prompts and tool arguments), outputs (tool results), and logs each have a data level.
+- id: AIRF-MDF-01.b
+  text: >-
+    Determine whether combined data that raises the level, such as a name plus a home address, was considered.
+questions:
+- id: AIRF-MDF-01.q1
+  text: What is the most sensitive data that will pass through this server?
+  answer_type: choice
+  options:
+  - Level 1
+  - Level 2
+  - Level 3
+  - Level 4
+  - Not sure
+evidence:
+- type: assessor-review
+  description: Data flow section of the audit.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.1
+  relationship: equivalent
+  verified: true
+- framework: MD-DCP
+  ref: document
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-05
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.AM-07
+  relationship: related
+  verified: true

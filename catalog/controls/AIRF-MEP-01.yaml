@@ -1,0 +1,56 @@
+id: AIRF-MEP-01
+title: Manage the MCP server centrally for the whole tenant
+family: MEP
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group D (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must add approved MCP servers through admin settings. Staff must not add their own copies.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - tprm-ai-products
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-MEP-01.a
+  text: >-
+    Determine whether the server is added once as an admin-managed connector with an allowlist in each AI app.
+- id: AIRF-MEP-01.b
+  text: Determine whether staff are blocked from adding unmanaged MCP servers.
+questions:
+- id: AIRF-MEP-01.q1
+  text: Can staff add MCP servers on their own in your AI apps?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Admin connector and allowlist settings.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.7
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: UEM-02
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.PS-05
+  relationship: related
+  verified: true

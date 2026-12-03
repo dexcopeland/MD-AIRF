@@ -1,0 +1,70 @@
+id: AIRF-MSC-01
+title: Pin the server version or endpoint
+family: MSC
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group G (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must approve one exact server version, with a lockfile for local servers. For hosted servers, record
+  the exact endpoint.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- pre-deployment
+- operate
+assessment_objectives:
+- id: AIRF-MSC-01.a
+  text: >-
+    Determine whether local servers install from a pinned version with locked dependencies and no unreviewed install
+    scripts.
+- id: AIRF-MSC-01.b
+  text: >-
+    Determine whether hosted servers are approved for an exact endpoint, and whether unpinned installs are blocked.
+questions:
+- id: AIRF-MSC-01.q1
+  text: Is the approved server pinned to one exact version?
+  answer_type: yes-no-unsure
+evidence:
+- type: configuration-export
+  description: Install configuration.
+  credit: full
+  closes_item: true
+- type: source-code-review
+  description: Lockfile and install script review.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: NIST-SSDF-1.1
+  ref: PW.4.4
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: STA-08
+  relationship: related
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM03:2026
+  relationship: related
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI04
+  relationship: related
+  verified: true

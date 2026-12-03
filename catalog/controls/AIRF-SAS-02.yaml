@@ -1,0 +1,61 @@
+id: AIRF-SAS-02
+title: Catch AI features a vendor turns on by itself
+family: SAS
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must check approved software for AI features the vendor adds or turns on. Turn them off until they
+  pass review.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - vendor-embedded-ai-feature
+  scope_domains:
+  - saas-ai-feature-enablement
+profiles:
+- tprm
+- aia
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-SAS-02.a
+  text: >-
+    Determine whether admins review vendor release notes and admin consoles for new AI features at least monthly.
+- id: AIRF-SAS-02.b
+  text: >-
+    Determine whether default-on AI features were turned off until reviewed, and whether this was recorded as a
+    reassessment trigger (AIRF-INC-04).
+questions:
+- id: AIRF-SAS-02.q1
+  text: Who watches for new AI features in your software, and how often?
+  answer_type: text
+evidence:
+- type: agency-record
+  description: Release note review log.
+  credit: full
+  closes_item: true
+- type: configuration-export
+  description: Admin settings for AI features.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-CSF-2.0
+  ref: ID.RA-07
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: CCC-07
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 3.1
+  relationship: related
+  verified: true

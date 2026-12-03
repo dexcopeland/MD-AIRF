@@ -1,0 +1,64 @@
+id: AIRF-AGT-06
+title: Secure how agents talk to each other and contain failures
+family: AGT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must check messages between agents and limit how far one agent's failure can spread.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+  - tprm-ai-products
+profiles:
+- aia
+lifecycle_phases:
+- design
+- build
+assessment_objectives:
+- id: AIRF-AGT-06.a
+  text: >-
+    Determine whether agents authenticate each other and validate messages before acting on them.
+- id: AIRF-AGT-06.b
+  text: >-
+    Determine whether limits, such as step counts, timeouts, and circuit breakers, stop a failure from cascading.
+questions:
+- id: AIRF-AGT-06.q1
+  text: Does this system use more than one agent that passes work to another?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Multi-agent design.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Failure tests.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: OWASP-ASI-2026
+  ref: ASI07
+  relationship: subset
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI08
+  relationship: subset
+  verified: true
+- framework: CSA-MAESTRO
+  ref: L7
+  relationship: related
+  verified: true
+- framework: CSA-MAESTRO
+  ref: Cross-Layer
+  relationship: related
+  verified: true

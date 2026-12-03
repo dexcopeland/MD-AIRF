@@ -1,0 +1,68 @@
+id: AIRF-GOV-07
+title: Retire AI that no longer meets State requirements
+family: GOV
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must stop using AI that becomes an Unacceptable Risk or no longer meets requirements. If stopping
+  would disrupt services, give DoIT a remediation plan.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- mcp-consume
+- tprm
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-GOV-07.a
+  text: >-
+    Determine whether the agency has a documented way to halt or retire an AI system, including data and access
+    removal.
+- id: AIRF-GOV-07.b
+  text: >-
+    Determine whether any exception to halting was granted by the head of the agency after a review of impacts,
+    and whether the AI Subcabinet was informed.
+- id: AIRF-GOV-07.c
+  text: >-
+    Determine whether a remediation plan went to DoIT and agency leadership where halting would disrupt services.
+- id: AIRF-GOV-07.d
+  text: Determine whether impacted people were told of the finding and given a way to opt out.
+questions:
+- id: AIRF-GOV-07.q1
+  text: Do you have a plan to shut this AI off safely if you must stop using it?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Retirement or sunset plan, and any exception and remediation plan.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-RAI-POLICY
+  ref: 'Heading: Sunset Procedures'
+  relationship: equivalent
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 1.7
+  relationship: subset
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 2.4
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: ID.AM-08
+  relationship: related
+  verified: true

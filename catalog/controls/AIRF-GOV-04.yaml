@@ -1,0 +1,78 @@
+id: AIRF-GOV-04
+title: Get the required approvals before staff use AI for State business
+family: GOV
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must complete a risk assessment and get SCISO approval before staff use AI for State business. It
+  must also authorize the use under an agency AI policy.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- tprm
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- design
+- pre-deployment
+assessment_objectives:
+- id: AIRF-GOV-04.a
+  text: Determine whether a risk assessment for this AI use was completed before use began.
+- id: AIRF-GOV-04.b
+  text: >-
+    Determine whether the State Chief Information Security Officer (SCISO), or a delegate, approved the use, and
+    whether the approval is dated.
+- id: AIRF-GOV-04.c
+  text: >-
+    Determine whether a formal agency-level policy authorizes this kind of AI use, and whether the use stays within
+    that policy.
+questions:
+- id: AIRF-GOV-04.q1
+  text: Do you have SCISO approval and an agency AI policy that covers this use?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: Dated SCISO approval and the agency AI policy.
+  credit: full
+  closes_item: true
+- type: assessor-review
+  description: OSM review of the approval record.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-POL-203-01
+  ref: §200.1.8
+  relationship: equivalent
+  verified: true
+  note: >-
+    AI 'shall not be used for official State business without a risk assessment, approval from the SCISO, and authorization
+    under a formal agency-level policy.'
+- framework: NIST-AI-RMF-1.0
+  ref: GOVERN 1.4
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: GRC-09
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: HRS-15
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.PO-01
+  relationship: related
+  verified: true

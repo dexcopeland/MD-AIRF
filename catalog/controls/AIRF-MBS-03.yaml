@@ -1,0 +1,50 @@
+id: AIRF-MBS-03
+title: Run dynamic tests against the server
+family: MBS
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must test the running MCP server for injection, auth bypass, and data leaks before release.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-built-mcp-server
+  scope_domains:
+  - mcp-development
+profiles:
+- mcp-build
+lifecycle_phases:
+- build
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MBS-03.a
+  text: >-
+    Determine whether dynamic tests cover each tool's inputs, auth checks, and tenant boundaries.
+- id: AIRF-MBS-03.b
+  text: Determine whether results were reviewed and findings fixed.
+questions:
+- id: AIRF-MBS-03.q1
+  text: Did you test the running server for attacks before release?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-test-result
+  description: Dynamic test report.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: NIST-SSDF-1.1
+  ref: PW.8.2
+  relationship: equivalent
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: AIS-05
+  relationship: related
+  verified: true

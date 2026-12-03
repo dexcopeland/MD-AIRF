@@ -1,0 +1,74 @@
+id: AIRF-MBA-01
+title: Check permissions on the server for every MCP tool call
+family: MBA
+status: draft
+catalog_version_added: 0.1.0
+statement: >-
+  Your agency must check, on the MCP server, that the user may make each tool call.
+  The server must keep each user's and each tenant's data apart.
+applicability:
+  tiers: [Low, Moderate, High, Prohibited]
+  archetypes: [agency-built-mcp-server]
+  scope_domains: [mcp-development]
+  condition: >-
+    Applies when the server acts as a user or a service account, or handles data above Level 1.
+    A public-data server that holds no identity marks this control not applicable.
+profiles: [mcp-build]
+lifecycle_phases: [design, build, pre-deployment]
+assessment_objectives:
+  - id: AIRF-MBA-01.a
+    text: >-
+      Determine whether the server validates every access token it receives, including issuer, audience,
+      expiry, and scopes. Determine also whether it rejects tokens issued for any other service, so it
+      never passes a client's token through to another service.
+  - id: AIRF-MBA-01.b
+    text: >-
+      Determine whether the server checks each tool call against the calling user's own permissions in
+      the source system, rather than relying on the AI app or on tool descriptions.
+  - id: AIRF-MBA-01.c
+    text: >-
+      Determine whether data and sessions are isolated per user and per tenant. Determine also whether
+      negative tests show that one user or tenant cannot read or change another's data or session.
+  - id: AIRF-MBA-01.d
+    text: >-
+      Determine whether write and irreversible tools need a scope that read-only tools do not grant.
+questions:
+  - id: AIRF-MBA-01.q1
+    text: Does your MCP server check each user's permissions itself before it runs a tool?
+    answer_type: yes-no-unsure
+  - id: AIRF-MBA-01.q2
+    text: Have you tested that one user or agency cannot see another's data through the server?
+    answer_type: yes-no
+evidence:
+  - type: source-code-review
+    description: Assessor review of the token checks and per-call permission checks, with file and line references.
+    credit: full
+    closes_item: true
+  - type: agency-test-result
+    description: Test results, including cross-user and cross-tenant negative tests and tokens issued for other services.
+    credit: full
+    closes_item: true
+  - type: vendor-documentation
+    description: Documentation for the hosting platform or API gateway's built-in sign-in checks.
+    credit: partial
+    closes_item: false
+severity:
+  level: High
+  critical_when: >-
+    The server accepts tokens issued for another service, or a test shows one user or tenant can reach
+    another's data.
+  mcp_scoring:
+    in_scope: true
+mappings:
+  - {framework: MCP-SPEC-2026-07-28, ref: "basic/authorization#token-handling", relationship: superset, verified: true}
+  - {framework: CSA-AICM-1.1.1, ref: IAM-15, relationship: subset, verified: true}
+  - {framework: CSA-AICM-1.1.1, ref: IAM-16, relationship: related, verified: true}
+  - {framework: NIST-AI-RMF-1.0, ref: MEASURE 2.7, relationship: related, verified: true}
+  - {framework: NIST-CSF-2.0, ref: PR.AA-05, relationship: related, verified: true}
+  - {framework: OWASP-ASI-2026, ref: ASI03, relationship: related, verified: true}
+  - {framework: OWASP-LLM-2026, ref: "LLM02:2026", relationship: related, verified: true}
+  - {framework: CSA-MAESTRO, ref: L4, relationship: related, verified: true}
+  - {framework: CSA-MAESTRO, ref: L7, relationship: related, verified: true}
+  - {framework: MD-MCP-CARD-V3-DRAFT, ref: §3.2, relationship: related, verified: true, note: Draft card not adopted.}
+  - {framework: MD-MCP-CARD-V2, ref: Section 3.1, relationship: related, verified: true}
+  - {framework: MD-DCP, ref: Level 3, relationship: related, verified: true}

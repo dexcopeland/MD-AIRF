@@ -1,0 +1,77 @@
+id: AIRF-MAU-01
+title: Match sign-in to who the server acts as and the data level
+family: MAU
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group C (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must require OAuth when an MCP server acts as the user or handles Level 2 or higher data. Public-data
+  servers with no identity need no sign-in.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  - agency-built-mcp-server
+  scope_domains:
+  - tprm-ai-products
+  - mcp-development
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+- mcp-build
+lifecycle_phases:
+- design
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MAU-01.a
+  text: >-
+    Determine whether the assessment recorded the server's identity model: none, a service account, or the signed-in
+    user.
+- id: AIRF-MAU-01.b
+  text: >-
+    Determine whether OAuth or State single sign-on is required whenever the server acts as the user or handles
+    Level 2 or higher data.
+questions:
+- id: AIRF-MAU-01.q1
+  text: Does the server act as the signed-in person, or handle non-public data?
+  answer_type: yes-no-unsure
+evidence:
+- type: source-code-review
+  description: Auth code review.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Vendor sign-in documentation.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  critical_when: The server acts as the user or handles Level 3 or 4 data with no sign-in.
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: MD-MCP-CARD-V3-DRAFT
+  ref: §3.2
+  relationship: equivalent
+  verified: true
+  note: '''OAuth is required when a server acts as the user or handles Level 2 or higher data.'''
+- framework: MD-MCP-CARD-V2
+  ref: Section 3.1
+  relationship: related
+  verified: true
+  note: Version 2.0 still in effect uses authentication tiers.
+- framework: NIST-CSF-2.0
+  ref: PR.AA-03
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: IAM-13
+  relationship: related
+  verified: true
+notes: >-
+  Version 2.0 of the card is in effect until v3.0 is adopted. Under v2.0, 'Tier 3 needs OAuth with no exception'
+  (v3 draft, Section 8).

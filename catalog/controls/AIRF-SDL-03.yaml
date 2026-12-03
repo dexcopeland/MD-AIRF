@@ -1,0 +1,75 @@
+id: AIRF-SDL-03
+title: Keep system instructions apart from user and outside content
+family: SDL
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must separate system instructions from user input and retrieved content. The AI must not treat outside
+  text as commands.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - genai-assistant
+  - rag-agency-data
+  - agent-tools-mcp
+  - cloud-hosted-model
+  - agency-trained-model
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+profiles:
+- aia
+- mcp-build
+lifecycle_phases:
+- design
+- build
+assessment_objectives:
+- id: AIRF-SDL-03.a
+  text: >-
+    Determine whether the design marks system prompts, user input, and retrieved or tool content as separate roles
+    or channels.
+- id: AIRF-SDL-03.b
+  text: >-
+    Determine whether tests show instructions hidden in documents, web pages, or tool results do not override system
+    instructions.
+questions:
+- id: AIRF-SDL-03.q1
+  text: Could instructions hidden in a document or web page change what the AI does?
+  answer_type: yes-no-unsure
+evidence:
+- type: source-code-review
+  description: Prompt assembly code.
+  credit: full
+  closes_item: true
+- type: agency-test-result
+  description: Indirect prompt injection tests.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: AIS-15
+  relationship: equivalent
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM01:2026
+  relationship: subset
+  verified: true
+- framework: OWASP-LLM-2026
+  ref: LLM08:2026
+  relationship: related
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI01
+  relationship: related
+  verified: true
+- framework: CSA-MAESTRO
+  ref: L3
+  relationship: related
+  verified: true

@@ -1,0 +1,73 @@
+id: AIRF-MBD-01
+title: Publish how to report flaws, and give notice before changes
+family: MBD
+status: draft
+catalog_version_added: 0.1.0
+statement: >-
+  Your agency must publish how to report a security flaw in its MCP server.
+  Your agency must also tell approved users before it changes the server's tools, sign-in scopes, or address.
+applicability:
+  tiers: [Low, Moderate, High, Prohibited]
+  archetypes: [agency-built-mcp-server]
+  scope_domains: [mcp-development]
+profiles: [mcp-build]
+lifecycle_phases: [pre-deployment, operate]
+assessment_objectives:
+  - id: AIRF-MBD-01.a
+    text: >-
+      Determine whether a vulnerability disclosure process is published with a contact, scope, and
+      expected response time. Determine also whether reports are tracked until they are resolved.
+  - id: AIRF-MBD-01.b
+    text: >-
+      Determine whether the server has a version or release number and a change log. The change log must
+      record tool additions, removals, description changes, scope changes, and endpoint changes.
+  - id: AIRF-MBD-01.c
+    text: >-
+      Determine whether MCP Registry owners and AI app admins get notice before changes to tools, scopes,
+      or the endpoint take effect. Determine also whether each such change triggers a re-review.
+questions:
+  - id: AIRF-MBD-01.q1
+    text: Where can someone report a security flaw in your MCP server?
+    answer_type: text
+    help: Give the web address or email.
+  - id: AIRF-MBD-01.q2
+    text: How will you tell agencies before you add, remove, or change a tool?
+    answer_type: text
+evidence:
+  - type: assessor-review
+    description: Assessor confirms the published security policy (for example SECURITY.md) can be reached.
+    credit: full
+    closes_item: true
+  - type: agency-record
+    description: Versioned change log, and the notice sent before the last change.
+    credit: full
+    closes_item: true
+  - type: agency-record
+    description: A statement in the request with no published policy or change log behind it.
+    credit: none
+    closes_item: false
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+  - {framework: NIST-SSDF-1.1, ref: RV.1.3, relationship: related, verified: true, note: "SSDF requires a vulnerability disclosure and remediation policy; this control also requires publishing it and giving change notice."}
+  - {framework: NIST-CSF-2.0, ref: ID.RA-08, relationship: related, verified: true, note: CSF covers receiving disclosures; this control also requires publishing a way to report.}
+  - {framework: CSA-AICM-1.1.1, ref: CCC-05, relationship: related, verified: true}
+  - {framework: NIST-AI-RMF-1.0, ref: GOVERN 4.3, relationship: related, verified: true}
+  - {framework: NIST-AI-RMF-1.0, ref: MANAGE 4.3, relationship: related, verified: true}
+  - {framework: OWASP-ASI-2026, ref: ASI04, relationship: related, verified: true}
+  - {framework: OWASP-LLM-2026, ref: "LLM04:2026", relationship: related, verified: true}
+  - {framework: CSA-MAESTRO, ref: L7, relationship: related, verified: true}
+  - {framework: MD-MCP-CARD-V3-DRAFT, ref: §3.6, relationship: related, verified: true, note: Draft card not adopted.}
+  - {framework: MD-MCP-CARD-V2, ref: Section 7, relationship: related, verified: true}
+  - framework: CSA-AICM-1.1.1
+    ref: TVM-01
+    relationship: related
+    verified: true
+    note: >-
+      TVM-01 is Threat and Vulnerability Management Policy and Procedures. The disclosure language is in its auditing
+      guidelines, not its specification: "Verify that policies and procedures include formalized mechanisms and
+      dedicated communication channels for Vulnerability Disclosure activities." In the official v1.1.1 workbook
+      this is item 11 for AP and CSP and item 10 for OSP and MP; the AI Customer column has no such item.
+      Mapped by Dex's decision of 2026-12-02.

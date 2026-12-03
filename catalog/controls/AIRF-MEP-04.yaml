@@ -1,0 +1,65 @@
+id: AIRF-MEP-04
+title: Review the server's terms, data use, and public records exposure
+family: MEP
+status: draft
+catalog_version_added: 0.3.0
+derived_from: MCP Audit Bot group D (MCP Audit Bot method notes, section 3; not published)
+statement: >-
+  Your agency must review the MCP provider's terms for retention, training, third parties, and accessibility. Note
+  public records exposure.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - tprm-ai-products
+  - low-code-agent-platforms
+profiles:
+- mcp-consume
+lifecycle_phases:
+- pre-deployment
+assessment_objectives:
+- id: AIRF-MEP-04.a
+  text: >-
+    Determine whether the provider's terms state retention, training use, and third parties that receive data.
+- id: AIRF-MEP-04.b
+  text: >-
+    Determine whether the assessment notes Maryland Public Information Act exposure and accessibility.
+questions:
+- id: AIRF-MEP-04.q1
+  text: Does the provider keep, share, or train on data sent through this server?
+  answer_type: yes-no-unsure
+evidence:
+- type: contract-term
+  description: Terms or data agreement.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Privacy policy.
+  credit: partial
+  closes_item: false
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: DSP-12
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: DSP-14
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: STA-11
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Data Privacy'
+  relationship: related
+  verified: true

@@ -1,0 +1,59 @@
+id: AIRF-INC-03
+title: Tell DoIT when people may have been harmed
+family: INC
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must tell DoIT when a high-risk AI may have harmed people. Help DoIT guide those people.
+applicability:
+  tiers:
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- operate
+assessment_objectives:
+- id: AIRF-INC-03.a
+  text: >-
+    Determine whether the plan requires notice to DoIT when individuals may have been negatively impacted by a high-risk
+    AI.
+- id: AIRF-INC-03.b
+  text: >-
+    Determine whether the agency helped DoIT notify affected people and explain opt-out options (see AIRF-HUM-04).
+questions:
+- id: AIRF-INC-03.q1
+  text: If this AI harms someone, who tells DoIT?
+  answer_type: text
+evidence:
+- type: agency-record
+  description: Notice procedure and any notices sent.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: Monitoring and Managing AI Risk'
+  relationship: equivalent
+  verified: true
+  note: >-
+    'If individuals might have been negatively impacted by a high-risk AI, DoIT should be notified'
+- framework: MD-SFP
+  ref: § 3.5-804(b)(4)
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: RS.CO-02
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 4.3
+  relationship: related
+  verified: true

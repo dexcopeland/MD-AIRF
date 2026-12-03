@@ -1,0 +1,93 @@
+id: AIRF-IMP-05
+title: Check effects on critical infrastructure and State critical operations
+family: IMP
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must check whether the AI could affect a critical infrastructure sector or a critical State operation.
+  Assess any effect you find.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- tprm
+lifecycle_phases:
+- design
+- pre-deployment
+assessment_objectives:
+- id: AIRF-IMP-05.a
+  text: >-
+    Determine whether the assessment checked the 16 CISA critical infrastructure sectors and State critical government
+    operations, as listed in rules/critical-infrastructure.yaml.
+- id: AIRF-IMP-05.b
+  text: >-
+    Determine whether each affected sector or operation has a rated effect, a fallback if the AI fails, and a recovery
+    plan.
+- id: AIRF-IMP-05.c
+  text: Determine whether any significant potential effect led to a High tier under § 3.5-801(h).
+questions:
+- id: AIRF-IMP-05.q1
+  text: Could this AI affect any of these sectors or State operations?
+  answer_type: multi-choice
+  options:
+  - Chemical
+  - Commercial Facilities
+  - Communications
+  - Critical Manufacturing
+  - Dams
+  - Defense Industrial Base
+  - Emergency Services
+  - Energy
+  - Financial Services
+  - Food and Agriculture
+  - Government Services and Facilities
+  - Healthcare and Public Health
+  - Information Technology
+  - Nuclear Reactors, Materials, and Waste
+  - Transportation Systems
+  - Water and Wastewater
+  - State critical government operations
+  - None
+evidence:
+- type: agency-record
+  description: Critical infrastructure section of the impact assessment.
+  credit: full
+  closes_item: true
+- type: vendor-documentation
+  description: Vendor resilience documentation.
+  credit: partial
+  closes_item: false
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-SFP
+  ref: § 3.5-801(h)
+  relationship: subset
+  verified: true
+  note: >-
+    Critical infrastructure means the 16 CISA sectors plus State critical government operations (design decision).
+- framework: NIST-CSF-2.0
+  ref: GV.OC-04
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.OC-05
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 5.1
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: BCR-02
+  relationship: related
+  verified: true

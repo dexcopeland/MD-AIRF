@@ -1,0 +1,68 @@
+id: AIRF-AGT-01
+title: Write down each agent's job, tools, and limits
+family: AGT
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must write down each AI agent's purpose and allowed tools. Also list what it must never do.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agent-tools-mcp
+  scope_domains:
+  - agency-sdlc
+  - low-code-agent-platforms
+  - tprm-ai-products
+profiles:
+- aia
+- mcp-consume
+lifecycle_phases:
+- design
+assessment_objectives:
+- id: AIRF-AGT-01.a
+  text: >-
+    Determine whether each agent has a documented purpose, allowed tools and data, and forbidden actions.
+- id: AIRF-AGT-01.b
+  text: Determine whether the agent's runtime settings match the documented limits.
+questions:
+- id: AIRF-AGT-01.q1
+  text: What is this agent allowed to do, and what must it never do?
+  answer_type: text
+evidence:
+- type: agency-record
+  description: Agent design record.
+  credit: full
+  closes_item: true
+- type: configuration-export
+  description: Agent configuration export.
+  credit: full
+  closes_item: true
+severity:
+  level: Medium
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: CSA-AICM-1.1.1
+  ref: AIS-11
+  relationship: subset
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI01
+  relationship: related
+  verified: true
+- framework: OWASP-ASI-2026
+  ref: ASI10
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MAP 3.3
+  relationship: related
+  verified: true
+- framework: CSA-MAESTRO
+  ref: L3
+  relationship: related
+  verified: true

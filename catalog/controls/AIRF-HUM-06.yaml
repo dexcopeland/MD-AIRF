@@ -1,0 +1,63 @@
+id: AIRF-HUM-06
+title: Be able to stop or override the AI at any time
+family: HUM
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must be able to override, pause, or turn off the AI quickly. Name who can do it.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+lifecycle_phases:
+- build
+- operate
+assessment_objectives:
+- id: AIRF-HUM-06.a
+  text: >-
+    Determine whether named roles can override an AI output, pause the feature, or turn it off.
+- id: AIRF-HUM-06.b
+  text: Determine whether the service keeps working without the AI, or has a documented fallback.
+- id: AIRF-HUM-06.c
+  text: Determine whether the off switch was tested.
+questions:
+- id: AIRF-HUM-06.q1
+  text: Who can turn this AI off, and how fast?
+  answer_type: text
+evidence:
+- type: agency-test-result
+  description: Record of a test of the off switch.
+  credit: full
+  closes_item: true
+- type: agency-record
+  description: Roles and fallback procedure.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: NIST-AI-RMF-1.0
+  ref: MANAGE 2.4
+  relationship: subset
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: GRC-15
+  relationship: related
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: MDS-11
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: PR.IR-03
+  relationship: related
+  verified: true

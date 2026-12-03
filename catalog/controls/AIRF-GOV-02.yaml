@@ -1,0 +1,80 @@
+id: AIRF-GOV-02
+title: Approve a written plan before an MCP pilot starts
+family: GOV
+status: approved
+catalog_version_added: 0.2.0
+derived_from: "Dex decision 2026-12-02: a limited pilot (MCP score 4) needs a pilot plan. See rules/mcp-scoring.yaml limited_pilot."
+statement: >-
+  Your agency must get a written pilot plan approved before a limited pilot starts. The pilot must use
+  named users and Level 1 or test data only, and it must end within 90 days. Re-score the server when
+  the pilot ends.
+applicability:
+  tiers: [Low, Moderate, High]
+  archetypes: [agent-tools-mcp, agency-built-mcp-server]
+  scope_domains: [tprm-ai-products, mcp-development, low-code-agent-platforms]
+  condition: Applies when the MCP score is 4 and the verdict is a limited pilot.
+profiles: [mcp-consume, mcp-build]
+lifecycle_phases: [pre-deployment, operate]
+assessment_objectives:
+  - id: AIRF-GOV-02.a
+    text: >-
+      Determine whether OSM approved a written pilot plan before any use began. Determine also whether the plan
+      states what is tested, which tools and AI apps are allowed, and the named users who take part.
+  - id: AIRF-GOV-02.b
+    text: >-
+      Determine whether the plan limits the data to Level 1 or test data, and whether the
+      server's settings and the users' instructions enforce that limit.
+  - id: AIRF-GOV-02.c
+    text: >-
+      Determine whether the plan sets a fixed start and end date no more than 90 days apart, and whether
+      the pilot ended on or before that date with no extension.
+  - id: AIRF-GOV-02.d
+    text: >-
+      Determine whether the plan lists exit criteria that would move the server to Approve with conditions
+      or higher, including the named open controls to be closed.
+  - id: AIRF-GOV-02.e
+    text: >-
+      Determine whether the plan lists early-stop conditions, such as a security incident, Level 2 or higher
+      data in use, or a new critical finding, and what happens when one occurs.
+  - id: AIRF-GOV-02.f
+    text: >-
+      Determine whether the server was re-scored at the end of the pilot, and whether the verdict for the new
+      score was applied. A score of 4 or lower at that point means Not approved.
+questions:
+  - id: AIRF-GOV-02.q1
+    text: Who will test the server, with what data, and on what date will the pilot end?
+    answer_type: text
+    help: Name each user. Use only Level 1 data or test data. The end date can be no more than 90 days after the start.
+  - id: AIRF-GOV-02.q2
+    text: Which open items must you close to finish the pilot, and what would make you stop early?
+    answer_type: text
+    help: List the control IDs to close, such as AIRF-MTL-01, and the events that end the pilot early.
+evidence:
+  - type: agency-record
+    description: The approved pilot plan, with OSM's approval and its date.
+    credit: full
+    closes_item: true
+  - type: configuration-export
+    description: Settings or screenshots showing the named users, the allowed tools, and the data limits.
+    credit: full
+    closes_item: true
+  - type: assessor-review
+    description: The end-of-pilot re-score and the verdict it produced.
+    credit: full
+    closes_item: true
+  - type: vendor-documentation
+    description: Vendor notes on trial or sandbox settings. These help, but do not show what the agency enforced.
+    credit: partial
+    closes_item: false
+severity:
+  level: High
+  critical_when: Use began without an approved plan, or Level 2 or higher data was used during the pilot.
+  mcp_scoring:
+    in_scope: false
+notes: >-
+  This control gates the score-4 verdict. It does not count toward the score itself, so the score is not
+  circular.
+mappings:
+  - {framework: NIST-AI-RMF-1.0, ref: MANAGE 1.4, relationship: related, verified: true, note: The plan documents the residual risk accepted during the pilot.}
+  - {framework: NIST-AI-RMF-1.0, ref: GOVERN 4.3, relationship: related, verified: true, note: A pilot is a controlled test.}
+  - {framework: MD-DCP, ref: document, relationship: related, verified: true, note: The pilot data limit uses the policy's Level 1.}

@@ -1,0 +1,69 @@
+id: AIRF-IMP-08
+title: Complete a privacy threshold analysis and any required privacy impact assessment
+family: IMP
+status: draft
+catalog_version_added: 0.3.0
+statement: >-
+  Your agency must complete a Privacy Threshold Analysis for the AI. Complete a Privacy Impact Assessment when the
+  analysis or the tier requires one.
+applicability:
+  tiers:
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - any
+  scope_domains:
+  - any
+profiles:
+- aia
+- tprm
+lifecycle_phases:
+- design
+- pre-deployment
+assessment_objectives:
+- id: AIRF-IMP-08.a
+  text: >-
+    Determine whether a Privacy Threshold Analysis (PTA) covers the AI's inputs, outputs, logs, and any training
+    data.
+- id: AIRF-IMP-08.b
+  text: >-
+    Determine whether a Privacy Impact Assessment (PIA) was completed when the PTA required one, and always for
+    high-risk AI.
+- id: AIRF-IMP-08.c
+  text: Determine whether the agency Privacy Officer reviewed the PTA and PIA.
+questions:
+- id: AIRF-IMP-08.q1
+  text: Has your Privacy Officer reviewed a privacy threshold analysis for this AI?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: PTA and PIA with Privacy Officer review.
+  credit: full
+  closes_item: true
+severity:
+  level: High
+  mcp_scoring:
+    in_scope: false
+mappings:
+- framework: MD-POL-205-01
+  ref: §200.1.2
+  relationship: subset
+  verified: true
+- framework: MD-RAI-GUIDANCE
+  ref: 'Heading: AI Intake Process, Step 2'
+  relationship: related
+  verified: true
+  note: High-risk proposals need a Privacy Impact Assessment.
+- framework: CSA-AICM-1.1.1
+  ref: DSP-09
+  relationship: related
+  verified: true
+- framework: NIST-AI-RMF-1.0
+  ref: MEASURE 2.10
+  relationship: related
+  verified: true
+- framework: NIST-AI-600-1
+  ref: 'Risk: Data Privacy'
+  relationship: related
+  verified: true

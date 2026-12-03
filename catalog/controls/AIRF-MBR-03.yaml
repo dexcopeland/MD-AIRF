@@ -1,0 +1,51 @@
+id: AIRF-MBR-03
+title: Publish a software bill of materials
+family: MBR
+status: draft
+catalog_version_added: 0.3.0
+statement: Your agency must produce a software bill of materials for each release of its MCP server.
+applicability:
+  tiers:
+  - Low
+  - Moderate
+  - High
+  - Prohibited
+  archetypes:
+  - agency-built-mcp-server
+  scope_domains:
+  - mcp-development
+profiles:
+- mcp-build
+lifecycle_phases:
+- build
+assessment_objectives:
+- id: AIRF-MBR-03.a
+  text: Determine whether each release has an SBOM listing components and versions.
+- id: AIRF-MBR-03.b
+  text: Determine whether the SBOM is kept with the release.
+questions:
+- id: AIRF-MBR-03.q1
+  text: Does each release include a software bill of materials?
+  answer_type: yes-no-unsure
+evidence:
+- type: agency-record
+  description: SBOM files.
+  credit: full
+  closes_item: true
+severity:
+  level: Low
+  mcp_scoring:
+    in_scope: true
+mappings:
+- framework: NIST-SSDF-1.1
+  ref: PS.3.2
+  relationship: equivalent
+  verified: true
+- framework: CSA-AICM-1.1.1
+  ref: STA-09
+  relationship: related
+  verified: true
+- framework: NIST-CSF-2.0
+  ref: GV.SC-07
+  relationship: related
+  verified: true

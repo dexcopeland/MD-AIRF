@@ -1,0 +1,429 @@
+# IDs checked against public sources on 2026-12-02 (America/New_York).
+# tools/validate.py rejects any mapping marked verified: true whose ref is not listed here.
+# Add an ID only after you read it in the source. Record any new source here too.
+# Every ref here exists in its source with the title shown. The relationship labels in the controls are MD-AIRF's own judgment.
+frameworks:
+  CSA-AICM-1.1.1:
+    source: >-
+      CSA AI Controls Matrix, official workbook v1.1.1 (metadata cell specification_version "1.1.1"; Change Log
+      entry AICM v1.1.1 dated 2026/07/13). Attached by Dex on 2026-12-02 and kept offline. The workbook is CSA's
+      copyrighted material and is not in this repo (sha256 94b27032...1410). Sheets: Introduction, AICM,
+      Implementation Guidelines, Auditing Guidelines, Scope Applicability (Mappings), AI-CAIQ, LLM Taxonomy,
+      Acknowledgments, Change Log. 247 controls and 320 AI-CAIQ questions.
+      Every ID below was verified against this workbook on 2026-12-02 with tools/check_aicm.py.
+      CSA's artifact page (https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1) labels both 1.1.0 and
+      1.1.1 "v1.1". IDs changed from 1.0.3.
+    ref_pattern: "^[A-Z&]{2,4}-[0-9]{2}(\\.[0-9]+)?$"
+    ids:
+      A&A-02: Independent Assessments
+      AIS-04: Secure Application Development Lifecycle
+      AIS-05: Application Security Testing
+      AIS-09: Input Validation
+      AIS-10: Output Validation
+      AIS-11: Agents Security Boundaries
+      AIS-12: Source Code Management
+      CCC-05: Change Agreements
+      DSP-04: Data Classification
+      DSP-09: Data Protection Impact Assessment
+      GRC-06: Governance Responsibility Model
+      GRC-10: AI Impact Assessment
+      IAM-05: Least Privilege
+      IAM-15: Authorization Mechanisms
+      IAM-16: Knowledge Access Control - Need to Know
+      IAM-18: Agent Access Restriction
+      MDS-06: Adversarial Attack Analysis
+      STA-09: Service Bill of Material (BOM)
+      STA-13: Supply Chain Compliance Assessment
+      STA-16: Supply Chain Data Security Assessment
+      TVM-01: Threat and Vulnerability Management Policy and Procedures
+      TVM-04: Threat Analysis and Modelling
+      # AI-CAIQ question IDs (AI-CAIQ sheet of the official workbook)
+      A&A-02.1: "AI-CAIQ question for A&A-02: Are independent audit and assurance assessments conducted according to relevant standards at least annually?"
+      STA-13.1: "AI-CAIQ question for STA-13: internal assessments at least annually to confirm conformance and effectiveness"
+      STA-16.1: "AI-CAIQ question for STA-16: Is a process for conducting risk-based security assessments of the supply chain, defined and implemented?"
+      "AIS-13": "AI Sandboxing"
+      "AIS-14": "AI Cache Protection"
+      "AIS-15": "Prompt Differentiation"
+      "BCR-02": "Risk Assessment and Impact Analysis"
+      "CCC-01": "Change Management Policy and Procedures"
+      "CCC-02": "Quality Testing"
+      "CCC-04": "Unauthorized Change Protection"
+      "CCC-06": "Change Management Baseline"
+      "CCC-07": "Detection of Baseline Deviation"
+      "CCC-09": "Change Restoration"
+      "CEK-03": "Data Protection"
+      "CEK-08": "Service Customer Key Management Capability"
+      "CEK-12": "Key Rotation"
+      "CEK-13": "Key Revocation"
+      "DSP-03": "Data Inventory"
+      "DSP-05": "Data Flow Documentation"
+      "DSP-06": "Data Ownership and Stewardship"
+      "DSP-07": "Data Protection by Design and Default"
+      "DSP-10": "Sensitive Data Transfer"
+      "DSP-12": "Limitation of Purpose in Personal Data Processing"
+      "DSP-14": "Disclosure of Data Sub-processors"
+      "DSP-15": "Limitation of Production Data Use"
+      "DSP-16": "Data Retention and Deletion"
+      "DSP-17": "Sensitive Data Protection"
+      "DSP-19": "Data Location"
+      "DSP-20": "Data Provenance and Transparency"
+      "DSP-21": "Data Poisoning Prevention & Detection"
+      "DSP-23": "Data Integrity Check"
+      "GRC-01": "Governance Program Policy and Procedures"
+      "GRC-02": "Risk Management Program"
+      "GRC-07": "Information System Regulatory Mapping"
+      "GRC-09": "Acceptable Use of the AI Service"
+      "GRC-11": "Bias and Fairness Assessment"
+      "GRC-13": "Explainability Requirement"
+      "GRC-15": "Human supervision"
+      "HRS-14": "AI Competency Training"
+      "HRS-15": "AI Acceptable Use"
+      "I&S-02": "Capacity and Resource Planning"
+      "I&S-03": "Network Security"
+      "I&S-05": "Production and Non-Production Environments"
+      "I&S-06": "Segmentation and Segregation"
+      "IAM-07": "Access Changes and Revocation"
+      "IAM-12": "Unique Identities"
+      "IAM-13": "Strong Authentication"
+      "IAM-14": "Credentials Management"
+      "IPY-04": "Data Portability Contractual Obligations"
+      "LOG-01": "Logging and Monitoring Policy and Procedures"
+      "LOG-02": "Audit Logs Protection"
+      "LOG-08": "Audit Logs Sanitization"
+      "LOG-12": "Transaction/Activity Logging"
+      "LOG-14": "Failures and Anomalies Reporting"
+      "LOG-16": "Output Monitoring"
+      "MDS-01": "Training Pipeline Security"
+      "MDS-02": "Model Artifact Scanning"
+      "MDS-03": "Model Documentation"
+      "MDS-04": "Model Documentation Requirements"
+      "MDS-05": "Model Documentation Validation"
+      "MDS-08": "Model Integrity Checks"
+      "MDS-09": "Model Signing/Ownership Verification"
+      "MDS-10": "Model Continuous Monitoring"
+      "MDS-11": "Model Failure"
+      "MDS-12": "Open Model Risk Assessment"
+      "MDS-13": "Secure Model Format"
+      "SEF-03": "Incident Response Plans"
+      "SEF-07": "Incident Management and Response"
+      "SEF-08": "Security Breach Notification"
+      "STA-08": "Supply Chain Inventory"
+      "STA-10": "Supply Chain Risk Management"
+      "STA-11": "Primary Service and Contractual Agreement"
+      "STA-12": "Supply Chain Agreement Review"
+      "STA-14": "Supply Chain Service Agreement Compliance"
+      "STA-15": "Supply Chain Governance Review"
+      "TVM-03": "Vulnerability Identification"
+      "TVM-06": "External Library Vulnerabilities"
+      "TVM-08": "Vulnerability Remediation Schedule"
+      "TVM-13": "Guardrails"
+      "UEM-02": "Application and Service Approval"
+  NIST-AI-RMF-1.0:
+    source: NIST AI 100-1, AI RMF 1.0, Tables 1-4 (https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)
+    ref_pattern: "^(GOVERN|MAP|MEASURE|MANAGE) [0-9]\\.[0-9]{1,2}$"
+    ids:
+      GOVERN 1.6: Mechanisms are in place to inventory AI systems
+      GOVERN 2.1: Roles, responsibilities, and lines of communication are documented and clear
+      GOVERN 4.3: Practices enable AI testing, identification of incidents, and information sharing
+      GOVERN 6.1: Policies address AI risks from third-party software, data, and supply chain
+      MAP 1.1: Intended purposes, context-specific laws, norms, and settings are understood and documented
+      MAP 3.5: Processes for human oversight are defined, assessed, and documented
+      MAP 5.1: Likelihood and magnitude of each identified impact are characterized
+      MEASURE 2.6: The AI system is evaluated regularly for safety risks
+      MEASURE 2.7: AI system security and resilience are evaluated and documented
+      MANAGE 1.4: Negative residual risks are documented
+      MANAGE 3.1: Third-party AI risks and benefits are regularly monitored, and risk controls are applied
+      MANAGE 4.3: Incidents and errors are communicated to relevant AI actors
+      "GOVERN 1.1": "Legal and regulatory requirements involving AI are understood, managed, and documented"
+      "GOVERN 1.3": "Processes set the needed level of risk management based on risk tolerance"
+      "GOVERN 1.4": "The risk management process and its outcomes are established through transparent policies and controls"
+      "GOVERN 1.5": "Ongoing monitoring and periodic review of the risk management process are planned"
+      "GOVERN 1.7": "Processes exist for decommissioning and phasing out AI systems safely"
+      "GOVERN 2.2": "Personnel and partners receive AI risk management training"
+      "GOVERN 2.3": "Executive leadership takes responsibility for decisions about AI risks"
+      "GOVERN 3.2": "Policies define roles for human-AI configurations and oversight"
+      "GOVERN 5.1": "Policies collect, consider, and integrate feedback from external parties"
+      "GOVERN 6.2": "Contingency processes handle failures or incidents in high-risk third-party data or AI systems"
+      "MANAGE 2.1": "Resources needed to manage AI risks are considered, along with non-AI alternatives"
+      "MANAGE 2.4": "Mechanisms exist to supersede, disengage, or deactivate AI systems that perform outside intended use"
+      "MANAGE 3.2": "Pre-trained models used for development are monitored"
+      "MANAGE 4.1": "Post-deployment monitoring plans are implemented, including appeal, override, and change management"
+      "MAP 1.4": "The business value or context of business use is clearly defined"
+      "MAP 1.5": "Organizational risk tolerances are determined and documented"
+      "MAP 1.6": "System requirements are elicited and understood, considering socio-technical implications"
+      "MAP 2.1": "The specific tasks and methods used to implement the AI system are defined"
+      "MAP 2.2": "Information about the system's knowledge limits and how outputs are used and overseen is documented"
+      "MAP 3.1": "Potential benefits of intended AI system functionality are examined and documented"
+      "MAP 3.2": "Potential costs, including non-monetary costs, from AI errors are examined and documented"
+      "MAP 3.3": "Targeted application scope is specified and documented"
+      "MAP 3.4": "Processes for operator and practitioner proficiency are defined, assessed, and documented"
+      "MAP 4.1": "Approaches for mapping AI technology and legal risks of components, including third-party data or software, are in place"
+      "MEASURE 1.1": "Approaches and metrics for measuring AI risks are selected and documented"
+      "MEASURE 1.3": "Internal experts or independent assessors regularly assess and update measurements"
+      "MEASURE 2.1": "Test sets, metrics, and details about tools used during TEVV are documented"
+      "MEASURE 2.10": "Privacy risk of the AI system is examined and documented"
+      "MEASURE 2.11": "Fairness and bias are evaluated and results are documented"
+      "MEASURE 2.3": "AI system performance or assurance criteria are measured and demonstrated"
+      "MEASURE 2.4": "The functionality and behavior of the AI system in production are monitored"
+      "MEASURE 2.5": "The AI system is shown to be valid and reliable, and its limits are documented"
+      "MEASURE 2.8": "Risks associated with transparency and accountability are examined and documented"
+      "MEASURE 2.9": "The AI model is explained, validated, and documented, and output is interpreted in context"
+      "MEASURE 3.1": "Approaches, personnel, and documentation are in place to regularly identify and track existing, unanticipated, and emergent AI risks"
+      "MEASURE 3.3": "Feedback processes let end users and affected communities report problems and appeal outcomes"
+  NIST-AI-600-1:
+    source: NIST AI 600-1, Generative AI Profile, July 2024 (https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf)
+    ref_pattern: "^((GV|MP|MS|MG)-[0-9]\\.[0-9]{1,2}-[0-9]{3}|Risk: .+)$"
+    ids:
+      GV-1.6-001: Enumerate organizational GAI systems for the AI system inventory
+      GV-6.1-006: Include contract clauses that let the organization evaluate third-party GAI processes and standards
+      MS-2.7-001: Apply security measures to assess vulnerabilities and threats
+      MS-2.7-007: Perform AI red-teaming to assess resilience
+      MG-3.1-005: Review transparency artifacts (system cards and model cards) for third-party models
+      "Risk: Data Privacy": GAI risk (Section 2)
+      "Risk: Harmful Bias and Homogenization": GAI risk (Section 2)
+      "Risk: Information Security": GAI risk (Section 2)
+      "Risk: Value Chain and Component Integration": GAI risk (Section 2)
+      "Risk: Human-AI Configuration": GAI risk (Section 2)
+      "Risk: Confabulation": "GAI risk (Section 2)"
+      "Risk: Dangerous, Violent, or Hateful Content": "GAI risk (Section 2)"
+      "Risk: Information Integrity": "GAI risk (Section 2)"
+      "Risk: Intellectual Property": "GAI risk (Section 2)"
+      "Risk: Obscene, Degrading, and/or Abusive Content": "GAI risk (Section 2)"
+  OWASP-LLM-2026:
+    source: >-
+      OWASP GenAI LLM Top 10 2026 (published August 2026). List read from
+      https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/README.md
+      and https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+    ref_pattern: "^LLM[0-9]{2}:2026$"
+    ids:
+      LLM01:2026: Prompt Injection
+      LLM02:2026: Sensitive Information Disclosure
+      LLM03:2026: Excessive Agency
+      LLM04:2026: Supply Chain
+      LLM05:2026: Data and Model Poisoning
+      LLM06:2026: Unbounded Consumption
+      LLM07:2026: Misinformation
+      LLM08:2026: Hidden Context Exposure
+      LLM09:2026: Vector and Embedding Weaknesses
+      LLM10:2026: Improper Output Handling
+  OWASP-ASI-2026:
+    source: OWASP Top 10 for Agentic Applications 2026, version 2026, December 2025 (https://genai.owasp.org/download/52117/)
+    ref_pattern: "^ASI[0-9]{2}$"
+    ids:
+      ASI01: Agent Goal Hijack
+      ASI02: Tool Misuse and Exploitation
+      ASI03: Identity and Privilege Abuse
+      ASI04: Agentic Supply Chain Vulnerabilities
+      ASI05: Unexpected Code Execution (RCE)
+      ASI06: Memory and Context Poisoning
+      ASI07: Insecure Inter-Agent Communication
+      ASI08: Cascading Failures
+      ASI09: Human-Agent Trust Exploitation
+      ASI10: Rogue Agents
+  CSA-MAESTRO:
+    source: >-
+      CSA, "Agentic AI Threat Modeling Framework: MAESTRO" (https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro/),
+      plus the MAESTRO layers page (https://agentic-threat-modeling.github.io/MAESTRO/playbook/01-layers.html). MAESTRO has layers, not control IDs.
+    ref_pattern: "^(L[1-7]|Cross-Layer)$"
+    ids:
+      L1: Foundation Models
+      L2: Data Operations
+      L3: Agent Frameworks
+      L4: Deployment and Infrastructure
+      L5: Evaluation and Observability
+      L6: Security and Compliance
+      L7: Agent Ecosystem
+      Cross-Layer: Cross-layer threats
+  NIST-CSF-2.0:
+    source: NIST CSWP 29, The NIST Cybersecurity Framework 2.0, February 26, 2024 (https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf)
+    ref_pattern: "^(GV|ID|PR|DE|RS|RC)\\.[A-Z]{2}-[0-9]{2}$"
+    ids:
+      GV.OC-03: Legal, regulatory, and contractual requirements are understood and managed
+      GV.RR-01: Leadership is responsible and accountable for cybersecurity risk
+      GV.SC-06: Planning and due diligence reduce risks before supplier relationships
+      GV.SC-07: Supplier and third-party risks are understood, recorded, prioritized, assessed, responded to, and monitored
+      ID.RA-05: Threats, vulnerabilities, likelihoods, and impacts inform risk response
+      ID.RA-08: Processes for receiving, analyzing, and responding to vulnerability disclosures are established
+      PR.AA-05: Access permissions are defined, managed, enforced, and reviewed with least privilege
+      PR.PS-06: Secure software development practices are integrated and monitored
+      "DE.AE-02": "Potentially adverse events are analyzed to better understand associated activities"
+      "DE.CM-03": "Personnel activity and technology usage are monitored to find potentially adverse events"
+      "DE.CM-06": "External service provider activities and services are monitored to find potentially adverse events"
+      "DE.CM-09": "Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events"
+      "GV.OC-04": "Critical objectives, capabilities, and services that external stakeholders depend on or expect from the organization are understood and communicated"
+      "GV.OC-05": "Outcomes, capabilities, and services that the organization depends on are understood and communicated"
+      "GV.PO-01": "Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced"
+      "GV.RM-02": "Risk appetite and risk tolerance statements are established, communicated, and maintained"
+      "GV.RM-06": "A standardized method for calculating, documenting, categorizing, and prioritizing cybersecurity risks is established and communicated"
+      "GV.RR-02": "Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced"
+      "GV.SC-04": "Suppliers are known and prioritized by criticality"
+      "GV.SC-05": "Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties"
+      "GV.SC-10": "Cybersecurity supply chain risk management plans include provisions for activities that occur after the conclusion of a partnership or service agreement"
+      "ID.AM-02": "Inventories of software, services, and systems managed by the organization are maintained"
+      "ID.AM-03": "Representations of the organization’s authorized network communication and internal and external network data flows are maintained"
+      "ID.AM-05": "Assets are prioritized based on classification, criticality, resources, and impact on the mission"
+      "ID.AM-07": "Inventories of data and corresponding metadata for designated data types are maintained"
+      "ID.AM-08": "Systems, hardware, software, services, and data are managed throughout their life cycles"
+      "ID.IM-01": "Improvements are identified from evaluations"
+      "ID.IM-02": "Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties"
+      "ID.RA-01": "Vulnerabilities in assets are identified, validated, and recorded"
+      "ID.RA-04": "Potential impacts and likelihoods of threats exploiting vulnerabilities are identified and recorded"
+      "ID.RA-07": "Changes and exceptions are managed, assessed for risk impact, recorded, and tracked"
+      "ID.RA-09": "The authenticity and integrity of hardware and software are assessed prior to acquisition and use"
+      "ID.RA-10": "Critical suppliers are assessed prior to acquisition"
+      "PR.AA-01": "Identities and credentials for authorized users, services, and hardware are managed by the organization"
+      "PR.AA-02": "Identities are proofed and bound to credentials based on the context of interactions"
+      "PR.AA-03": "Users, services, and hardware are authenticated"
+      "PR.AA-04": "Identity assertions are protected, conveyed, and verified"
+      "PR.AT-01": "Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind"
+      "PR.DS-01": "The confidentiality, integrity, and availability of data-at-rest are protected"
+      "PR.DS-02": "The confidentiality, integrity, and availability of data-in-transit are protected"
+      "PR.DS-10": "The confidentiality, integrity, and availability of data-in-use are protected"
+      "PR.IR-01": "Networks and environments are protected from unauthorized logical access and usage"
+      "PR.IR-03": "Mechanisms are implemented to achieve resilience requirements in normal and adverse situations"
+      "PR.IR-04": "Adequate resource capacity to ensure availability is maintained"
+      "PR.PS-01": "Configuration management practices are established and applied"
+      "PR.PS-04": "Log records are generated and made available for continuous monitoring"
+      "PR.PS-05": "Installation and execution of unauthorized software are prevented"
+      "RS.CO-02": "Internal and external stakeholders are notified of incidents"
+      "RS.CO-03": "Information is shared with designated internal and external stakeholders"
+      "RS.MA-01": "The incident response plan is executed in coordination with relevant third parties once an incident is declared"
+      "RS.MI-01": "Incidents are contained"
+  MCP-SPEC-2026-07-28:
+    source: >-
+      Model Context Protocol specification 2026-07-28 (https://modelcontextprotocol.io/specification/2026-07-28/).
+      Refs are page paths plus the page's anchor ID. Pages read 2026-12-02:
+      basic/authorization, basic/security_best_practices, basic/transports/streamable-http, server/tools.
+    ref_pattern: "^(basic|server)/[a-z_/-]+(#.+)?$"
+    ids:
+      "basic/authorization#token-handling": Servers MUST validate that access tokens were issued for them as the intended audience (RFC 8707)
+      "basic/security_best_practices#confused-deputy-problem": "Confused deputy problem with MCP proxy servers and static client IDs"
+      "basic/security_best_practices#local-mcp-server-compromise": "Local MCP server compromise"
+      "basic/security_best_practices#scope-minimization": "Scope minimization"
+      "basic/security_best_practices#server-side-request-forgery-ssrf": "Server-side request forgery (SSRF)"
+      "basic/security_best_practices#state-handle-hijacking": "State handle hijacking"
+      "basic/security_best_practices#token-passthrough": "Token passthrough is forbidden"
+      "basic/transports/streamable-http#security-&-endpoint": "Servers MUST validate the Origin header to prevent DNS rebinding; local servers SHOULD bind to localhost"
+      "server/tools#list-changed-notification": "Servers that declare listChanged notify clients when the tool list changes"
+      "server/tools#tool": "Clients MUST consider tool annotations untrusted unless they come from trusted servers"
+      "server/tools#user-interaction-model": "A human in the loop SHOULD be able to deny tool invocations"
+  MD-SFP:
+    source: >-
+      Maryland Code, State Finance and Procurement §§ 3.5-801 to 3.5-806 (MGALEG StatuteText), as summarized in
+      OSM review notes (not published), sections 2 and 9.
+    ref_pattern: "^§ 3\\.5-80[1-6](\\([a-z0-9]+\\))*$"
+    ids:
+      "§ 3.5-801(d)": High-risk AI, including rights-impacting and safety-impacting AI
+      "§ 3.5-801(e)": Impact assessment (defined by DoIT regulations, none found)
+      "§ 3.5-801(g)": Rights-impacting AI
+      "§ 3.5-801(h)": Safety-impacting AI, including critical infrastructure
+      "§ 3.5-803(b)": High-risk AI inventory fields
+      "§ 3.5-803(b)(5)": Whether an impact assessment was done before deployment
+      "§ 3.5-803(b)(7)": Summary of the impact assessment results
+      "§ 3.5-803(d)": Limit on publishing information that could compromise State systems
+      "§ 3.5-803(e)": Impact assessment deadlines (December 31, 2026, and July 1, 2027)
+      "§ 3.5-804": DoIT policies and procedures for high-risk AI
+      "§ 3.5-804(b)(4)": Notice and opt-out
+      "§ 3.5-805(a)": No new AI procurement or deployment unless it complies with § 3.5-804 policies
+      "§ 3.5-805(b)": Regular impact assessments as the Subcabinet determines
+      "§ 3.5-803(a)": "Each unit's inventory duty and impact assessments (803(a)(1) and (2))"
+      "§ 3.5-803(c)": "DoIT makes an aggregated statewide inventory publicly available"
+      "§ 3.5-804(b)(5)": "DoIT guidance on procuring high-risk AI that ensures data privacy and legal compliance"
+  MD-RAI-POLICY:
+    source: >-
+      DoIT Responsible AI Policy, Version 1.0, Date Issued 05/23/25
+      (https://doit.maryland.gov/policies/ai/Pages/maryland-responsible-ai-policy.aspx). Published as a web page, not a PDF.
+      The policy has no numbered sections, so refs cite its headings. Text read 2026-12-02.
+    ref_pattern: "^(document|Heading: .+)$"
+    ids:
+      document: Whole document
+      "Heading: Policy": Agency obligations, including vendor technical documentation and contractor compliance
+      "Heading: Roles & Responsibilities": DoIT, AI Subcabinet, and executive agency duties (agency AI lead)
+      "Heading: AI Risk Classification System": Unacceptable, High, Limited, and Minimal risk tiers with data level alignment
+      "Heading: Prohibited Uses": Five prohibited purposes
+      "Heading: Sunset Procedures": Halting AI systems that become Unacceptable Risk
+      "Heading: Guiding Principles for Responsible AI Systems": "Guiding principles agencies must uphold"
+      "Heading: Public Records and Transparency": "AI records and the Maryland Public Information Act"
+  MD-RAI-GUIDANCE:
+    source: >-
+      DoIT Responsible AI Policy Implementation Guidance, Version 1.0, Effective Date 05/25
+      (https://doit.maryland.gov/policies/ai/Pages/maryland-responsible-ai-policy-implementation-guidance.aspx).
+      Published as a web page, not a PDF. Refs cite headings and the numbered intake steps. Text read 2026-12-02.
+    ref_pattern: "^(document|Heading: .+)$"
+    ids:
+      document: Whole document
+      "Heading: First Steps for Agencies Exploring AI": Includes "Designate an AI Lead"
+      "Heading: AI Intake Process, Step 1 Risk Classification": Agency sets the initial risk tier; Risk Assessment Matrix
+      "Heading: AI Intake Process, Step 2": High-risk projects need an Algorithmic Impact Assessment and a Privacy Impact Assessment
+      "Heading: Considerations During Procurement": Run intake in parallel with procurement
+      "Heading: Monitoring and Managing AI Risk": Includes regular (at least annual) impact assessments for high-risk AI
+  MD-MCP-CARD-V2:
+    source: >-
+      DoIT MCP Server Security Guidance Card v2.0, revised September 8, 2026
+      (https://doit.maryland.gov/policies/ai/Pages/MCP-Guidance-for-Responsible-and-Safe-Usage.aspx).
+      Section numbers come from MCP Audit Bot's 2026-11-30 analysis, which quotes the page as re-read that day.
+    ref_pattern: "^Section [0-9](\\.[0-9])?$"
+    ids:
+      Section 3: Vetting criteria, including "Minimum required permissions only" and "Data Handling"
+      Section 3.1: Authentication tiers
+      Section 7: Re-tier on notice of a capability change
+  MD-MCP-CARD-V3-DRAFT:
+    source: >-
+      MCP Audit Bot's draft MCP Server Security Guidance Card v3.0
+      (unpublished draft). NOT ADOPTED. Dex's review is pending.
+      Section titles below were read from that file on 2026-12-02.
+    ref_pattern: "^§(3\\.[1-7]|5\\.[1-3]|6)$"
+    ids:
+      §3.1: MCP Server Risk Profile (replaces Authentication Tiers)
+      §3.2: Sign-in and Credential Rules
+      §3.3: Data-Level Gates
+      §3.4: Tool Permissions and Critical Findings
+      §3.5: Audits and the MCP Registry
+      §3.6: Review and Change Monitoring
+      §3.7: Enabling and Managing Approved Servers in AI Apps
+      "§5.1": "Desktop MCP Clients"
+      "§5.2": "Browser-Based MCP Agents"
+      "§5.3": "AI Agents That Use Command-Line Tools and Direct API Calls"
+      "§6": "Incident Response"
+  MD-DCP:
+    source: DoIT Data Classification Policy v1.2 (https://doit.maryland.gov/policies/ci/Pages/data-classification-policy.aspx)
+    ref_pattern: "^(document|Level [1-4])$"
+    ids:
+      document: Whole document
+      Level 3: Confidential
+      Level 4: Restricted
+  MD-POL-205-01:
+    source: MD-POL-205-01 Data Protection and Privacy Policy (https://doit.maryland.gov/policies/ci/Documents/MD-POL-205-01-Data-Protection-and-Privacy-Policy.pdf)
+    ref_pattern: "^(document|§200\\.1\\.2)$"
+    ids:
+      "§200.1.2": Privacy Threshold Analysis and Privacy Impact Assessment
+  MD-POL-203-01:
+    source: >-
+      DoIT IT Acceptable Use Policy, MD-POL-203-01, Version 1.0, Last Updated 02/18/2026
+      (https://doit.maryland.gov/policies/ci/Documents/MD-POL-203-01-Acceptable-Use-Policy.pdf). Read with pdftotext on 2026-12-02.
+    ref_pattern: "^(document|§200(\\.[0-9]+){1,2})$"
+    ids:
+      document: Whole document
+      "§200.1.8": Emerging Technologies (risk assessment, SCISO approval, agency-level policy)
+      "§200.2.11": Cloud Services (DoIT evaluates SaaS and PaaS before acquisition)
+      "§200.2.12": Artificial Intelligence (Level 2+ data needs AO and Data Owner approval; private tenant)
+      "§200.1.9": "Reporting Suspicious Activity: report security and privacy violations within 1 hour of discovery to DoIT"
+  NIST-SSDF-1.1:
+    source: >-
+      NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1, February 2022
+      (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf), Table 1.
+    ref_pattern: "^(PO|PS|PW|RV)\\.[0-9]+\\.[0-9]+$"
+    ids:
+      RV.1.3: Have a policy that addresses vulnerability disclosure and remediation, and implement the roles, responsibilities, and processes needed to support that policy
+      "PO.1.1": "Identify and document all security requirements for software development infrastructure and processes"
+      "PO.5.1": "Separate and protect each environment involved in software development"
+      "PS.1.1": "Store all forms of code based on least privilege so only authorized people and tools can access it"
+      "PS.2.1": "Make software integrity verification information available to software acquirers"
+      "PS.3.1": "Securely archive the files and data to be kept for each software release"
+      "PS.3.2": "Collect, safeguard, maintain, and share provenance data for all components of each release, such as in an SBOM"
+      "PW.1.1": "Use risk modeling, such as threat modeling, to assess the software's security risk"
+      "PW.4.4": "Verify that acquired commercial, open-source, and third-party components comply with requirements"
+      "PW.7.1": "Determine whether to use code review or code analysis"
+      "PW.7.2": "Perform code review or code analysis and record the results"
+      "PW.8.2": "Scope, design, and perform testing of executable code and record the results"
+      "RV.2.2": "Plan and implement risk responses for vulnerabilities"

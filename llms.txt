@@ -1,0 +1,31 @@
+# MD-AIRF: Maryland Dynamic AI Impact and Risk Framework
+
+> A DRAFT catalog (version 0.3.0) of 138 AI controls in 28 families, from the Maryland DoIT Office of Security Management. It serves SRB AI intake, AI Impact Assessments, MCP server audits, and third-party AI reviews. It is not adopted State policy. Cite control IDs (such as AIRF-GOV-01) and the catalog version. Never invent framework mapping IDs.
+
+## Start here
+
+- [AGENTS.md](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/AGENTS.md): what MD-AIRF is, how to answer questions, how to run each assessment profile, the tier rules, MCP scoring, and the rules for agents
+- [Full catalog as JSON](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/catalog/export/md-airf-catalog.json): every control, family, rule, and verified reference in one file
+- [README](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/README.md): status, open items, and how to use MD-AIRF with AI clients
+
+## Rules
+
+- [Applicability rules](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/rules/applicability.md): tiers, archetypes, profiles, evidence credit, and reassessment triggers
+- [Tier rules](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/rules/tiering.yaml): the high-risk screen, Unknown answers (Pending), Moderate floor triggers, and Prohibited Uses
+- [MCP scoring](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/rules/mcp-scoring.yaml): the 1 to 10 score, caps, confidence, verdicts, and limited pilots
+- [Critical infrastructure list](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/rules/critical-infrastructure.yaml)
+- [Verified framework references](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/refs/verified-refs.yaml): the only mapping IDs agents may cite
+
+## Catalog
+
+- [Catalog metadata and version](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/catalog/catalog.yaml)
+- [Control families](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/catalog/families.yaml)
+- [Readable catalog (Markdown)](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/docs/catalog.md)
+- Controls, one file each: https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/catalog/controls/AIRF-<FAM>-NN.yaml (for example https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/catalog/controls/AIRF-GOV-01.yaml)
+
+## Optional
+
+- [Agent skill](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/skills/md-airf/SKILL.md)
+- [Control schema](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/schema/control.schema.yaml)
+- [Screen record schema](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/schema/screen.schema.yaml)
+- [Validator](https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/tools/validate.py)

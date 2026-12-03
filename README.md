@@ -35,6 +35,8 @@ MD-AIRF is one control catalog that every AI assessment draws from: SRB AI intak
 | `tools/check_aicm.py` | Checks AICM and AI-CAIQ refs against CSA's official workbook |
 | `tools/build_docs.py` | Builds the readable catalog in `docs/` from the YAML |
 | `docs/catalog.md`, `docs/catalog.docx` | Readable catalog, generated. Do not edit by hand. |
+| `catalog/export/md-airf-catalog.json` | The whole catalog in one JSON file, built by `tools/build_export.py`. Do not edit by hand. |
+| `AGENTS.md`, `CLAUDE.md`, `llms.txt`, `skills/md-airf/` | Guides for AI agents. See [Use with AI clients](#use-with-ai-clients). |
 
 ## Catalog at a glance (0.3.0)
 
@@ -61,7 +63,7 @@ MD-AIRF is one control catalog that every AI assessment draws from: SRB AI intak
 | SAS | 4 | SDL | 8 | MBD | 2 |
 | MDL | 7 | | | | |
 
-To rebuild the readable catalog: `.venv/bin/python tools/build_docs.py --docx <path to the DoIT memo template .docx>` (the `.docx` needs `python-docx`).
+To rebuild the readable catalog: `.venv/bin/python tools/build_docs.py --docx <path to the DoIT memo template .docx>` (the `.docx` needs `python-docx`). To rebuild the JSON export: `.venv/bin/python tools/build_export.py`.
 
 ## What a control contains
 
@@ -129,6 +131,27 @@ The catalog uses semantic versioning (`MAJOR.MINOR.PATCH`):
 - **Dex approves each release.** Dex-Xavier Copeland, DoIT Office of Security Management, approves every release. `catalog.yaml` keeps `released: null` until he signs off.
 - **Tools.** The AIA tool builds in a pinned catalog version, so the site stays static and runs in the browser. The MCP audit and intake bots read the YAML for a tagged version.
 - **Where it lives.** This public repo on Dex's personal GitHub account holds the working draft. It may move to the Maryland GitHub Enterprise tenant later.
+
+## Use with AI clients
+
+The repo is set up so AI assistants can read it. `AGENTS.md` is the main guide for agents. It covers how to answer questions from the catalog, how to run each profile, the tier rules, MCP scoring, and the rules agents must follow.
+
+| Client | How to use MD-AIRF |
+|---|---|
+| **Claude (Projects or Desktop)** | Add this GitHub repo to a Project with the GitHub integration. Or upload `AGENTS.md` and `catalog/export/md-airf-catalog.json` as Project files. |
+| **Claude Code** | Clone the repo and run `claude` in it. `CLAUDE.md` loads `AGENTS.md`, and the `md-airf` skill is in `.claude/skills/`. To use the skill in other projects, copy `skills/md-airf/` to `~/.claude/skills/`. |
+| **Codex, Cursor, and other coding agents** | Clone the repo. These tools read `AGENTS.md` at the root. The skill in `skills/md-airf/SKILL.md` uses the open Agent Skills format. |
+| **GitHub Copilot** | Reads `.github/copilot-instructions.md`, which points to `AGENTS.md`. |
+| **ChatGPT and other chat assistants** | Give it the `llms.txt` URL or the JSON URL below. Or upload the JSON file. |
+
+Public URLs:
+
+- Index for AI tools: https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/llms.txt
+- Agent guide: https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/AGENTS.md
+- Whole catalog in one file: https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/catalog/export/md-airf-catalog.json
+- One control: https://raw.githubusercontent.com/dexcopeland/MD-AIRF/main/catalog/controls/AIRF-GOV-01.yaml
+
+Tell the assistant that MD-AIRF is a DRAFT, and ask it to cite control IDs and the catalog version.
 
 ## License
 

@@ -1,6 +1,6 @@
 # MD-AIRF: Maryland Dynamic AI Impact and Risk Framework
 
-> **DRAFT 0.3.0. This is not adopted State of Maryland policy.** It has 138 draft controls in 28 families. Dex-Xavier Copeland (DoIT Office of Security Management) will refine it as more information comes in. Nothing here is DoIT policy until it is formally released. See [Open items before 1.0.0](#open-items-before-100).
+> **DRAFT 0.3.1. This is not adopted State of Maryland policy.** It has 138 draft controls in 28 families. Dex-Xavier Copeland (DoIT Office of Security Management) will refine it as more information comes in. Nothing here is DoIT policy until it is formally released. See [Open items before 1.0.0](#open-items-before-100).
 
 Maryland AI Impact and Risk Framework for various assessments.
 
@@ -11,6 +11,7 @@ Maryland AI Impact and Risk Framework for various assessments.
 - 0.2.2 records Dex's decisions on Unknown answers and Level 3/4 data, and maps AICM TVM-01.
 - 0.2.3 verifies every AICM reference against CSA's official v1.1.1 workbook.
 - 0.3.0 adds 129 controls, so the catalog now covers every family.
+- 0.3.1 (2026-12-03, Dex's decision) names the Maryland Security Operations Center (SOC) as the point of contact for AI incident reports. AIRF-INC-01 now gives the channels in order (the SOC's online form, soc@maryland.gov, then 410-697-9700, option 5) and the one-hour rule. Vendor incident notices go to the SOC on the same clock. Changed: AIRF-INC-01, INC-02, INC-03, HUM-04, MAU-05, MEP-03, TPR-04, TPR-08, and GOV-02. New sources: MD-POL-209-01, MD-STD-308-IR-01, and the 2023 incident reporting requirements page.
 
 </details>
 
@@ -38,7 +39,7 @@ MD-AIRF is one control catalog that every AI assessment draws from: SRB AI intak
 | `catalog/export/md-airf-catalog.json` | The whole catalog in one JSON file, built by `tools/build_export.py`. Do not edit by hand. |
 | `AGENTS.md`, `CLAUDE.md`, `llms.txt`, `skills/md-airf/` | Guides for AI agents. See [Use with AI clients](#use-with-ai-clients). |
 
-## Catalog at a glance (0.3.0)
+## Catalog at a glance (0.3.1)
 
 138 controls in 28 families. A control can belong to more than one profile.
 
@@ -91,7 +92,7 @@ Each mapping carries a NIST OLIR-style relationship label: equivalent, subset, s
 - NIST CSF 2.0
 - the MCP specification
 - NIST SP 800-218 SSDF 1.1
-- Maryland sources: SF&P §§ 3.5-801 to 3.5-805, the Responsible AI Policy and its Implementation Guidance, MCP Guidance Card v2.0 and the v3.0 draft, the Data Classification Policy, MD-POL-205-01, and the IT Acceptable Use Policy MD-POL-203-01
+- Maryland sources: SF&P §§ 3.5-801 to 3.5-805, the Responsible AI Policy and its Implementation Guidance, MCP Guidance Card v2.0 and the v3.0 draft, the Data Classification Policy, MD-POL-205-01, the IT Acceptable Use Policy MD-POL-203-01, the Incident Response Policy MD-POL-209-01, the Incident Response Standard MD-STD-308-IR-01, and the 2023 Cybersecurity Incident Reporting Requirements for State Government
 
 IEEE is out of scope.
 
@@ -183,4 +184,6 @@ See `rules/applicability.md` for the full rules.
 - **New in 0.3.0.** About 40 mappings cite the MCP Guidance Card v3.0 draft, which is not adopted. Re-check them when v3.0 is adopted or changed. Where v2.0 differs, the control notes say so.
 - **New in 0.3.0.** Residual risk sign-off (AIRF-GOV-05) has no published State text. Confirm who signs.
 - Review all 129 new controls. They are DRAFT.
+- **New in 0.3.1.** When does the one hour start? MD-POL-209-01 §200.1.3 and MD-STD-308-IR-01 §308-6 (2026) say from discovery. The 2023 reporting requirements page says from confirmation. MD-AIRF follows the 2026 policy and standard. DoIT should update or retire the 2023 page.
+- **New in 0.3.1.** The State policy suite has no AI-specific incident rule. MD-AIRF applies the general cybersecurity and privacy incident rules to AI incidents. Harmful outputs that are not security or privacy incidents, such as biased decisions, have no State reporting rule yet. AIRF-INC-01 and INC-03 send them to the SOC anyway, by Dex's decision.
 - **New with the public repo.** Confirm that the MIT License fits State-authored text, or choose another license.

@@ -27,7 +27,8 @@ assessment_objectives:
     Determine whether admins can see which users connected the server and turn it off tenant-wide.
 - id: AIRF-MEP-03.b
   text: >-
-    Determine whether the incident plan includes setting the server to Deny in each AI app (see AIRF-INC-02).
+    Determine whether the incident plan includes setting the server to Deny in each AI app (see AIRF-INC-02) and
+    reporting the incident to the Maryland SOC (see AIRF-INC-01).
 questions:
 - id: AIRF-MEP-03.q1
   text: Can an admin turn this server off for every user at once?

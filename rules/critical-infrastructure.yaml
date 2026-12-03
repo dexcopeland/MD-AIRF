@@ -1,4 +1,4 @@
-# Critical infrastructure list for AIRF-IMP-05 (catalog 0.3.0).
+# Critical infrastructure list for AIRF-IMP-05 (catalog 0.3.1).
 # tools/validate.py checks that the AIRF-IMP-05.q1 options match this list, plus "None".
 cisa_sectors:
   source: >-

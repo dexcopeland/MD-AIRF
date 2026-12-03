@@ -1,4 +1,4 @@
-# Applicability rules (catalog 0.3.0)
+# Applicability rules (catalog 0.3.1)
 
 These rules decide which controls an assessment asks about. The catalog is the single source of truth. Each assessment type is a profile that pulls the controls that apply.
 
@@ -124,4 +124,6 @@ These items are listed in `rules/tiering.yaml` under `open_items`. The tier rule
 | **AUP Level 2 approval.** MD-POL-203-01 §200.2.12 says AI may not be used with Level 2 or higher data unless the agency AO and Data Owner approve. The MD-AIRF Moderate floor starts at Level 3. | On hold until Dex's decoupled Responsible AI Policy update is adopted. The floor is unchanged. |
 | **Policy data level and High.** The Responsible AI Policy v1.0 treats Level 3 or 4 data as high-risk. MD-AIRF sets High only by the § 3.5-801 test. | Intentional deviation, by Dex's decision of 2026-12-02. MD-AIRF will align when the decoupled update is adopted. |
 | **State critical government operations (0.3.0).** AIRF-IMP-05 asks about these alongside the 16 CISA sectors. No published State list was found. | Open. Dex to confirm the source. See `rules/critical-infrastructure.yaml`. |
+| **One-hour clock start (0.3.1).** MD-POL-209-01 §200.1.3 and MD-STD-308-IR-01 §308-6 (both 02/18/2026) start the one hour at discovery. The 2023 Cybersecurity Incident Reporting Requirements page starts it at confirmation. | Open. MD-AIRF follows the 2026 policy and standard. DoIT to update or retire the 2023 page. |
+| **No AI-specific incident rule (0.3.1).** The State policy suite has no rule written for AI incidents. MD-AIRF applies the general cybersecurity and privacy incident rules, with the Maryland SOC as the point of contact (Dex, 2026-12-03). | Open. Harmful outputs that are not security or privacy incidents have no State rule yet. |
 | **Default to the higher tier.** The Implementation Guidance says to "default to the higher risk category" when unsure. | Resolved by Dex on 2026-12-02. Pending follows the guidance's "consult with DoIT" path. |

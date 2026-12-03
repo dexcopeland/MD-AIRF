@@ -26,7 +26,8 @@ assessment_objectives:
     Determine whether the agency has a way to opt people out of the system and serve them another way.
 - id: AIRF-HUM-04.c
   text: >-
-    Determine whether the agency reports possible harm to DoIT so DoIT can notify people under § 3.5-804(b)(4).
+    Determine whether the agency reports possible harm to the Maryland SOC (see AIRF-INC-03) so DoIT can notify
+    people under § 3.5-804(b)(4).
 questions:
 - id: AIRF-HUM-04.q1
   text: If the AI harms someone, can you find them and offer a non-AI option?

@@ -407,7 +407,7 @@ frameworks:
       "§200.1.8": Emerging Technologies (risk assessment, SCISO approval, agency-level policy)
       "§200.2.11": Cloud Services (DoIT evaluates SaaS and PaaS before acquisition)
       "§200.2.12": Artificial Intelligence (Level 2+ data needs AO and Data Owner approval; private tenant)
-      "§200.1.9": "Reporting Suspicious Activity: report security and privacy violations within 1 hour of discovery to DoIT"
+      "§200.1.9": "Reporting Suspicious Activity: report security and privacy violations within 1 hour of discovery to DoIT. Reporting Methods table on page 6: form, SOC@maryland.gov, 410-697-9700 option #5."
   NIST-SSDF-1.1:
     source: >-
       NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1, February 2022
@@ -427,3 +427,33 @@ frameworks:
       "PW.7.2": "Perform code review or code analysis and record the results"
       "PW.8.2": "Scope, design, and perform testing of executable code and record the results"
       "RV.2.2": "Plan and implement risk responses for vulnerabilities"
+  MD-POL-209-01:
+    source: >-
+      DoIT Incident Response Policy, MD-POL-209-01, Version 1.0, Initial Publication, Last Updated 02/18/2026
+      (https://doit.maryland.gov/policies/ci/Documents/MD-POL-209-01-Incident-Response-Policy.pdf).
+      Read with pdftotext on 2026-12-03 (sha256 17e17435...92c4). Section 200.1.3 is on page 6.
+    ref_pattern: "^(document|§200(\\.[0-9]+){1,2})$"
+    ids:
+      document: Whole document
+      "§200.1.3": "Reporting & Communication: escalate suspected or verified incidents to the SCISO and the Maryland Security Operations Center (SOC) within one (1) hour of discovery, before any internal or external communication; up to 4 hours total while deciding reportability; notify the SCPO immediately for Level 3 or 4 data"
+  MD-STD-308-IR-01:
+    source: >-
+      DoIT Incident Response Standard, MD-STD-308-IR-01, Version 1.0, Initial Publication, Last Updated 02/18/2026
+      (https://doit.maryland.gov/policies/ci/Documents/MD-STD-308-IR-01-Incident-Response-Standard.pdf).
+      Read with pdftotext on 2026-12-03 (sha256 f3659b7b...8c85). Section 308-6 is on printed page 4.
+    ref_pattern: "^(document|§308-[0-9]+)$"
+    ids:
+      document: Whole document
+      "§308-6": "Report Security Incidents (IR-6): agency personnel report suspected or verified security and privacy incidents to the SCISO and the Maryland SOC within 1 hour of discovery, before any internal or external communication; up to 4 hours total while deciding reportability"
+  MD-IR-REQS-2023:
+    source: >-
+      DoIT Cybersecurity Incident Reporting Requirements for State Government, Version 1.0, Date Issued 07/14/2023,
+      approved by the State Chief Information Security Officer
+      (https://doit.maryland.gov/policies/ci/Pages/cybersecurity-incident-reporting-requirements-for-state-governments.aspx).
+      Published as a web page, so refs cite its headings. Fetched 2026-12-03. The page calls the SOC the
+      "State Security Operations Center (MD-SOC)".
+    ref_pattern: "^(document|Manner of Reporting|Timing of Reporting|Reporting Criteria)$"
+    ids:
+      document: Whole document
+      Manner of Reporting: "Report to the MD-SOC, in order of preference: the incident reporting form (https://doitmaryland.service-now.com/cybersecurityincident/), email to soc@maryland.gov, or the Service Desk at 410-697-9700; and the minimum report contents"
+      Timing of Reporting: "Report as soon as practicable, but not later than one (1) hour after confirmation of a detected incident; up to 4 hours from detection while deciding reportability"

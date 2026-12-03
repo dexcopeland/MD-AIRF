@@ -4,7 +4,8 @@ family: INC
 status: draft
 catalog_version_added: 0.3.0
 statement: >-
-  Your agency must be able to turn off the AI function during an incident. Tell oversight bodies and DoIT what happened.
+  Your agency must be able to turn off the AI function during an incident. Report the incident to the Maryland SOC
+  under AIRF-INC-01, then inform oversight bodies.
 applicability:
   tiers:
   - Moderate
@@ -25,7 +26,9 @@ assessment_objectives:
     Determine whether the incident plan includes steps to disable the AI function, revoke its tokens, and set MCP
     tools to Deny.
 - id: AIRF-INC-02.b
-  text: Determine whether the plan names who informs oversight bodies and DoIT.
+  text: >-
+    Determine whether the plan names who reports to the Maryland SOC and the SCISO (see AIRF-INC-01) and who then
+    informs other oversight bodies.
 questions:
 - id: AIRF-INC-02.q1
   text: Who on your team can turn off the AI during an incident?
@@ -61,5 +64,9 @@ mappings:
   verified: true
 - framework: MD-MCP-CARD-V3-DRAFT
   ref: §6
+  relationship: related
+  verified: true
+- framework: MD-POL-209-01
+  ref: §200.1.3
   relationship: related
   verified: true

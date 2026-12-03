@@ -1,11 +1,12 @@
 id: AIRF-INC-01
-title: Report AI incidents to DoIT
+title: Report AI incidents to the Maryland SOC within one hour
 family: INC
 status: draft
 catalog_version_added: 0.3.0
 statement: >-
-  Your agency must follow its incident response plan for AI incidents. Report security and privacy incidents to
-  DoIT within one hour.
+  Your agency must report suspected or confirmed AI security and privacy incidents to the Maryland SOC and the SCISO.
+  Report within one hour of discovery, before telling anyone else. Use the SOC's online form first, then soc@maryland.gov,
+  then 410-697-9700, option 5.
 applicability:
   tiers:
   - Low
@@ -30,16 +31,40 @@ assessment_objectives:
     and misuse of agent tools.
 - id: AIRF-INC-01.b
   text: >-
-    Determine whether security and privacy incidents are reported to DoIT within one hour of discovery.
+    Determine whether the plan names the Maryland Security Operations Center (SOC) and the SCISO as the contacts
+    for AI incidents.
 - id: AIRF-INC-01.c
-  text: Determine whether AI incidents were recorded and reported as the plan requires.
+  text: >-
+    Determine whether the plan lists the reporting channels in order: the incident reporting form (https://doitmaryland.service-now.com/cybersecurityincident/),
+    soc@maryland.gov, then the Service Desk at 410-697-9700, option 5.
+- id: AIRF-INC-01.d
+  text: >-
+    Determine whether suspected or confirmed incidents were reported within one hour of discovery and before any
+    internal or external communication, or within four hours of detection while the agency was still deciding whether
+    the event was reportable.
+- id: AIRF-INC-01.e
+  text: >-
+    Determine whether the State Chief Privacy Officer was notified immediately of incidents affecting Level 3 or
+    4 data.
+- id: AIRF-INC-01.f
+  text: >-
+    Determine whether each report had the minimum contents: organization; reporter's name, title, email, and phones;
+    detection date and time; how it was detected and what happened; confirmed or suspected; whether ongoing; any
+    life-safety or critical infrastructure impact; business impact; help requested; actions taken; and who was notified.
 questions:
 - id: AIRF-INC-01.q1
-  text: Does your incident plan say how to report an AI problem to DoIT?
+  text: Does your incident plan say to report AI incidents to the Maryland SOC within one hour?
   answer_type: yes-no-unsure
+- id: AIRF-INC-01.q2
+  text: Who on your team reports AI incidents to the SOC?
+  answer_type: text
 evidence:
 - type: agency-record
-  description: Incident response plan and incident records.
+  description: Incident response plan that names the Maryland SOC, the channels, and the one-hour rule.
+  credit: full
+  closes_item: true
+- type: agency-record
+  description: Incident records with SOC report times.
   credit: full
   closes_item: true
 severity:
@@ -47,9 +72,37 @@ severity:
   mcp_scoring:
     in_scope: false
 mappings:
+- framework: MD-POL-209-01
+  ref: §200.1.3
+  relationship: subset
+  verified: true
+  note: >-
+    Incidents 'shall be escalated to the SCISO and Maryland Security Operations Center (SOC) within one (1) hour
+    of discovery prior to any communication with internal or external stakeholders.' Up to 4 hours total while deciding
+    whether an event is reportable. SCPO notified immediately for Level 3 or 4 data.
+- framework: MD-STD-308-IR-01
+  ref: §308-6
+  relationship: subset
+  verified: true
+  note: >-
+    Report Security Incidents (IR-6): report to the SCISO and SOC 'within 1 hour of discovery and prior to any communication
+    with internal or external stakeholders.'
+- framework: MD-IR-REQS-2023
+  ref: Manner of Reporting
+  relationship: subset
+  verified: true
+  note: >-
+    Channels in order of preference (form, soc@maryland.gov, 410-697-9700) and the minimum report contents.
+- framework: MD-IR-REQS-2023
+  ref: Timing of Reporting
+  relationship: related
+  verified: true
+  note: >-
+    This 2023 page measures one hour from confirmation. MD-POL-209-01 (2026) measures from discovery and governs.
+    See the open item.
 - framework: MD-RAI-POLICY
   ref: 'Heading: Policy'
-  relationship: equivalent
+  relationship: related
   verified: true
   note: >-
     'In the event of an incident involving the use of the AI system, an agency will follow its Incident Response
@@ -58,7 +111,9 @@ mappings:
   ref: §200.1.9
   relationship: subset
   verified: true
-  note: Report security and privacy violations 'within 1 hour of discovery' to DoIT.
+  note: >-
+    Report security and privacy violations 'within 1 hour of discovery' to DoIT. Reporting Methods table (page 6):
+    the form, SOC@maryland.gov, and 410-697-9700 option #5.
 - framework: CSA-AICM-1.1.1
   ref: SEF-03
   relationship: related
@@ -79,3 +134,6 @@ mappings:
   ref: §6
   relationship: related
   verified: true
+notes: >-
+  The State policy suite has no AI-specific incident rule. This control applies the general cybersecurity and privacy
+  incident reporting rules to AI incidents (Dex, 2026-12-03). See the open items in rules/applicability.md.

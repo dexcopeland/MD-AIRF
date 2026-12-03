@@ -5,7 +5,8 @@ status: draft
 catalog_version_added: 0.3.0
 statement: >-
   Your agency must put AI terms in the contract. Cover State AI policy, data use limits, breach notice, and notice
-  of model changes.
+  of model changes. The vendor must report AI incidents fast enough for you to tell the Maryland SOC within one
+  hour.
 applicability:
   tiers:
   - Low
@@ -37,8 +38,13 @@ assessment_objectives:
     on it (see AIRF-DAT-03).
 - id: AIRF-TPR-04.c
   text: >-
-    Determine whether the contract requires breach and incident notice, and advance notice of model or sub-processor
-    changes.
+    Determine whether the contract requires the vendor to report AI security and privacy incidents to the agency
+    promptly, so the agency can report to the Maryland SOC within one hour, and requires advance notice of model
+    or sub-processor changes.
+- id: AIRF-TPR-04.d
+  text: >-
+    Determine whether the agency forwards each vendor AI incident notice to the Maryland SOC within one hour of
+    receiving it (see AIRF-INC-01).
 questions:
 - id: AIRF-TPR-04.q1
   text: Does the contract require the vendor to follow Maryland's Responsible AI Policy?
@@ -82,3 +88,9 @@ mappings:
   ref: GOVERN 6.1
   relationship: related
   verified: true
+- framework: MD-STD-308-IR-01
+  ref: §308-6
+  relationship: related
+  verified: true
+  note: >-
+    IR-6(3) also covers sharing incident information with the supplier of the affected product or service.

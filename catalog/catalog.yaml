@@ -1,9 +1,10 @@
 # Catalog metadata. Every assessment records this version.
 name: Maryland Dynamic AI Impact and Risk Framework (MD-AIRF)
 short_name: MD-AIRF
-version: 0.3.0
+version: 0.3.1
 status: >-
-  full DRAFT control set (0.3.0, 138 controls in 28 families). Earlier versions - 0.2.0 applies Dex's decisions of
+  full DRAFT control set (138 controls in 28 families). 0.3.1 (2026-12-03) names the Maryland SOC as the point of
+  contact for AI incident reports. 0.3.0 adds the full control set. Earlier versions - 0.2.0 applies Dex's decisions of
   2026-12-02; 0.2.1 adds verified Maryland policy mappings; 0.2.2 records Dex's decisions on Unknown answers, Level 3/4
   data, and TVM-01; 0.2.3 verifies AICM refs against the official v1.1.1 workbook.
 release_approver: Dex-Xavier Copeland, DoIT Office of Security Management

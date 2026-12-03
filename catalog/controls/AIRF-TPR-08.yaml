@@ -5,7 +5,7 @@ status: draft
 catalog_version_added: 0.3.0
 statement: >-
   Your agency must review each AI vendor at least once a year. Review sooner after an incident or a major model
-  change.
+  change. Forward each vendor AI incident notice to the Maryland SOC within one hour of receiving it.
 applicability:
   tiers:
   - Moderate
@@ -31,6 +31,10 @@ assessment_objectives:
 - id: AIRF-TPR-08.b
   text: >-
     Determine whether vendor incidents, advisories, and model changes were reviewed and led to action where needed.
+- id: AIRF-TPR-08.c
+  text: >-
+    Determine whether vendor AI incident notices were forwarded to the Maryland SOC within one hour of receipt (see
+    AIRF-INC-01).
 questions:
 - id: AIRF-TPR-08.q1
   text: When did you last review this vendor's AI security evidence?
@@ -67,5 +71,9 @@ mappings:
   verified: true
 - framework: NIST-CSF-2.0
   ref: DE.CM-06
+  relationship: related
+  verified: true
+- framework: MD-POL-209-01
+  ref: §200.1.3
   relationship: related
   verified: true

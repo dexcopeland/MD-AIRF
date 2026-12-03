@@ -5,7 +5,7 @@ description: Use when someone asks about the Maryland Dynamic AI Impact and Risk
 
 # MD-AIRF
 
-MD-AIRF is a DRAFT catalog (version 0.3.0) of 138 AI controls from the Maryland DoIT Office of Security Management. It is not adopted State policy. Say so in every answer.
+MD-AIRF is a DRAFT catalog (version 0.3.1) of 138 AI controls from the Maryland DoIT Office of Security Management. It is not adopted State policy. Say so in every answer.
 
 The full rules are in `AGENTS.md` at the repo root. Read it before you run an assessment. If you do not have the repo files, fetch these URLs:
 
@@ -16,7 +16,7 @@ The full rules are in `AGENTS.md` at the repo root. Read it before you run an as
 
 1. Find the controls in `catalog/controls/AIRF-<FAM>-NN.yaml`, or in the JSON export.
 2. Answer from the control text. Cite each control ID, such as `AIRF-TPR-01`.
-3. Give the catalog version: "MD-AIRF 0.3.0 (DRAFT)".
+3. Give the catalog version: "MD-AIRF 0.3.1 (DRAFT)".
 4. Quote framework mappings only from the control's `mappings` list or `refs/verified-refs.yaml`. Never invent an ID.
 
 ## To run an assessment

@@ -13,7 +13,7 @@ MD-AIRF is the **Maryland Dynamic AI Impact and Risk Framework**. It is one cata
 
 "Dynamic" means rules pick which controls apply to each use case, based on its risk tier and its type of AI.
 
-**Status: DRAFT, catalog 0.3.0.** There are 138 controls in 28 families, and every control is `status: draft`. MD-AIRF is not adopted State policy. It is an assessment method from the DoIT Office of Security Management (OSM). It puts the DoIT Responsible AI Policy and Maryland Code, State Finance and Procurement (SF&P) § 3.5-803 into practice. It is not a new standard. Always tell the user this when you give answers from it.
+**Status: DRAFT, catalog 0.3.1.** There are 138 controls in 28 families, and every control is `status: draft`. MD-AIRF is not adopted State policy. It is an assessment method from the DoIT Office of Security Management (OSM). It puts the DoIT Responsible AI Policy and Maryland Code, State Finance and Procurement (SF&P) § 3.5-803 into practice. It is not a new standard. Always tell the user this when you give answers from it.
 
 ## Repo layout
 
@@ -39,7 +39,7 @@ MD-AIRF is the **Maryland Dynamic AI Impact and Risk Framework**. It is one cata
 2. Find the controls that fit. Search `catalog/controls/` by family prefix, title, or `statement`. Or load `catalog/export/md-airf-catalog.json`.
 3. Answer from the control text. Do not answer from memory.
 4. Cite each control by its ID, such as `AIRF-GOV-01`. Cite a question or objective by its full ID, such as `AIRF-GOV-01.q1`.
-5. Say which catalog version you used, such as "MD-AIRF 0.3.0 (DRAFT)".
+5. Say which catalog version you used, such as "MD-AIRF 0.3.1 (DRAFT)".
 6. When you cite a framework mapping, copy it from the control's `mappings` list. Give its `relationship` label too.
 
 Each control has:

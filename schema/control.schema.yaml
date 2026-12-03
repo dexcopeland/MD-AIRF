@@ -310,3 +310,6 @@ $defs:
       - MD-POL-205-01       # Data Protection and Privacy Policy (PTA/PIA)
       - MD-POL-203-01       # IT Acceptable Use Policy v1.0 (02/18/2026)
       - NIST-SSDF-1.1       # NIST SP 800-218 Secure Software Development Framework v1.1
+      - MD-POL-209-01       # DoIT Incident Response Policy v1.0 (02/18/2026)
+      - MD-STD-308-IR-01    # DoIT Incident Response Standard v1.0 (02/18/2026)
+      - MD-IR-REQS-2023     # DoIT Cybersecurity Incident Reporting Requirements for State Government v1.0 (07/14/2023)

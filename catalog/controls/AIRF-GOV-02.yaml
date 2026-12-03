@@ -34,8 +34,9 @@ assessment_objectives:
       or higher, including the named open controls to be closed.
   - id: AIRF-GOV-02.e
     text: >-
-      Determine whether the plan lists early-stop conditions, such as a security incident, Level 2 or higher
-      data in use, or a new critical finding, and what happens when one occurs.
+      Determine whether the plan lists early-stop conditions, such as a security incident (reported to the
+      Maryland SOC under AIRF-INC-01), Level 2 or higher data in use, or a new critical finding, and what
+      happens when one occurs.
   - id: AIRF-GOV-02.f
     text: >-
       Determine whether the server was re-scored at the end of the pilot, and whether the verdict for the new
